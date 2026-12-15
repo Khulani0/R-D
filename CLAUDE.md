@@ -30,7 +30,15 @@ Astro + Tailwind CSS, static site, deployed later on Cloudflare Pages. No backen
 - Take Playwright screenshots at 390x844 and 1440x900 of every page, look at them, fix anything cramped, cut off or ugly. If not possible, tell the user.
 
 ## Design
-Premium, calm, trustworthy, original. Deep navy with a warm wood and brass accent. Big confident photos, generous spacing, strong headings, clean cards. Apply the patterns chosen in STYLE-NOTES.md. Simple clean text logo "RD Marine & Build" (no old gold gear badge).
+See DESIGN-ANALYSIS.md. Premium, quiet, confident, editorial. Cool neutrals only (near-black ink, white, light grey) plus ONE accent colour (signal orange). Never use cream, beige or tan backgrounds. No gold or brass buttons, no green buttons. No emoji, no stock-looking gradients, no glassy blobs, no decorative icons, no vague hype copy.
+- Vary section structures. Do not repeat the small label, centred heading, row of three cards pattern.
+- Immersive full-width hero. Distinctive self-hosted font pairing (Bricolage Grotesque for headings, Instrument Sans for body), tight confident headings.
+- Scroll-driven showcase of finished jobs (carousel on phones), uneven bento grid for Marine and Build, big-numeral process, persistent floating Call and WhatsApp pill, dark closing panel, FAQ accordion, strong footer, top bar with phone and quote button.
+- Motion is tasteful and fully disabled under prefers-reduced-motion. Never blocks content.
+- Consistent subtle colour treatment and cropping for photos. Never stretch or fake a photo. Never use a photo flagged weak in PHOTO-NOTES.md in a hero or key slot.
+- Trust sections (reviews, years, certifications, guarantee, hours, social links, areas) are data-driven and render ONLY when real data exists in src/config/site.ts. They stay hidden until then and are listed in TODO.md.
+- FAQ answers must be true from the known facts only.
+- Quality gate: zero build warnings, Playwright screenshots at 360, 390, 430, 768, 1024, 1440, real click tests, Lighthouse 95+ on mobile, axe scan, TESTING-REPORT.md.
 
 ## Photos
 1. PHOTO-NOTES.md: what each photo shows, category (marine electrical, solar and battery, woodwork, staircase, tiling, roof), whether it is a selfie of Richard, and flag blurry or low quality ones.
