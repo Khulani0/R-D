@@ -60,3 +60,6 @@ run("Marine_Electrical_Wiring_Enhanced_10.jpg", "marine-wiring-looms-red-clean",
 run("RD_Marine_Cabinetry_Room_Enhanced_04.jpg", "cabinetry-built-in-living-room-clean",
     (165, 170, 1010, 935),
     [lambda i: levels(i, 0.3, 99.7, gamma=1.0), lambda i: denoise(i, 3, 3), lambda i: sharpen(i, 0.4, 1.2)])
+# Under-stair bench: crop to the timber units, leaving out the washing machine, black cable and hose at the right and bottom. No tone change.
+run("Honey-Toned Under-Stair Storage Bench.png", "understair-storage-bench-clean",
+    (0, 0, 1150, 940), [])

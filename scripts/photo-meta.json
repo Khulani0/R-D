@@ -25,95 +25,6 @@
    }
   ]
  },
- "richard-selfie-boat-cabin": {
-  "w": 960,
-  "h": 1280,
-  "files": [
-   {
-    "w": 480,
-    "h": 640,
-    "file": "richard-selfie-boat-cabin-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1067,
-    "file": "richard-selfie-boat-cabin-800.webp"
-   },
-   {
-    "w": 960,
-    "h": 1280,
-    "file": "richard-selfie-boat-cabin-960.webp"
-   }
-  ]
- },
- "marine-electrical-panel-victron": {
-  "w": 1070,
-  "h": 1070,
-  "files": [
-   {
-    "w": 480,
-    "h": 480,
-    "file": "marine-electrical-panel-victron-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 800,
-    "file": "marine-electrical-panel-victron-800.webp"
-   },
-   {
-    "w": 1070,
-    "h": 1070,
-    "file": "marine-electrical-panel-victron-1070.webp"
-   }
-  ]
- },
- "marine-electrical-board-assembly": {
-  "w": 1599,
-  "h": 906,
-  "files": [
-   {
-    "w": 480,
-    "h": 272,
-    "file": "marine-electrical-board-assembly-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 453,
-    "file": "marine-electrical-board-assembly-800.webp"
-   },
-   {
-    "w": 1200,
-    "h": 680,
-    "file": "marine-electrical-board-assembly-1200.webp"
-   },
-   {
-    "w": 1599,
-    "h": 906,
-    "file": "marine-electrical-board-assembly-1599.webp"
-   }
-  ]
- },
- "marine-electrical-panel-garmin": {
-  "w": 959,
-  "h": 1280,
-  "files": [
-   {
-    "w": 480,
-    "h": 641,
-    "file": "marine-electrical-panel-garmin-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1068,
-    "file": "marine-electrical-panel-garmin-800.webp"
-   },
-   {
-    "w": 959,
-    "h": 1280,
-    "file": "marine-electrical-panel-garmin-959.webp"
-   }
-  ]
- },
  "marine-wiring-looms-red": {
   "w": 1632,
   "h": 1224,
@@ -140,90 +51,6 @@
    }
   ]
  },
- "marine-wiring-loom-workshop": {
-  "w": 1198,
-  "h": 1600,
-  "files": [
-   {
-    "w": 480,
-    "h": 641,
-    "file": "marine-wiring-loom-workshop-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1068,
-    "file": "marine-wiring-loom-workshop-800.webp"
-   },
-   {
-    "w": 1198,
-    "h": 1600,
-    "file": "marine-wiring-loom-workshop-1198.webp"
-   }
-  ]
- },
- "tiling-large-tile-levelling": {
-  "w": 958,
-  "h": 1280,
-  "files": [
-   {
-    "w": 480,
-    "h": 641,
-    "file": "tiling-large-tile-levelling-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1069,
-    "file": "tiling-large-tile-levelling-800.webp"
-   },
-   {
-    "w": 958,
-    "h": 1280,
-    "file": "tiling-large-tile-levelling-958.webp"
-   }
-  ]
- },
- "tiling-wall-ladder": {
-  "w": 958,
-  "h": 1280,
-  "files": [
-   {
-    "w": 480,
-    "h": 641,
-    "file": "tiling-wall-ladder-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1069,
-    "file": "tiling-wall-ladder-800.webp"
-   },
-   {
-    "w": 958,
-    "h": 1280,
-    "file": "tiling-wall-ladder-958.webp"
-   }
-  ]
- },
- "timber-roof-frame": {
-  "w": 958,
-  "h": 1280,
-  "files": [
-   {
-    "w": 480,
-    "h": 641,
-    "file": "timber-roof-frame-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1069,
-    "file": "timber-roof-frame-800.webp"
-   },
-   {
-    "w": 958,
-    "h": 1280,
-    "file": "timber-roof-frame-958.webp"
-   }
-  ]
- },
  "marine-galley-joinery": {
   "w": 1200,
   "h": 1600,
@@ -242,53 +69,6 @@
     "w": 1200,
     "h": 1600,
     "file": "marine-galley-joinery-1200.webp"
-   }
-  ]
- },
- "richard-selfie-kitchen": {
-  "w": 1086,
-  "h": 1448,
-  "files": [
-   {
-    "w": 480,
-    "h": 640,
-    "file": "richard-selfie-kitchen-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 1067,
-    "file": "richard-selfie-kitchen-800.webp"
-   },
-   {
-    "w": 1086,
-    "h": 1448,
-    "file": "richard-selfie-kitchen-1086.webp"
-   }
-  ]
- },
- "cabinetry-built-in-living-room": {
-  "w": 1280,
-  "h": 958,
-  "files": [
-   {
-    "w": 480,
-    "h": 359,
-    "file": "cabinetry-built-in-living-room-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 599,
-    "file": "cabinetry-built-in-living-room-800.webp"
-   },
-   {
-    "w": 1200,
-    "h": 898,
-    "file": "cabinetry-built-in-living-room-1200.webp"
-   },
-   {
-    "w": 1280,
-    "h": 958,
-    "file": "cabinetry-built-in-living-room-1280.webp"
    }
   ]
  },
@@ -339,43 +119,6 @@
    }
   ]
  },
- "marine-electrical-panel-victron-clean": {
-  "w": 1070,
-  "h": 870,
-  "files": [
-   {
-    "w": 480,
-    "h": 390,
-    "file": "marine-electrical-panel-victron-clean-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 650,
-    "file": "marine-electrical-panel-victron-clean-800.webp"
-   },
-   {
-    "w": 1070,
-    "h": 870,
-    "file": "marine-electrical-panel-victron-clean-1070.webp"
-   }
-  ]
- },
- "marine-electrical-panel-garmin-clean": {
-  "w": 790,
-  "h": 910,
-  "files": [
-   {
-    "w": 480,
-    "h": 553,
-    "file": "marine-electrical-panel-garmin-clean-480.webp"
-   },
-   {
-    "w": 790,
-    "h": 910,
-    "file": "marine-electrical-panel-garmin-clean-790.webp"
-   }
-  ]
- },
  "marine-wiring-looms-red-clean": {
   "w": 1295,
   "h": 1104,
@@ -402,24 +145,24 @@
    }
   ]
  },
- "cabinetry-built-in-living-room-clean": {
-  "w": 845,
-  "h": 765,
+ "understair-storage-bench-clean": {
+  "w": 1150,
+  "h": 940,
   "files": [
    {
     "w": 480,
-    "h": 435,
-    "file": "cabinetry-built-in-living-room-clean-480.webp"
+    "h": 392,
+    "file": "understair-storage-bench-clean-480.webp"
    },
    {
     "w": 800,
-    "h": 724,
-    "file": "cabinetry-built-in-living-room-clean-800.webp"
+    "h": 654,
+    "file": "understair-storage-bench-clean-800.webp"
    },
    {
-    "w": 845,
-    "h": 765,
-    "file": "cabinetry-built-in-living-room-clean-845.webp"
+    "w": 1150,
+    "h": 940,
+    "file": "understair-storage-bench-clean-1150.webp"
    }
   ]
  }
