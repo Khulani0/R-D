@@ -21,12 +21,17 @@ MAP = {
  "Warm Wood Murphy Bed Room.png": "murphy-bed-built-in",
  "Warm Wooden Floating Staircase Corner.png": "staircase-timber-winder",
 }
+# Cleaned versions (made by scripts/clean-photos.py). Saved under NEW names; the plain-named versions above stay for before/after.
+CLEAN = {n: f"photos-cleaned/{n}.png" for n in [
+ "marine-electrical-panel-victron-clean", "marine-electrical-panel-garmin-clean",
+ "marine-wiring-looms-red-clean", "cabinetry-built-in-living-room-clean"]}
 meta = {}
 TARGETS = (480, 800, 1200, 1600)
 for f in os.listdir(OUT):
     if f.endswith(".webp"): os.remove(os.path.join(OUT, f))
-for f, name in MAP.items():
-    im = Image.open(os.path.join(SRC, f)).convert("RGB")  # converting drops EXIF and GPS
+jobs = [(os.path.join(SRC, f), n) for f, n in MAP.items()] + [(p, n) for n, p in CLEAN.items()]
+for path, name in jobs:
+    im = Image.open(path).convert("RGB")  # converting drops EXIF and GPS
     w, h = im.size
     # Never enlarge: use each target below the real width, plus the real width (capped at 1600).
     ws = sorted({t for t in TARGETS if t < w} | {min(w, 1600)})

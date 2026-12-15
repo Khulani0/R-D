@@ -47,3 +47,16 @@ Originals are in `photos-original/` and are never edited. Web versions are in `p
 | cabinetry-built-in-living-room | Gallery only (weak photo, not in any key slot) |
 
 Photos flagged weak above are never used in a hero or key slot. Photos show a consistent colour grade (`.photo` class: slightly less saturation, slightly more contrast). Insets in the showcase are real tighter crops of the same photo, never enlarged beyond the source pixels in a way that would look soft at the small display size.
+
+## Clean-up pass (4 flagged photos)
+Script: `scripts/clean-photos.py`. Originals in `photos-original` are untouched. Results are saved as new files in `photos-cleaned/` with names ending `-clean`, and web versions are `*-clean-{w}.webp`. The site uses the clean versions; the old web versions stay so `/photo-check` can show before and after.
+Only crop, exposure and contrast, white balance, light noise reduction and gentle sharpening. Nothing added, removed, replaced or generated. No upscaling.
+
+| Photo | What was done | Result size |
+|---|---|---|
+| marine-electrical-panel-victron | Cropped empty upper wall, lifted dim exposure, per-colour levels, light denoise, sharpen | 1070 x 870 |
+| marine-electrical-panel-garmin | Cropped away washed-out door frame, local contrast recovery | 790 x 910 |
+| marine-wiring-looms-red | Cropped out the glare blob on the right | 1295 x 1104 |
+| cabinetry-built-in-living-room | Cropped to the timber units; vacuum body and sofa fall outside the frame. Floor cable and hose remain because they are in the photo | 845 x 765 |
+
+These are still weak sources. The Victron photo is soft (looks like a compressed video frame) and only 1070px wide. A better original is still the real fix.

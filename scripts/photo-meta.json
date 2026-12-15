@@ -338,5 +338,89 @@
     "file": "staircase-timber-winder-1086.webp"
    }
   ]
+ },
+ "marine-electrical-panel-victron-clean": {
+  "w": 1070,
+  "h": 870,
+  "files": [
+   {
+    "w": 480,
+    "h": 390,
+    "file": "marine-electrical-panel-victron-clean-480.webp"
+   },
+   {
+    "w": 800,
+    "h": 650,
+    "file": "marine-electrical-panel-victron-clean-800.webp"
+   },
+   {
+    "w": 1070,
+    "h": 870,
+    "file": "marine-electrical-panel-victron-clean-1070.webp"
+   }
+  ]
+ },
+ "marine-electrical-panel-garmin-clean": {
+  "w": 790,
+  "h": 910,
+  "files": [
+   {
+    "w": 480,
+    "h": 553,
+    "file": "marine-electrical-panel-garmin-clean-480.webp"
+   },
+   {
+    "w": 790,
+    "h": 910,
+    "file": "marine-electrical-panel-garmin-clean-790.webp"
+   }
+  ]
+ },
+ "marine-wiring-looms-red-clean": {
+  "w": 1295,
+  "h": 1104,
+  "files": [
+   {
+    "w": 480,
+    "h": 409,
+    "file": "marine-wiring-looms-red-clean-480.webp"
+   },
+   {
+    "w": 800,
+    "h": 682,
+    "file": "marine-wiring-looms-red-clean-800.webp"
+   },
+   {
+    "w": 1200,
+    "h": 1023,
+    "file": "marine-wiring-looms-red-clean-1200.webp"
+   },
+   {
+    "w": 1295,
+    "h": 1104,
+    "file": "marine-wiring-looms-red-clean-1295.webp"
+   }
+  ]
+ },
+ "cabinetry-built-in-living-room-clean": {
+  "w": 845,
+  "h": 765,
+  "files": [
+   {
+    "w": 480,
+    "h": 435,
+    "file": "cabinetry-built-in-living-room-clean-480.webp"
+   },
+   {
+    "w": 800,
+    "h": 724,
+    "file": "cabinetry-built-in-living-room-clean-800.webp"
+   },
+   {
+    "w": 845,
+    "h": 765,
+    "file": "cabinetry-built-in-living-room-clean-845.webp"
+   }
+  ]
  }
 }

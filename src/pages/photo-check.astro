@@ -1,0 +1,52 @@
+---
+// Private review page. Not linked from the site, not in the sitemap, blocked in robots.txt and marked noindex.
+import "../styles/global.css";
+import meta from "../../scripts/photo-meta.json";
+const m = meta as Record<string, { w: number; h: number; files: { w: number; h: number; file: string }[] }>;
+const rows = [
+  { id: "marine-electrical-panel-victron", title: "Victron board (home hero)",
+    did: "Cropped the empty upper wall. Lifted the dim exposure and set white and black points per colour. Light noise reduction. Gentle sharpening. Nothing else changed." },
+  { id: "marine-electrical-panel-garmin", title: "Garmin panel",
+    did: "Cropped to the panel, away from the washed-out white door frame. Recovered local contrast and exposure. Light noise reduction. Gentle sharpening." },
+  { id: "marine-wiring-looms-red", title: "Red wiring looms",
+    did: "Cropped to leave out the bright glare blob on the right. Slight exposure and contrast lift. Light noise reduction. Gentle sharpening." },
+  { id: "cabinetry-built-in-living-room", title: "Cabinetry room",
+    did: "Cropped tighter on the timber units. Vacuum cleaner body and sofa are outside the frame; the cable and hose on the floor remain because they are in the photo. Light noise reduction. Gentle sharpening." },
+];
+const big = (k: string) => { const f = m[k].files; return f[f.length - 1]; };
+const set = (k: string) => m[k].files.map((x) => `/images/${x.file} ${x.w}w`).join(", ");
+---
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Photo check (private)</title>
+  </head>
+  <body class="bg-white text-ink-900">
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <h1 class="display text-3xl font-bold">Photo check</h1>
+      <p class="mt-2 text-lg text-slate-text max-w-2xl">Before on the left, after on the right. Only crop, exposure, contrast, white balance, light noise reduction and gentle sharpening. Nothing was added, removed or generated. Private page, not linked from the site.</p>
+      {rows.map((r) => {
+        const b = big(r.id), a = big(r.id + "-clean");
+        return (
+          <section class="mt-12 border-t border-ink-900/15 pt-6">
+            <h2 class="display text-2xl font-bold">{r.title}</h2>
+            <p class="mt-1 text-slate-text max-w-3xl">{r.did}</p>
+            <div class="mt-4 grid gap-4 md:grid-cols-2 items-start">
+              <figure>
+                <img src={`/images/${b.file}`} srcset={set(r.id)} sizes="(min-width: 768px) 50vw, 100vw" width={b.w} height={b.h} loading="lazy" alt={`${r.title}, before`} class="w-full h-auto bg-mist-100" />
+                <figcaption class="mt-2 font-semibold">Before <span class="font-normal text-slate-text">({b.w} x {b.h})</span></figcaption>
+              </figure>
+              <figure>
+                <img src={`/images/${a.file}`} srcset={set(r.id + "-clean")} sizes="(min-width: 768px) 50vw, 100vw" width={a.w} height={a.h} loading="lazy" alt={`${r.title}, after`} class="w-full h-auto bg-mist-100" />
+                <figcaption class="mt-2 font-semibold">After <span class="font-normal text-slate-text">({a.w} x {a.h})</span></figcaption>
+              </figure>
+            </div>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>

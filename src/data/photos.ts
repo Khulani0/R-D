@@ -39,7 +39,7 @@ export const photos: Photo[] = [
     alt: "Timber storage built under a sloping stair with open shelves and a cupboard door beside a tiled wall",
     caption: "Timber storage built under a stair, with shelves and a cupboard" },
   { id: "cabinetry-built-in-living-room", category: "build",
-    alt: "Timber wall unit and cabinet in an open room, with a vacuum cleaner on the tiled floor",
+    alt: "Timber wall unit with a cupboard, a fold-down bed panel and a drawer unit in an open room",
     caption: "Timber wall unit and cabinet in an open room" },
   { id: "tiling-large-tile-levelling", category: "build",
     alt: "Man holding a spirit level against large white marble-look tiles with spacers in the joints",
@@ -63,5 +63,6 @@ export const byId = (id: string) => {
   if (!p) throw new Error("Unknown photo: " + id);
   return p;
 };
-export const files = (id: string) => (meta as any)[id] as { w: number; h: number; files: { w: number; h: number; file: string }[] };
+// Cleaned versions (id + "-clean") are used on the site when they exist. photo-check reads the raw ids.
+export const files = (id: string) => ((meta as any)[id + "-clean"] ?? (meta as any)[id]) as { w: number; h: number; files: { w: number; h: number; file: string }[] };
 export const gallery = photos.filter((p) => !p.selfie);
