@@ -1,5 +1,30 @@
 # Testing report: RD Marine & Build (branch redesign-v2)
 
+## Round 3: professional polish pass
+Changes tested: orange replaced by sampled blues, new type (Montserrat and Inter), soft faded backgrounds, one calm button system, new floating phone bar, all copy rewritten, calmer hero, photo-check moved to development only.
+
+- **Build:** `npm run build` passes with zero warnings. 7 pages plus the /about/ redirect. No photo-check page.
+- **Click tests (tests/e2e.mjs):** 161 passed, 0 failed. New "Design rules" checks: at most two buttons in the first view of every page at 390 and 1440, Montserrat and Inter in use, body text 17px or more (19px on phones, 21px on desktop), no small uppercase eyebrow labels, the hero has exactly one "Get a quote" primary and one WhatsApp text link, no old orange or gold colours in the built CSS or HTML. Floating bar: one "Call us" button and a 48px round WhatsApp button. /photo-check returns 404, there is no `_headers` file, and robots.txt and the sitemap do not mention photo-check. No console errors.
+- **Reduced motion:** all content visible at once, no scroll-jacking, process line drawn, smooth scroll off, carousel arrows still work.
+- **Keyboard focus:** visible outline on links and buttons.
+- **Every page at 360, 390, 430, 768, 1024, 1440 and 1920:** no sideways scroll, no tap target under 48px, no console messages, layout shift 0.
+- **Axe (WCAG 2 A, AA, 2.1, 2.2 AA, best practice), phone and desktop, every page and the 404:** 0 violations.
+- **Lighthouse mobile:** Home 99/100/100/100 (LCP 2.0 s, CLS 0, TBT 60 ms). Marine, Build, Our Work, Contact, Privacy 100 in all four.
+- **Dist audit:** no photo-check page or text, no `_headers`, nothing from photos-original or photos-cleaned, all 17 files in dist/images are used by live pages, no orange or gold in the CSS or HTML.
+
+### Critique rounds (hero and footer next to the Novo and GPM screenshots)
+1. Hero glow was too strong, so it was reduced. Closing panel and footer did not meet: a dark tint was darkening only part of the panel. Fixed.
+2. Header looked grey over white: made solid ink. Fades between dark and light looked muddy grey: now blue-tinted. Facts text wrapped badly on phones: shortened.
+3. Pages without a closing panel (Contact, Privacy, 404) had a hard footer edge: the footer now fades in on those pages.
+4. 1920 and 360 checked: hero stays sharp and calm, the real photo stays at or below its real size.
+
+### Known weaknesses
+- No atmosphere images yet (they must be downloaded by hand, see IMAGE-CREDITS.md), so the hero and closing panel are plain dark gradients. They look finished, but a mood photo would add depth.
+- Only 5 real photos, so the site is light on pictures.
+- Full-page screenshots show a white band where the sticky header sits. This is a screenshot quirk only. The live page was checked and is correct.
+
+---
+
 ## Round 2: photo cut, business voice, shorter pages
 Changes tested: only 5 photos kept (see PHOTO-AUDIT.md), About page removed, "we" and "us" copy, Selected Work page without filters, showcase of 5 jobs, new hero with the real photo in a smaller frame, optional atmosphere image slots.
 

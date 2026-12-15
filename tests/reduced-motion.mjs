@@ -8,7 +8,6 @@ const errs = []; p.on("console", (m) => ["error", "warning"].includes(m.type()) 
 await p.goto(base + "/", { waitUntil: "networkidle" });
 ok(await p.evaluate(() => [...document.querySelectorAll("[data-reveal]")].every((e) => e.classList.contains("in") && getComputedStyle(e).opacity === "1")), "all reveal blocks visible at once (no hidden content)");
 ok(!(await p.locator("#showcase").evaluate((e) => e.classList.contains("sc-sticky"))), "showcase falls back to the plain carousel (no scroll-jacking)");
-ok(await p.evaluate(() => getComputedStyle(document.querySelector(".hero-photo")).animationName === "none"), "hero drift animation is off");
 ok(await p.evaluate(() => getComputedStyle(document.querySelector(".steps .fill")).height !== "0px"), "process line is fully drawn");
 ok(await p.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior === "auto"), "smooth scrolling is off");
 await p.locator("#sc-next").click(); await p.waitForTimeout(800);

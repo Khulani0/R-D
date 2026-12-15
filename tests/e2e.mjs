@@ -48,7 +48,11 @@ const tel = await p.locator("#pill a").first().getAttribute("href"), wa = await 
 ok(tel === "tel:+27680844926", "pill Call link is the right number");
 ok(wa.startsWith("https://wa.me/27680844926"), "pill WhatsApp link is the right number");
 const box = await p.locator("#pill .btn").first().boundingBox();
-ok(box.height >= 48, `pill buttons tall enough (${Math.round(box.height)}px)`);
+ok(box.height >= 48, `pill Call button tall enough (${Math.round(box.height)}px)`);
+const wbox = await p.locator("#pill .wa").boundingBox();
+ok(wbox.width >= 48 && wbox.height >= 48, `pill WhatsApp button is a round 48px button (${Math.round(wbox.width)}x${Math.round(wbox.height)})`);
+ok((await p.locator("#pill .wa").getAttribute("aria-label")) === "WhatsApp us", "pill WhatsApp button has a label");
+ok((await p.locator("#pill .btn").count()) === 1, "pill has exactly one text button");
 await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700);
 ok(await p.locator("#pill").getAttribute("data-show") === "false", "pill hides at the closing panel and footer");
 const lastLink = await p.locator("footer a").last().boundingBox(); 
@@ -116,9 +120,9 @@ await p.context().close();
 console.log("\n== Desktop (1440x900) ==");
 p = await mk(1440, 900, false);
 await go(p, "/");
-ok(await p.locator("header nav a").count() >= 5, "desktop nav visible");
+ok(await p.locator("header nav a").count() >= 4, "desktop nav visible");
 ok(await p.locator("#menu-open").isHidden(), "hamburger hidden on desktop");
-ok((await p.locator("header a.btn-signal").first().textContent()).includes("Get a quote"), "header has quote button");
+ok((await p.locator("header a.btn-outline").first().textContent()).includes("Get a quote"), "header has quote button");
 console.log("Showcase (sticky)");
 ok(await p.locator("#showcase").evaluate((e) => e.classList.contains("sc-sticky")), "desktop uses sticky showcase");
 const top = await p.evaluate(() => document.querySelector(".sc-outer").getBoundingClientRect().top + scrollY);
@@ -198,13 +202,36 @@ ok(ab.status() === 200 && abt.includes('url=/contact/'), "old /about/ address re
 const sm = await (await rq.get(base + "/sitemap-0.xml")).text();
 ok(!sm.includes("/about") && !sm.includes("photo-check"), "sitemap has no About or photo-check");
 const rb = await (await rq.get(base + "/robots.txt")).text();
-ok(rb.includes("Disallow: /photo-check"), "robots.txt blocks photo-check");
-const pc = await (await rq.get(base + "/photo-check/")).text();
-ok(/name="robots" content="noindex/.test(pc), "photo-check is noindex");
+ok(!rb.includes("photo-check"), "robots.txt does not mention photo-check");
+ok((await rq.get(base + "/photo-check/")).status() === 404, "photo-check does not exist in the built site (development only)");
+ok((await rq.get(base + "/_headers")).status() === 404, "no _headers file mentions photo-check");
 ok(!all.includes("/photo-check"), "no page links to photo-check");
 const hom = await (await rq.get(base + "/")).text();
 ok(/Call us/.test(hom) && /WhatsApp us/.test(hom), "buttons say Call us and WhatsApp us");
 ok(!/atmo-/.test(await (await rq.get(base + "/our-work/")).text().then((t) => t.replace(/<section[^>]*>[\s\S]*?<\/section>/, ""))), "atmosphere images are not in the work grid");
+console.log("\n== Design rules ==");
+for (const [vw, vh] of [[390, 844], [1440, 900]]) {
+  const pg = await (await b.newContext({ viewport: { width: vw, height: vh } })).newPage();
+  for (const u of pages) {
+    await pg.goto(base + u); await pg.waitForTimeout(300);
+    const n = await pg.evaluate(() => [...document.querySelectorAll(".btn")].filter((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.top < innerHeight && r.bottom > 0 && cs.visibility !== "hidden"; }).length);
+    ok(n <= 2, `${vw}px ${u} shows at most two buttons in the first view (${n})`);
+  }
+  const f = await pg.goto(base + "/").then(() => pg.evaluate(() => ({
+    h1: getComputedStyle(document.querySelector("h1")).fontFamily, body: getComputedStyle(document.body).fontFamily,
+    bodyPx: parseFloat(getComputedStyle(document.querySelector("main p")).fontSize),
+    kick: document.querySelectorAll(".kicker").length,
+    heroBtns: [...document.querySelectorAll("main section:first-child a")].map((a) => a.textContent.trim()),
+  })));
+  ok(/Montserrat/.test(f.h1) && /Inter/.test(f.body), `${vw}px fonts are Montserrat and Inter`);
+  ok(f.bodyPx >= 17, `${vw}px body text is ${f.bodyPx}px`);
+  ok(f.kick === 0, "no small uppercase eyebrow labels");
+  ok(f.heroBtns.some((t) => /^Get a quote/.test(t)) && f.heroBtns.some((t) => /WhatsApp us/.test(t)) && f.heroBtns.length === 2, `hero has one primary and one WhatsApp text link (${f.heroBtns.join(" | ")})`);
+  await pg.context().close();
+}
+const css = (await Promise.all([...new Set((await (await rq.get(base + "/")).text()).match(/\/_astro\/[^"']+\.css/g) || [])].map(async (u) => (await rq.get(base + u)).text()))).join("\n").toLowerCase();
+for (const bad of ["f26a21", "ff7d3a", "d9b865", "b43f0c"]) ok(!css.includes(bad) && !all.toLowerCase().includes(bad), `no old orange or gold colour (${bad})`);
+
 await b.close();
 
 console.log("\n== Console ==");

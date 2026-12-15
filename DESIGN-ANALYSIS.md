@@ -56,7 +56,7 @@ From **GPM London**:
 
 ## How ours will differ (to stay original)
 - Our palette is deep ink with a signal orange sampled from the warm timber and the orange of the cabin selfie. It is not blue.
-- Our type is Bricolage Grotesque for headings and Instrument Sans for body text, both self-hosted.
+- Our type is now Montserrat for headings and Inter for body text, both self-hosted (see the polish pass at the end of this file).
 - Our hero fades a real photo into the ink on one side, instead of a centred wordmark.
 - Our cards are squarer (about 8 to 12px radius), not the very round 40px look.
 - We use hairline rules, numbered lists and editorial layouts on the service pages.
@@ -64,3 +64,50 @@ From **GPM London**:
 
 ## Data-driven trust blocks (hidden today)
 Reviews, years in business, certifications, guarantee, opening hours, social links and service areas exist as components that render only when real data is added in `src/config/site.ts`. See TODO.md.
+
+---
+
+# Polish pass: first and last screens, studied again
+
+Looked again at the very first and very last screens of both reference sites, and sampled their colours with a script (`PIL`, average of a small patch at each spot).
+
+## What Novo does at the top and the bottom
+- **Hero background:** near-black `#202020` with a very soft, slightly blue-green glow behind the content (`#212d32` at the centre, `#202021` at the edges). The glow is wide and low contrast. There is no photo, no hard shape.
+- **Hero bottom:** a long vertical gradient turns the dark hero into a light grey (`#7c7c7c` and up) before the next section. There is no edge line.
+- **Hero content:** centred headline, one calm sentence, one bright blue pill button (`#2eb8fa`) with dark text, and a quiet pill with the rating beside it. Nothing else competes.
+- **Closing area:** a dark page, a short text row of links, then the footer.
+- **Footer:** a dark gradient (`#252a2d` at the top to `#26393c` in the middle, back to `#262b2c`) with faint, wide, wave-like bands drawn across it at very low contrast. The top edge of the footer is a soft fade, not a line.
+- **Floating bar:** a slim dark bar, one big blue pill button plus a small round outlined chat button. No thick border.
+- **Buttons:** all pills, one weight, dark text on bright blue. Text links in the same bright blue.
+
+## What GPM does at the top and the bottom
+- **Hero:** a full-width photo with a dark blue overlay. It is darkest at the left (`#191c1f`), lighter at the right (`#7c91a2`), so the text sits on the darker side.
+- **Buttons:** one solid royal blue pill (`#1871b7`, white text) and one outlined pill. Calm, same height.
+- **Solid blue band:** a full-width section in steel and royal blue (`#154767` to `#2e6081`, with a photo showing through it) holding white text. Text on it passes contrast easily.
+- **Links and header button:** the same royal blue `#1871b7`.
+- **Light sections:** very pale cool grey (`#f3f6f9`) behind white cards.
+
+## What makes both feel finished
+Backgrounds are soft and layered, never one flat colour with a hard line. Every transition between dark and light is a long fade. One accent blue is used for actions only. Buttons are all one shape. Headings are moderate in size with normal spacing. Spacing between sections is generous and regular.
+
+## Sampled colours and how we use them
+| Token | Hex | Source | Use |
+|---|---|---|---|
+| bright | `#2eb8fa` | Novo button, exact | Primary buttons, text links on dark, numerals on dark, progress |
+| royal | `#1871b7` | GPM button and header button, exact | Solid facts band. White text on it is 5.1:1 |
+| deep | `#154767` | GPM blue band, exact | Overlay tint, gradient ends |
+| link | `#14609b` | Royal darkened a little | Links and numerals on white and light grey (6.9:1 on white) |
+| ink | `#0a1015` | Novo near-black `#202020`, made deeper and cooler | Hero, header, footer start and end |
+| navy-charcoal | `#162531` | Novo glow `#212d32`, made a little bluer | Gradient middles |
+| mist | `#f6f8fa`, `#eef2f6`, `#dce3ea` | GPM light grey `#f3f6f9` and neighbours | Light sections |
+
+Contrast checks: dark ink text on bright blue is 8.5:1 (passes AA and AAA). White text on bright blue is 2.25:1 (fails), so bright blue buttons always carry dark text, as on Novo. White on royal is 5.14:1 (passes). Bright blue on ink is 8.1:1.
+
+## What we copied and what we did not
+Copied: the idea of a soft radial glow, long fades between dark and light, a faint pattern in the footer, one pill button style, a slim floating bar with one big button and one round chat button, a solid blue band. Not copied: any text, logos, photos, waves, claims, layouts or code. Our footer pattern is original: gentle contour lines and a few right-angled wiring traces with small nodes, drawn as inline SVG.
+
+## What we built from it
+- Hero: dark ink with a soft blue glow, text on the left, the real photo in a modest frame on the right, the bottom fading into a solid royal facts band, which itself fades into pale grey.
+- Closing call to action and footer: one continuous dark gradient from ink into deep blue and back to ink, with the faint line pattern. The top edge fades in from the white section above.
+- Page headings (Marine, Build, Selected work, Contact, Privacy): the same dark glow, fading into the page.
+- Atmosphere image slots (hero, closing, page headings) stay empty for now. When filled they sit under a dark blue tint.

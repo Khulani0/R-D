@@ -30,19 +30,23 @@ Astro + Tailwind CSS, static site, deployed later on Cloudflare Pages. No backen
 - Take Playwright screenshots at 390x844 and 1440x900 of every page, look at them, fix anything cramped, cut off or ugly. If not possible, tell the user.
 
 ## Design
-See DESIGN-ANALYSIS.md. Premium, quiet, confident, editorial. Cool neutrals only (near-black ink, white, light grey) plus ONE accent colour (signal orange). Never use cream, beige or tan backgrounds. No gold or brass buttons, no green buttons. No emoji, no stock-looking gradients, no glassy blobs, no decorative icons, no vague hype copy.
-- Vary section structures. Do not repeat the small label, centred heading, row of three cards pattern.
-- Immersive full-width hero. Distinctive self-hosted font pairing (Bricolage Grotesque for headings, Instrument Sans for body), tight confident headings.
-- Scroll-driven showcase of finished jobs (carousel on phones), uneven bento grid for Marine and Build, big-numeral process, persistent floating Call and WhatsApp pill, dark closing panel, FAQ accordion, strong footer, top bar with phone and quote button.
+See DESIGN-ANALYSIS.md. Calm, professional, trustworthy. It should read as a competent trade business, not a template and not a personal blog.
+- Colour: ink and navy-charcoal darks, white and light cool greys, and blues sampled from the references: bright `#2eb8fa` (primary buttons, links and numerals on dark), royal `#1871b7` (solid bands, links), deep `#154767` (overlays and gradient ends), link `#14609b` (links on light). No orange, gold, green or cream anywhere, not in the favicon or share image either. White text only on royal, deep or dark. Bright blue always carries dark text.
+- Type: Montserrat for headings and Inter for body, both self-hosted. Normal letter spacing, sentence case, moderate heading sizes, body 17px or more. No small uppercase spaced-out eyebrow labels above headings.
+- Backgrounds: soft and layered. Hero is dark ink with a radial glow. Every dark to light change is a long gradient fade (`fade-b`, `fade-b-light`, `fade-t` in global.css), never a straight line. Closing panel and footer are one continuous ink to deep blue gradient with a faint, original inline SVG line pattern (`Lines.astro`). No heavy images, no animated gradients.
+- Buttons: one system. Primary (bright blue, dark text), Outline (1px, transparent), Text link. One pill radius, 48px tall on phones and 52px on desktop, weight 600, no shadows, glows, gradients or thick borders. Gentle hover colour shift, clear focus ring. No icon on every button: only a small arrow on the main primary, and the WhatsApp glyph only on WhatsApp actions. Never more than two buttons in the same view. Hero has one primary ("Get a quote") and one quiet WhatsApp text link. Header "Get a quote" is the quiet outline style. No WhatsApp link in the top bar.
+- Floating bar on phones: slim, translucent dark with blur, one primary "Call us" and a small round WhatsApp icon button. Hides near the footer and while a form field is focused. It must never cover content.
 - Motion is tasteful and fully disabled under prefers-reduced-motion. Never blocks content.
-- Consistent subtle colour treatment and cropping for photos. Never stretch or fake a photo. Never show a photo that is cut in PHOTO-AUDIT.md. Photos of our work always keep a factual caption.
-- Voice: a business, not a person. Use "we" and "us". Buttons say "Call us" and "WhatsApp us". Never name an individual outside the Privacy page and the one footer line.
+- Showcase of recent work (carousel on phones), uneven tile grid for Marine and Build, big-numeral process, FAQ accordion, strong footer, top bar with phone numbers.
+- Consistent subtle colour treatment and cropping for photos. Never stretch or fake a photo. Never show a photo that is cut in PHOTO-AUDIT.md. Photos of our work always keep a factual, neutral caption (describe what is visible, no flattery such as "neatly").
+- Voice: a competent small business talking plainly to a customer. "We" and "you". Buttons say "Call us" and "WhatsApp us". No slogans, fragments, hype or cliches. South African English, short concrete sentences, no em dashes. Never name an individual outside the Privacy page and the one footer line.
 - Faces: no selfies, portraits or photos where a person's face is clearly visible. Crop only if the result is still high resolution and natural.
-- Atmosphere images: at most 3, mood only (hero background, closing panel, page headings), from Unsplash or Pexels only, no people, boats, names, logos or text. Never inside the showcase, tile grid or Selected Work, never captioned as our work, decorative alt text only (alt=""). Every one is recorded in IMAGE-CREDITS.md. They are data-driven (src/config/atmosphere.ts) and render only when the file exists.
-- Hero: the real photo is shown in a smaller frame (never stretched across the screen) so it stays sharp at 1920px.
+- Atmosphere images: at most 3, mood only (hero background, closing panel, page headings), from Unsplash or Pexels only, no people, boats, names, logos or text. Never inside the showcase, tile grid or Selected Work, never captioned as our work, decorative alt text only (alt=""). Each one is recorded in IMAGE-CREDITS.md. They are data-driven (src/config/atmosphere.ts) and render only when the file exists.
+- Hero: the real photo is shown in a modest frame, never stretched across the screen, so it stays sharp at 1920px.
 - Trust sections (reviews, years, certifications, guarantee, hours, social links, areas) are data-driven and render ONLY when real data exists in src/config/site.ts. They stay hidden until then and are listed in TODO.md.
 - FAQ answers must be true from the known facts only.
-- Quality gate: zero build warnings, Playwright screenshots at 360, 390, 430, 768, 1024, 1440, real click tests, Lighthouse 95+ on mobile, axe scan, TESTING-REPORT.md.
+- /photo-check exists only in development (`astro dev`). It is never in the production build, robots.txt, the sitemap or headers. The built site contains only photos used on live pages.
+- Quality gate: zero build warnings, Playwright screenshots at 360, 390, 430, 768, 1024, 1440 and 1920, real click tests, Lighthouse 95+ on mobile, axe scan, TESTING-REPORT.md.
 
 ## Photos
 1. PHOTO-AUDIT.md: a score and a keep or cut decision for every photo. Keep bar is 7.0 out of 10 with no face. PHOTO-NOTES.md has the older notes.
@@ -51,13 +55,13 @@ See DESIGN-ANALYSIS.md. Premium, quiet, confident, editorial. Cool neutrals only
 4. Every image gets useful alt text, plus width and height.
 
 ## Pages
-- Home: hero (dark panel, real work in a smaller frame, Call us and WhatsApp us), facts band, showcase of finished jobs, two trades tile grid (Marine and Build), "How it works" in 3 steps, FAQ, closing call to action.
+- Home: hero (dark panel with soft glow, plain headline, one "Get a quote" button and a WhatsApp text link, real work in a modest frame), solid blue facts band, Recent work showcase, "What we do" tile grid, "How it works" in 3 steps, FAQ, closing call to action.
 - Marine and Build: one page each, services plus matching photos.
 - Selected Work (/our-work/): a short page with every kept photo, factual captions and a swipeable lightbox. No filters while there are only a few photos.
 - No About page. /about/ redirects to Contact. An About-style page comes only when real company facts exist (see TODO.md).
 - Contact: call, WhatsApp click-to-chat with prefilled message, email, simple enquiry form that for now opens WhatsApp with details filled in.
 - Privacy: short POPIA page.
-- /photo-check: private before and after page. Not linked, not in the sitemap, blocked in robots.txt, noindex.
+- /photo-check: before and after page for the cleaned photos. Development only.
 
 ## SEO
 Unique title and meta description per page, LocalBusiness JSON-LD using only known facts, sitemap, robots.txt, social share image, correct heading order, alt text everywhere.
