@@ -3,74 +3,79 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icons from "../components/Icons.astro";
 import { site, waLink, defaultMessage } from "../config/site";
-const input = "mt-2 w-full min-h-12 rounded-xl border border-black/20 bg-white px-4 py-3 text-base focus:border-navy-800";
+const field = "mt-2 w-full min-h-14 rounded-lg border border-ink-900/25 bg-white px-4 py-3 text-base focus:border-ink-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal";
+const row = "group flex items-center justify-between gap-4 border-t border-ink-900/15 py-6 min-h-20";
 ---
 <Base title="Contact" description="Call, WhatsApp or email RD Marine & Build in Cape Town. Send an enquiry and it opens in WhatsApp with your details filled in.">
-  <PageHero eyebrow="Contact" title="Get in touch" intro="The fastest way is to call or send a WhatsApp message." />
+  <PageHero kicker="Contact" title="Get in touch." intro="The fastest way is to call or send a WhatsApp message." />
 
-  <section class="container-x py-12 md:py-20 grid lg:grid-cols-5 gap-10">
-    <div class="lg:col-span-2 space-y-4">
-      <a href={`tel:${site.phone.tel}`} class="flex items-center gap-4 bg-white rounded-2xl p-5 ring-1 ring-black/5 shadow-sm min-h-16">
-        <span class="grid place-items-center w-12 h-12 rounded-full bg-brass-500 text-navy-950 shrink-0"><Icons name="phone" /></span>
-        <span><span class="block font-bold">Call</span><span class="text-muted">{site.phone.display}</span></span>
-      </a>
-      <a href={waLink(defaultMessage)} rel="noopener" class="flex items-center gap-4 bg-white rounded-2xl p-5 ring-1 ring-black/5 shadow-sm min-h-16">
-        <span class="grid place-items-center w-12 h-12 rounded-full bg-[#1fa855] text-navy-950 shrink-0"><Icons name="chat" /></span>
-        <span><span class="block font-bold">WhatsApp</span><span class="text-muted">{site.whatsapp.display}</span></span>
-      </a>
-      <a href={`tel:${site.phone2.tel}`} class="flex items-center gap-4 bg-white rounded-2xl p-5 ring-1 ring-black/5 shadow-sm min-h-16">
-        <span class="grid place-items-center w-12 h-12 rounded-full bg-navy-800 text-white shrink-0"><Icons name="phone" /></span>
-        <span><span class="block font-bold">Second number (call only)</span><span class="text-muted">{site.phone2.display}</span></span>
-      </a>
-      <a href={`mailto:${site.email}`} class="flex items-center gap-4 bg-white rounded-2xl p-5 ring-1 ring-black/5 shadow-sm min-h-16">
-        <span class="grid place-items-center w-12 h-12 rounded-full bg-wood-100 text-wood-600 shrink-0"><Icons name="mail" /></span>
-        <span class="min-w-0"><span class="block font-bold">Email</span><span class="text-muted break-all">{site.email}</span></span>
-      </a>
-      <p class="text-muted px-1">Area: {site.area}</p>
-    </div>
+  <section class="section bg-white !pt-12 lg:!pt-20">
+    <div class="wrap grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <ul class="list-none border-b border-ink-900/15">
+          <li><a class={row} href={`tel:${site.phone.tel}`}><span><span class="block text-sm font-semibold tracking-[.14em] uppercase text-slate-text">Call</span><span class="display text-[2rem] md:text-4xl font-bold">{site.phone.display}</span></span><Icons name="arrow-up-right" class="w-6 h-6 shrink-0 group-hover:text-signal-ink" /></a></li>
+          <li><a class={row} href={waLink(defaultMessage)} rel="noopener"><span><span class="block text-sm font-semibold tracking-[.14em] uppercase text-slate-text">WhatsApp</span><span class="display text-[2rem] md:text-4xl font-bold">{site.whatsapp.display}</span></span><Icons name="arrow-up-right" class="w-6 h-6 shrink-0 group-hover:text-signal-ink" /></a></li>
+          <li><a class={row} href={`tel:${site.phone2.tel}`}><span><span class="block text-sm font-semibold tracking-[.14em] uppercase text-slate-text">Second number, call only</span><span class="display text-[2rem] md:text-4xl font-bold">{site.phone2.display}</span></span><Icons name="arrow-up-right" class="w-6 h-6 shrink-0 group-hover:text-signal-ink" /></a></li>
+          <li><a class={row} href={`mailto:${site.email}`}><span class="min-w-0"><span class="block text-sm font-semibold tracking-[.14em] uppercase text-slate-text">Email</span><span class="display text-[1.35rem] md:text-2xl font-bold break-all">{site.email}</span></span><Icons name="arrow-up-right" class="w-6 h-6 shrink-0 group-hover:text-signal-ink" /></a></li>
+        </ul>
+        <p class="mt-6 text-lg">Area: {site.area}{site.areas.length > 0 && <span>. Also: {site.areas.join(", ")}</span>}</p>
+        {site.hours && <p class="mt-1 text-lg">Hours: {site.hours}</p>}
+      </div>
 
-    <div class="lg:col-span-3 bg-white rounded-3xl p-6 md:p-9 ring-1 ring-black/5 shadow-sm">
-      <h2 class="text-2xl md:text-3xl">Send an enquiry</h2>
-      <p class="mt-2 text-muted">When you tap Send, WhatsApp opens with your details filled in. You choose whether to send the message.</p>
-      <form id="enq" class="mt-6 space-y-5" novalidate>
-        <div>
-          <label for="name" class="font-semibold">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required class={input} />
+      <div class="lg:col-span-7">
+        <div id="enquiry" class="scroll-mt-28 rounded-xl bg-mist-100 p-6 md:p-10">
+          <h2 class="text-[2.2rem] md:text-5xl">Send an enquiry</h2>
+          <p class="mt-3 text-slate-text text-lg">When you tap Send, WhatsApp opens with your details filled in. You choose whether to send the message.</p>
+          <form id="enq" class="mt-8 space-y-6" novalidate>
+            <div>
+              <label for="name" class="font-semibold">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err" class={field} />
+              <p id="name-err" class="mt-1.5 text-[#b3261e] font-semibold hidden">Please tell us your name.</p>
+            </div>
+            <div>
+              <label for="phone" class="font-semibold">Your phone number <span class="font-normal text-slate-text">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class={field} />
+            </div>
+            <div>
+              <label for="type" class="font-semibold">What do you need?</label>
+              <select id="type" name="type" class={field}>
+                <option>Marine electrical work</option>
+                <option>Woodwork, cabinetry or building work</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label for="msg" class="font-semibold">Tell us about the job</label>
+              <textarea id="msg" name="msg" rows="4" required aria-describedby="msg-err" class={field}></textarea>
+              <p id="msg-err" class="mt-1.5 text-[#b3261e] font-semibold hidden">Please add a short note about the job.</p>
+            </div>
+            <button type="submit" class="btn btn-ink w-full sm:w-auto !min-h-14 !px-8"><Icons name="chat" />Send on WhatsApp</button>
+            <p class="text-[.95rem] text-slate-text">
+              <strong class="text-ink-900">How we use your details:</strong> we use what you type here only to reply to your enquiry and do the job you ask about. Nothing is stored on this website. You send the message yourself through WhatsApp, which is run by a separate company with its own privacy rules. Read our <a class="ulink text-ink-900 font-semibold" href="/privacy/">privacy page</a>.
+            </p>
+          </form>
         </div>
-        <div>
-          <label for="phone" class="font-semibold">Your phone number <span class="font-normal text-muted">(optional)</span></label>
-          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class={input} />
-        </div>
-        <div>
-          <label for="type" class="font-semibold">What do you need?</label>
-          <select id="type" name="type" class={input}>
-            <option>Marine electrical work</option>
-            <option>Woodwork, cabinetry or building work</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div>
-          <label for="msg" class="font-semibold">Tell us about the job</label>
-          <textarea id="msg" name="msg" rows="4" required class={input}></textarea>
-        </div>
-        <p id="err" class="text-red-700 font-semibold hidden" role="alert">Please add your name and a short note about the job.</p>
-        <button type="submit" class="btn btn-wa w-full sm:w-auto"><Icons name="chat" class="w-5 h-5" />Send on WhatsApp</button>
-        <p class="text-sm text-muted">
-          <strong>How we use your details:</strong> we use what you type here only to reply to your enquiry and to do the job you ask about. Nothing is stored on this website. Your message is sent by you through WhatsApp, which is run by a separate company with its own privacy rules. Read our <a class="underline" href="/privacy/">privacy page</a>.
-        </p>
-      </form>
+      </div>
     </div>
   </section>
 
   <script is:inline define:vars={{ wa: site.whatsapp.url }}>
-    document.getElementById("enq").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = e.target, name = f.name.value.trim(), msg = f.msg.value.trim(), phone = f.phone.value.trim();
-      var err = document.getElementById("err");
-      if (!name || !msg) { err.classList.remove("hidden"); (name ? f.msg : f.name).focus(); return; }
-      err.classList.add("hidden");
-      var text = "Hi Richard, my name is " + name + ".\nI need: " + f.type.value + ".\n" + msg + (phone ? "\nMy number: " + phone : "");
-      window.location.href = wa + "?text=" + encodeURIComponent(text);
-    });
+    (function () {
+      var f = document.getElementById("enq");
+      function flag(input, errId, bad) {
+        var e = document.getElementById(errId);
+        e.classList.toggle("hidden", !bad);
+        input.setAttribute("aria-invalid", bad ? "true" : "false");
+      }
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = f.name.value.trim(), msg = f.msg.value.trim(), phone = f.phone.value.trim();
+        flag(f.name, "name-err", !name); flag(f.msg, "msg-err", !msg);
+        if (!name) { f.name.focus(); return; }
+        if (!msg) { f.msg.focus(); return; }
+        var text = "Hi Richard, my name is " + name + ".\nI need: " + f.type.value + ".\n" + msg + (phone ? "\nMy number: " + phone : "");
+        window.location.href = wa + "?text=" + encodeURIComponent(text);
+      });
+    })();
   </script>
 </Base>

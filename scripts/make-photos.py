@@ -22,17 +22,21 @@ MAP = {
  "Warm Wooden Floating Staircase Corner.png": "staircase-timber-winder",
 }
 meta = {}
+TARGETS = (480, 800, 1200, 1600)
+for f in os.listdir(OUT):
+    if f.endswith(".webp"): os.remove(os.path.join(OUT, f))
 for f, name in MAP.items():
     im = Image.open(os.path.join(SRC, f)).convert("RGB")  # converting drops EXIF and GPS
     w, h = im.size
-    sizes = {}
-    for target in (800, 1600):
-        tw = min(target, w)           # never enlarge a photo
+    # Never enlarge: use each target below the real width, plus the real width (capped at 1600).
+    ws = sorted({t for t in TARGETS if t < w} | {min(w, 1600)})
+    files = []
+    for tw in ws:
         th = round(h * tw / w)
-        if tw in sizes: continue
-        r = im.resize((tw, th), Image.LANCZOS) if tw != w else im
-        r.save(f"{OUT}/{name}-{target if tw==target else 'full'}.webp", "WEBP", quality=80, method=6)
-        sizes[tw] = (f"{name}-{target if tw==target else 'full'}.webp", th)
-    meta[name] = {"w": w, "h": h, "files": [{"w": k, "file": v[0], "h": v[1]} for k, v in sorted(sizes.items())]}
+        r = im if tw == w else im.resize((tw, th), Image.LANCZOS)
+        fn = f"{name}-{tw}.webp"
+        r.save(os.path.join(OUT, fn), "WEBP", quality=80, method=6)
+        files.append({"w": tw, "h": th, "file": fn})
+    meta[name] = {"w": w, "h": h, "files": files}
 json.dump(meta, open("scripts/photo-meta.json", "w"), indent=1)
-print(json.dumps({k: [x["w"] for x in v["files"]] for k, v in meta.items()}))
+print({k: [x["w"] for x in v["files"]] for k, v in meta.items()})

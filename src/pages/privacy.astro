@@ -2,19 +2,29 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { site } from "../config/site";
+const sections = [
+  ["Who we are", `${site.name}, owned by ${site.owner}, ${site.area}. We are the responsible party for your details. Email ${site.email} or call ${site.phone.display}.`],
+  ["What we collect", "Only what you give us: your name, phone number, email address and the details of your job. This can include photos you send."],
+  ["Why we collect it", "To reply to your enquiry, give you a quote and do the work you ask for. We do not use it for anything else."],
+  ["The enquiry form", "This website does not store form details. When you tap Send, WhatsApp opens with your message filled in. Nothing is sent until you send it yourself. WhatsApp is run by Meta and has its own privacy rules."],
+  ["Cookies and tracking", "This website does not use cookies or tracking tools."],
+  ["Sharing", "We do not sell your details. We do not share them with other people unless the law says we must."],
+  ["Your rights", "You can ask us what details we hold about you, ask us to correct them, or ask us to delete them. Contact us using the details above."],
+  ["Complaints", "If you are not happy with how we handle your details, you can complain to the Information Regulator of South Africa."],
+];
 ---
 <Base title="Privacy" description="How RD Marine & Build uses your personal information, under the Protection of Personal Information Act (POPIA).">
-  <PageHero eyebrow="Privacy" title="Privacy notice" intro="How we use your details. This follows the Protection of Personal Information Act (POPIA)." />
-  <section class="container-x py-12 md:py-20">
-    <div class="max-w-2xl space-y-8 text-lg [&_h2]:text-2xl [&_h2]:mb-2">
-      <div><h2>Who we are</h2><p>{site.name}, owned by {site.owner}, {site.area}. We are the responsible party for your details. Email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone.display}.</p></div>
-      <div><h2>What we collect</h2><p>Only what you give us: your name, phone number, email address and the details of your job. This can include photos you send.</p></div>
-      <div><h2>Why we collect it</h2><p>To reply to your enquiry, give you a quote and do the work you ask for. We do not use it for anything else.</p></div>
-      <div><h2>The enquiry form</h2><p>This website does not store form details. When you tap Send, WhatsApp opens with your message filled in. Nothing is sent until you send it yourself. WhatsApp is run by Meta and has its own privacy rules.</p></div>
-      <div><h2>Cookies and tracking</h2><p>This website does not use cookies or tracking tools.</p></div>
-      <div><h2>Sharing</h2><p>We do not sell your details. We do not share them with other people unless the law says we must.</p></div>
-      <div><h2>Your rights</h2><p>You can ask us what details we hold about you, ask us to correct them, or ask us to delete them. Contact us using the details above.</p></div>
-      <div><h2>Complaints</h2><p>If you are not happy with how we handle your details, you can complain to the Information Regulator of South Africa.</p></div>
+  <PageHero kicker="Privacy" title="Privacy notice." intro="How we use your details, in line with the Protection of Personal Information Act (POPIA)." />
+  <section class="section bg-white !pt-12">
+    <div class="wrap max-w-3xl">
+      <dl class="border-t border-ink-900/15">
+        {sections.map(([t, d]) => (
+          <div class="grid gap-2 md:grid-cols-[13rem_1fr] md:gap-10 py-7 border-b border-ink-900/15">
+            <dt class="display text-2xl font-bold">{t}</dt>
+            <dd class="text-lg text-slate-text break-words">{d}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 </Base>

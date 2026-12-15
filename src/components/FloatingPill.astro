@@ -1,0 +1,10 @@
+---
+import Icons from "./Icons.astro";
+import { site, waLink, defaultMessage } from "../config/site";
+---
+<div id="pill" class="pill" data-show="false" aria-label="Quick contact" role="group">
+  <div class="pill-inner">
+    <a class="btn btn-signal" href={`tel:${site.phone.tel}`}><Icons name="phone" />Call</a>
+    <a class="btn btn-white" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" />WhatsApp</a>
+  </div>
+</div>

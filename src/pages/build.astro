@@ -1,16 +1,32 @@
 ---
 import Base from "../layouts/Base.astro";
-import ServicePage from "../components/ServicePage.astro";
+import PageHero from "../components/PageHero.astro";
+import ServiceList from "../components/ServiceList.astro";
+import Split from "../components/Split.astro";
+import CtaPanel from "../components/CtaPanel.astro";
 import { buildServices } from "../config/site";
 ---
-<Base title="Woodwork, Cabinetry and Building Services" description="Custom cabinetry and joinery, built-in storage, Murphy beds, staircases, tiling and timber roof frames in Cape Town.">
-  <ServicePage
-    eyebrow="Build"
-    title="Woodwork and building in Cape Town"
-    intro="Cabinets, storage, beds, staircases, tiling and roof frames, made to fit your space."
-    services={buildServices}
-    photosTitle="Build photos"
-    photoIds={["murphy-bed-built-in","staircase-timber-winder","understair-storage-bench","cabinetry-built-in-living-room","tiling-large-tile-levelling","tiling-wall-ladder","timber-roof-frame"]}
-    otherHref="/marine/" otherLabel="See Marine work"
-  />
+<Base title="Woodwork, Cabinetry and Building Services" description="Custom cabinetry and joinery, built-in storage, Murphy beds, staircases, tiling and timber roof frames in Cape Town."
+  preload="staircase-timber-winder" preloadSizes="(min-width: 1024px) 52vw, 100vw">
+  <PageHero kicker="Build" title="Woodwork and building, Cape Town." intro="Cabinets, storage, beds, staircases, tiling and roof frames, made to fit your space." photo="staircase-timber-winder" pos="50% 55%" preload>
+    <div class="mt-8"><a class="btn btn-signal" href="/contact/#enquiry">Ask about your job</a></div>
+  </PageHero>
+
+  <section class="section bg-white">
+    <div class="wrap grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4"><div class="lg:sticky lg:top-32"><p class="kicker">Services</p><h2 class="mt-3 text-[2.6rem] md:text-6xl">What we build</h2></div></div>
+      <div class="lg:col-span-8"><ServiceList items={buildServices} ids={["woodwork", "cabinetry", "storage", "murphy-beds", "staircases-list", "tiling-list", "roof-frames"]} /></div>
+    </div>
+  </section>
+
+  <Split id="staircases" kicker="Staircases and storage" title="Stairs, and storage under them" photos={["staircase-timber-winder", "understair-storage-bench"]} dark
+    text="Timber staircases with handrails and balustrades, and storage built into the space under a stair." />
+
+  <Split id="murphy-beds" kicker="Murphy beds and cabinetry" title="Beds that fold into the wall" photos={["murphy-bed-built-in"]} flip
+    text="A fold-down bed built into a timber wall unit, with bedside drawers in the same timber. Cabinets and cupboards are made to fit your space." />
+
+  <Split id="tiling" kicker="Tiling and roof frames" title="Tiles and timber frames" photos={["tiling-wall-ladder", "timber-roof-frame"]} dark
+    text="Wall tiling, including large tiles, and roof frames built in timber." />
+
+  <CtaPanel title="Tell us about your job." photo="murphy-bed-built-in" pos="50% 60%" />
 </Base>

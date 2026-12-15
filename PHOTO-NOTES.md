@@ -1,6 +1,6 @@
 # PHOTO-NOTES
 
-Originals are in `photos-original/` and are never edited. Web versions are in `public/images/` (EXIF and GPS removed, quality 80). Photos are never enlarged, so only one reaches 1600px wide. The rest go up to their real size (shown as "full").
+Originals are in `photos-original/` and are never edited. Web versions are in `public/images/` at 480, 800, 1200 and up to 1600px wide (EXIF and GPS removed, quality 80). Photos are never enlarged, so only one reaches 1600px wide. The rest stop at their real size.
 
 | Web name | Original file | What is visible | Category | Selfie? | Quality |
 |---|---|---|---|---|---|

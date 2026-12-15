@@ -17,16 +17,27 @@ export const site = {
   // share links and search engine data. This is a placeholder, not a real address.
   url: "https://rd-marine-build.pages.dev",
 
-  // TODO: ask Richard for business hours. Not shown on the site until known.
+  // ---------------------------------------------------------------------
+  // TRUST DATA. Every block below is empty on purpose. Nothing is known yet.
+  // When Richard supplies real information, fill it in here and the matching
+  // section on the site switches on by itself. Do not guess. Each item is also
+  // listed in TODO.md.
+  // ---------------------------------------------------------------------
+
+  // TODO: real customer reviews, with permission. Shape: { name, area?, text }
+  reviews: [] as { name: string; area?: string; text: string }[],
+  // TODO: years in business, as a number (for example 10). Leave null if unknown.
+  yearsInBusiness: null as number | null,
+  // TODO: certifications, registrations or insurance, only with proof. Shape: { name, detail? }
+  certifications: [] as { name: string; detail?: string }[],
+  // TODO: a real written guarantee. Shape: { title, text, points?: string[] }
+  guarantee: null as { title: string; text: string; points?: string[] } | null,
+  // TODO: business hours, for example "Mon to Fri 08:00 to 17:00". Leave null if unknown.
   hours: null as string | null,
-  // TODO: ask Richard which suburbs he covers. Only "Cape Town" is known.
-  suburbs: [] as string[],
-  // TODO: social media links (Facebook, Instagram). None known.
-  social: [] as string[],
-  // TODO: years in business, qualifications, insurance, reviews. None known, none shown.
-  years: null as number | null,
-  reviews: [] as { name: string; text: string }[],
-  qualifications: [] as string[],
+  // TODO: suburbs or areas Richard covers, beyond "Cape Town".
+  areas: [] as string[],
+  // TODO: social media links. Shape: { label: "Facebook", url: "https://..." }
+  social: [] as { label: string; url: string }[],
 };
 
 export const marineServices = [

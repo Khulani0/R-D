@@ -1,0 +1,63 @@
+---
+import Picture from "./Picture.astro";
+import Icons from "./Icons.astro";
+// Captions describe only what is visible. The small inset is a real tighter crop of the same photo.
+const jobs = [
+  { id: "murphy-bed-built-in", tag: "Build", title: "Murphy bed in a timber wall unit",
+    points: ["Fold-down double bed built into the wall unit", "Bedside drawers in the same timber"], z: 2.1, ox: "24%", oy: "72%" },
+  { id: "staircase-timber-winder", tag: "Build", title: "Timber staircase with turning steps",
+    points: ["Thick timber posts and wide treads", "Wooden handrail and balustrade"], z: 2.0, ox: "30%", oy: "88%" },
+  { id: "marine-galley-joinery", tag: "Marine", title: "Varnished cabinet in a boat galley",
+    points: ["Striped timber top", "Curved seat fixed to the side"], z: 2.0, ox: "14%", oy: "62%" },
+  { id: "marine-electrical-panel-victron", tag: "Marine", title: "Charger and inverter board",
+    points: ["Blue chargers and inverters on a white board", "Red battery switches and neat cable runs"], z: 2.1, ox: "55%", oy: "70%" },
+  { id: "tiling-wall-ladder", tag: "Build", title: "Large tiles going onto a wall",
+    points: ["Large-format tiles with spacers in the joints", "Adhesive ridges on the wall behind"], z: 2.0, ox: "36%", oy: "32%" },
+  { id: "timber-roof-frame", tag: "Build", title: "Timber roof frame over a patio",
+    points: ["Timber trusses and rafters", "Patio and sliding door below"], z: 1.9, ox: "58%", oy: "42%" },
+];
+const n = jobs.length;
+---
+<section id="showcase" class="bg-mist-100 section" style={`--n:${n}`}>
+  <div class="sc-outer">
+    <div class="sc-stick">
+      <div class="wrap w-full">
+        <div class="max-w-xl" data-reveal>
+          <p class="kicker">Finished work</p>
+          <h2 class="mt-3 text-[2.5rem] md:text-6xl">Jobs we have done</h2>
+        </div>
+        <div class="mt-8 lg:mt-10">
+          <div class="sc-track" id="sc-track" tabindex="0" aria-label="Finished jobs, swipe or use the arrows">
+            {jobs.map((j, i) => (
+              <article class={`sc-slide ${i === 0 ? "is-active" : ""}`} aria-label={`${i + 1} of ${n}: ${j.title}`}>
+                <div class="sc-text">
+                  <p class="text-slate-text font-medium">{i + 1} of {n} <span class="mx-2 text-mist-200">/</span> <span class="text-signal-ink">{j.tag}</span></p>
+                  <h3 class="mt-3 text-[1.9rem] md:text-5xl">{j.title}</h3>
+                  <ul class="mt-5 space-y-3 text-[1.05rem]">
+                    {j.points.map((p) => <li class="flex gap-4 items-start"><span class="mt-[.8em] block w-6 h-0.5 bg-signal shrink-0"></span>{p}</li>)}
+                  </ul>
+                </div>
+                <div class="sc-media">
+                  <div class="sc-main"><Picture id={j.id} sizes="(min-width: 1024px) 700px, (min-width: 640px) 88vw, 100vw" /></div>
+                  <div class="sc-inset" style={`--z:${j.z};--ox:${j.ox};--oy:${j.oy}`}><Picture id={j.id} alt="" sizes="260px" /></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="mt-6 flex items-center justify-between gap-4">
+            <div class="dotbar flex items-center -ml-2" id="sc-dots">
+              {jobs.map((j, i) => <button type="button" aria-label={`Show job ${i + 1}: ${j.title}`} aria-current={i === 0 ? "true" : "false"} data-i={i}></button>)}
+            </div>
+            <div class="sc-arrows gap-2">
+              <button type="button" id="sc-prev" class="w-12 h-12 rounded-full border border-ink-900/25 grid place-items-center hover:bg-ink-900 hover:text-white" aria-label="Previous job"><Icons name="left" /></button>
+              <button type="button" id="sc-next" class="w-12 h-12 rounded-full border border-ink-900/25 grid place-items-center hover:bg-ink-900 hover:text-white" aria-label="Next job"><Icons name="arrow" /></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    import "../scripts/showcase.ts";
+  </script>
+</section>

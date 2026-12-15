@@ -1,16 +1,49 @@
 ---
 import Base from "../layouts/Base.astro";
-import ServicePage from "../components/ServicePage.astro";
+import PageHero from "../components/PageHero.astro";
+import ServiceList from "../components/ServiceList.astro";
+import Split from "../components/Split.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import Picture from "../components/Picture.astro";
+import { byId } from "../data/photos";
 import { marineServices } from "../config/site";
+const more = ["marine-electrical-panel-garmin", "marine-wiring-looms-red", "marine-electrical-board-assembly"];
 ---
-<Base title="Marine Electrical Services" description="Marine electrical installation, boat wiring and rewiring, navigation and anchor lights, battery systems, inverters and solar in Cape Town.">
-  <ServicePage
-    eyebrow="Marine"
-    title="Marine electrical work in Cape Town"
-    intro="Wiring, batteries, inverters, solar, lights and equipment for boats."
-    services={marineServices}
-    photosTitle="Marine photos"
-    photoIds={["marine-electrical-panel-victron","marine-electrical-panel-garmin","marine-wiring-looms-red","marine-electrical-board-assembly","marine-wiring-loom-workshop","marine-galley-joinery"]}
-    otherHref="/build/" otherLabel="See Build work"
-  />
+<Base title="Marine Electrical Services" description="Marine electrical installation, boat wiring and rewiring, navigation and anchor lights, battery systems, inverters and solar in Cape Town."
+  preload="marine-wiring-loom-workshop" preloadSizes="(min-width: 1024px) 52vw, 100vw">
+  <PageHero kicker="Marine" title="Marine electrical, Cape Town." intro="Wiring, batteries, inverters, solar, lights and equipment for boats." photo="marine-wiring-loom-workshop" pos="50% 40%" preload>
+    <div class="mt-8"><a class="btn btn-signal" href="/contact/#enquiry">Ask about your boat</a></div>
+  </PageHero>
+
+  <section class="section bg-white">
+    <div class="wrap grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4"><div class="lg:sticky lg:top-32"><p class="kicker">Services</p><h2 class="mt-3 text-[2.6rem] md:text-6xl">What we fit</h2></div></div>
+      <div class="lg:col-span-8"><ServiceList items={marineServices} /></div>
+    </div>
+  </section>
+
+  <Split kicker="Power on board" title="Batteries, inverters and solar" photos={["marine-electrical-panel-victron"]}
+    text="Battery systems, inverters and solar power systems are part of the marine work we do. This board shows blue chargers and inverters with red battery switches." dark />
+
+  <Split kicker="Woodwork afloat" title="Timber work on boats" photos={["marine-galley-joinery"]} flip
+    text="Richard also works in timber. This varnished cabinet with a striped top and a curved seat is in a boat galley." />
+
+  <section class="section bg-mist-100">
+    <div class="wrap">
+      <h2 class="text-[2.5rem] md:text-6xl max-w-2xl" data-reveal>More marine photos</h2>
+      <ul class="mt-10 grid gap-4 md:grid-cols-3">
+        {more.map((id, i) => (
+          <li data-reveal data-delay={i * 100} class={i === 1 ? "md:mt-12" : ""}>
+            <figure>
+              <div class="rounded-xl overflow-hidden aspect-[4/5] bg-mist-200"><Picture id={id} sizes="(min-width: 768px) 380px, 100vw" class="w-full h-full object-cover" /></div>
+              <figcaption class="mt-3 text-sm text-slate-text">{byId(id).caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-12"><a href="/our-work/" class="btn btn-ink">See all our work</a></p>
+    </div>
+  </section>
+
+  <CtaPanel title="Tell us about your boat." photo="marine-electrical-board-assembly" />
 </Base>

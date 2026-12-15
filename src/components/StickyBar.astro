@@ -1,8 +1,0 @@
----
-import Icons from "./Icons.astro";
-import { site, waLink, defaultMessage } from "../config/site";
----
-<div class="md:hidden fixed inset-x-0 bottom-0 z-50 bg-navy-950/95 backdrop-blur border-t border-white/10 px-3 pt-2 grid grid-cols-2 gap-3" style="padding-bottom: calc(.5rem + env(safe-area-inset-bottom))">
-  <a class="btn btn-brass !min-h-14" href={`tel:${site.phone.tel}`}><Icons name="phone" class="w-5 h-5" />Call</a>
-  <a class="btn btn-wa !min-h-14" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" class="w-5 h-5" />WhatsApp</a>
-</div>

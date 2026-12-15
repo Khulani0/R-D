@@ -1,0 +1,27 @@
+---
+import { site } from "../config/site";
+// Only answers that are true from the known facts. Anything needing unknown facts is a TODO.
+const items = [
+  { q: "How do I get a quote?", a: "Call or send a WhatsApp message. Tell us what you need and send a few photos if you can. We look at the details and send you a quote." },
+  { q: "What work do you do?", a: "Marine electrical work on boats, and woodwork and building work. The Marine and Build pages list every service." },
+  { q: "Where do you work?", a: `We work in ${site.area}.` },
+  { q: "Can I send photos on WhatsApp?", a: `Yes. Photos help us understand the job. Send them to ${site.phone.display}.` },
+  { q: "Can I just phone?", a: `Yes. Call ${site.phone.display}, which is also on WhatsApp. ${site.phone2.display} is for calls only.` },
+];
+---
+<section class="section bg-white !pt-8 lg:!pt-16">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4" data-reveal>
+      <p class="kicker">Questions</p>
+      <h2 class="mt-3 text-[2.5rem] md:text-6xl">Quick answers</h2>
+    </div>
+    <div class="faq lg:col-span-8" data-reveal data-delay="100">
+      {items.map((it) => (
+        <details name="faq">
+          <summary>{it.q}<span class="plus" aria-hidden="true"></span></summary>
+          <div class="answer">{it.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
