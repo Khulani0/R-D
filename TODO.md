@@ -13,9 +13,11 @@ Nothing below is made up on the site. Each item lives in `src/config/site.ts`. F
 | Facebook, Instagram or other links | `social` | Footer buttons and search engine data |
 
 ## Other open items
+- [ ] Atmosphere images (max 3: hero, closing, work). None added yet. Source only from Unsplash or Pexels, see IMAGE-CREDITS.md. Until then those areas are plain dark panels.
+- [ ] More and better photos. Only 5 passed PHOTO-AUDIT.md. Wanted: battery and inverter installation, solar on a boat, navigation lights, finished tiling, a finished timber roof. Sharp, daylight, tidy area, no faces, original files from the phone (not forwarded through chat).
+- [ ] An About-style page. Add only when real company facts exist (who we are as a business, years, areas, certifications). Do not build it from invented text. Until then /about/ redirects to Contact.
 - [ ] Real domain name. Set `url` in `src/config/site.ts` (it is a placeholder today). It feeds the sitemap, robots.txt and share links.
-- [ ] Prices or "from" prices. None are shown. Do not add unless Richard gives them.
+- [ ] Prices or "from" prices. None are shown. Do not add unless the owner gives them.
 - [ ] FAQ answers that need facts we do not have (for example "do you cover my suburb?", "how long does a job take?"). They are not shown.
-- [ ] Better photos (see PHOTO-NOTES.md): the Garmin panel, the red wiring looms and the cabinetry room are the weakest. Only the Victron board photo is good enough for the hero, and it is only 1070px wide.
-- [ ] Richard to confirm the POPIA wording on the Privacy page and the contact form (no data stored, no cookies, WhatsApp hand-off).
-- [ ] The contact form opens WhatsApp for now. A real form service can be added later if Richard wants emails.
+- [ ] The owner to confirm the POPIA wording on the Privacy page and the contact form (no data stored, no cookies, WhatsApp hand-off) and the one footer line that names the owner.
+- [ ] The contact form opens WhatsApp for now. A real form service can be added later if emails are wanted.

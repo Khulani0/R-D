@@ -10,23 +10,13 @@ const data = gallery.map((p) => {
   const big = f.files[f.files.length - 1];
   return { src: `/images/${big.file}`, srcset: f.files.map((x) => `/images/${x.file} ${x.w}w`).join(", "), w: big.w, h: big.h, alt: p.alt, caption: p.caption };
 });
-const chips = [["all", "All"], ["marine", "Marine"], ["build", "Build"]];
 ---
-<Base title="Our Work" description="Photos of real marine electrical, woodwork, staircase, Murphy bed, tiling and roof frame jobs by RD Marine & Build in Cape Town.">
-  <PageHero kicker="Our work" title="Our work." intro="Real jobs, real photos. Tap a photo to see it bigger, then swipe for the next one." />
+<Base title="Selected Work" description="Selected jobs by RD Marine & Build in Cape Town: a timber staircase, a Murphy bed, built-in storage, boat galley joinery and marine wiring.">
+  <PageHero kicker="Selected work" title="Selected work." intro="A few jobs we are proud of. Tap a photo to see it bigger." mood />
 
   <section class="bg-mist-100 section !pt-10 lg:!pt-14">
     <div class="wrap">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex gap-2" role="group" aria-label="Filter photos">
-          {chips.map(([k, l], i) => (
-            <button type="button" data-filter={k} aria-pressed={i === 0 ? "true" : "false"}
-              class="chip min-h-12 px-6 rounded-full font-semibold border border-ink-900/20 bg-white aria-pressed:bg-ink-900 aria-pressed:text-white aria-pressed:border-ink-900 hover:border-ink-900">{l}</button>
-          ))}
-        </div>
-        <p id="count" class="text-slate-text" aria-live="polite"></p>
-      </div>
-      <ul id="grid" class="masonry mt-8 list-none">
+      <ul id="grid" class="masonry list-none">
         {gallery.map((p) => (
           <li data-cat={p.category}>
             <button type="button" class="open block w-full text-left group" aria-label={`View larger: ${p.caption}`}>
@@ -54,24 +44,15 @@ const chips = [["all", "All"], ["marine", "Marine"], ["build", "Build"]];
     <p id="lb-cap" class="text-white text-center px-6 py-4 shrink-0 text-lg" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))"></p>
   </div>
 
-  <CtaPanel title="Want something like this?" text="Send us a message and tell us about your job." photo="staircase-timber-winder" pos="50% 60%" />
+  <CtaPanel title="Want something like this?" text="Send us a message and tell us about your job." />
 
   <script is:inline define:vars={{ data }}>
     (function () {
       var items = [].slice.call(document.querySelectorAll("#grid li"));
-      var chips = [].slice.call(document.querySelectorAll(".chip"));
-      var count = document.getElementById("count");
       var lb = document.getElementById("lb"), stage = document.getElementById("lb-stage"), img = null;
       var cap = document.getElementById("lb-cap"), num = document.getElementById("lb-n");
       var list = [], pos = 0, lastFocus = null;
-      function visible() { return items.filter(function (li) { return !li.hidden; }); }
-      function filter(k) {
-        items.forEach(function (li) { li.hidden = k !== "all" && li.dataset.cat !== k; });
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === k ? "true" : "false"); });
-        count.textContent = visible().length + " photos";
-      }
-      chips.forEach(function (c) { c.addEventListener("click", function () { filter(c.dataset.filter); }); });
-      filter("all");
+      function visible() { return items; }
       function show(i) {
         pos = (i + list.length) % list.length;
         var d = data[items.indexOf(list[pos])];

@@ -1,5 +1,27 @@
 # Testing report: RD Marine & Build (branch redesign-v2)
 
+## Round 2: photo cut, business voice, shorter pages
+Changes tested: only 5 photos kept (see PHOTO-AUDIT.md), About page removed, "we" and "us" copy, Selected Work page without filters, showcase of 5 jobs, new hero with the real photo in a smaller frame, optional atmosphere image slots.
+
+- **Build:** `npm run build` passes with zero warnings. 8 pages built (home, marine, build, our-work, contact, privacy, photo-check, and the /about/ redirect).
+- **Click tests (tests/e2e.mjs):** 133 passed, 0 failed. Updated for the removed page: menu now has 4 links, Selected Work has 5 photos and no filter chips, lightbox swipe and keyboard still work on 5 photos, the showcase steps through 5 jobs in order. New checks: no personal name on any page except the footer line and Privacy, no link to /about/, no selfies, /about/ redirects to Contact, sitemap has no About or photo-check, robots.txt blocks photo-check, photo-check is noindex and not linked, buttons say "Call us" and "WhatsApp us", atmosphere images are not in the work grid. No console errors or warnings. Every internal link returns 200.
+- **Every page at 360, 390, 430, 768, 1024 and 1440:** no sideways scroll, all images loaded with alt text, width and height, layout shift 0.02 or less, one h1, no heading jumps.
+- **Screenshots (390, 1440, plus the 1920 hero):** viewed. Fixed along the way: hero headline wrapping to four lines on desktop, a caption hidden behind the inset photo on Build, and holes in the Selected Work grid (now two columns).
+- **Axe (WCAG 2 A, AA, 2.1, 2.2 AA, best practice), phone and desktop:** 0 violations.
+- **Lighthouse mobile:** Home 99/100/100/100 (LCP 2.2 s, CLS 0, TBT 20 ms). Marine, Build, Our Work, Contact and Privacy 100 in all four. CLS 0 everywhere.
+
+### Hero at 1440 and 1920
+The old Victron photo was only 1070px wide and had to be stretched across the screen, so it looked soft at 1920. Now the hero is a dark panel with the real photo (red wiring looms, 1295px wide) in a frame about 580px wide, plus a small staircase inset. The photo is shown at or below its real size, so it is sharp at 1440 and 1920 and on phones. When an atmosphere image is added it fills the background behind the dark overlay.
+
+### Not tested
+- No atmosphere images exist yet, so those slots (hero background, closing panel, page headings) have only been tested empty. Once images are added the pages need one more screenshot pass for text contrast over the images.
+
+## Still open
+See TODO.md. In short: atmosphere images, more and better photos, a real domain, the owner to confirm POPIA wording and the footer line, an About page only when real company facts exist.
+
+---
+
+## Round 1 (kept for the record)
 ## Build
 - `npm run build` passes with zero warnings or deprecations.
 

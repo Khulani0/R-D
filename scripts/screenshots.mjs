@@ -3,7 +3,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 const base = process.env.BASE || "http://localhost:4322";
-const pages = ["", "marine/", "build/", "our-work/", "about/", "contact/", "privacy/"];
+const pages = ["", "marine/", "build/", "our-work/", "contact/", "privacy/"];
 const widths = (process.env.WIDTHS || "360,390,430,768,1024,1440").split(",").map(Number);
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
 fs.mkdirSync("screenshots", { recursive: true });

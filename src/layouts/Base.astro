@@ -26,7 +26,6 @@ const jsonLd: Record<string, unknown> = {
   email: site.email,
   areaServed: [{ "@type": "City", name: site.area }, ...site.areas.map((a) => ({ "@type": "Place", name: a }))],
   address: { "@type": "PostalAddress", addressLocality: site.area, addressCountry: "ZA" },
-  founder: { "@type": "Person", name: site.owner },
   makesOffer: [...marineServices, ...buildServices].map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title } })),
 };
 if (site.social.length) jsonLd.sameAs = site.social.map((s) => s.url);

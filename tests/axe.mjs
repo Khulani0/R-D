@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 const base = process.env.BASE || "http://localhost:4322";
-const pages = ["/", "/marine/", "/build/", "/our-work/", "/about/", "/contact/", "/privacy/", "/404.html"];
+const pages = ["/", "/marine/", "/build/", "/our-work/", "/contact/", "/privacy/", "/404.html"];
 const b = await chromium.launch();
 let total = 0;
 for (const [w, h] of [[390, 844], [1440, 900]]) {

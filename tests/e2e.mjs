@@ -2,7 +2,7 @@
 // node tests/e2e.mjs
 import { chromium } from "playwright";
 const base = process.env.BASE || "http://localhost:4322";
-const pages = ["/", "/marine/", "/build/", "/our-work/", "/about/", "/contact/", "/privacy/"];
+const pages = ["/", "/marine/", "/build/", "/our-work/", "/contact/", "/privacy/"];
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log("  ok   ", m); } else { fail++; console.log("  FAIL ", m); } };
 const b = await chromium.launch();
@@ -29,7 +29,7 @@ ok(await p.locator("#menu").evaluate((e) => e.hasAttribute("inert")), "closed me
 await p.tap("#menu-open"); await p.waitForTimeout(450);
 ok(await p.locator("#menu").getAttribute("data-open") === "true", "menu opens");
 ok(await p.locator("#menu-open").getAttribute("aria-expanded") === "true", "aria-expanded true");
-ok(await p.locator("#menu a.menu-link").count() === 5, "menu has 5 links");
+ok(await p.locator("#menu a.menu-link").count() === 4, "menu has 4 links (no About page)");
 await p.tap("#menu-close"); await p.waitForTimeout(450);
 ok(await p.locator("#menu").getAttribute("data-open") === "false", "menu closes with close button");
 await p.tap("#menu-open"); await p.waitForTimeout(400); await p.keyboard.press("Escape"); await p.waitForTimeout(400);
@@ -75,20 +75,17 @@ ok(await p.locator("#sc-dots button").nth(0).getAttribute("aria-current") === "t
 const dotBox = await p.locator("#sc-dots button").first().boundingBox();
 ok(dotBox.width >= 47 && dotBox.height >= 47, `dots are 48px tap targets (${Math.round(dotBox.width)}x${Math.round(dotBox.height)})`);
 
-console.log("Our Work: filter and lightbox (touch)");
+console.log("Selected Work: no filters, lightbox (touch)");
 await go(p, "/our-work/");
-ok((await p.textContent("#count")).trim() === "13 photos", "13 photos shown");
-await p.tap('[data-filter="marine"]'); ok((await p.textContent("#count")).trim() === "6 photos", "Marine filter shows 6");
-await p.tap('[data-filter="build"]'); ok((await p.textContent("#count")).trim() === "7 photos", "Build filter shows 7");
-ok(await p.locator('[data-filter="build"]').getAttribute("aria-pressed") === "true", "pressed state follows filter");
-await p.tap('[data-filter="all"]');
+ok((await p.locator("#grid li").count()) === 5, "5 photos shown");
+ok((await p.locator("[data-filter]").count()) === 0, "no filter chips");
 await p.locator("#grid li .open").first().tap(); await p.waitForSelector("#lb.flex");
-ok((await p.textContent("#lb-n")).trim() === "1 of 13", "lightbox opens on first photo");
+ok((await p.textContent("#lb-n")).trim() === "1 of 5", "lightbox opens on first photo");
 ok((await p.locator("#lb-img").getAttribute("alt")).length > 10, "lightbox photo has alt text");
 const swipe = (dx) => p.evaluate((dx) => { const lb = document.getElementById("lb"); const mk = (t, x) => new TouchEvent(t, { bubbles: true, changedTouches: [new Touch({ identifier: 1, target: lb, clientX: x, clientY: 400 })] }); lb.dispatchEvent(mk("touchstart", 200)); lb.dispatchEvent(mk("touchend", 200 + dx)); }, dx);
-await swipe(-140); ok((await p.textContent("#lb-n")).trim() === "2 of 13", "swipe left goes to next");
-await swipe(140); ok((await p.textContent("#lb-n")).trim() === "1 of 13", "swipe right goes back");
-await swipe(-10); ok((await p.textContent("#lb-n")).trim() === "1 of 13", "tiny movement is ignored");
+await swipe(-140); ok((await p.textContent("#lb-n")).trim() === "2 of 5", "swipe left goes to next");
+await swipe(140); ok((await p.textContent("#lb-n")).trim() === "1 of 5", "swipe right goes back");
+await swipe(-10); ok((await p.textContent("#lb-n")).trim() === "1 of 5", "tiny movement is ignored");
 await p.tap("#lb-close"); ok(await p.locator("#lb").isHidden(), "close button closes lightbox");
 ok(await p.evaluate(() => document.documentElement.style.overflow === ""), "page scroll restored after closing");
 
@@ -131,15 +128,15 @@ for (const f of [0.05, 0.3, 0.5, 0.7, 0.95]) {
   await p.evaluate((y) => window.scrollTo(0, y), top + range * f); await p.waitForTimeout(500);
   seen.push(await p.evaluate(() => [...document.querySelectorAll("#sc-dots button")].findIndex((d) => d.getAttribute("aria-current") === "true")));
 }
-ok(seen.join(",") === "0,1,3,4,5" || (seen[0] === 0 && seen[4] === 5 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
+ok(seen.join(",") === "0,1,2,3,4" || (seen[0] === 0 && seen[seen.length - 1] === 4 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
 await p.locator("#sc-dots button").nth(1).click(); await p.waitForTimeout(1500);
 ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "clicking a dot scrolls to that job");
-console.log("Our Work: lightbox keyboard");
+console.log("Selected Work: lightbox keyboard");
 await go(p, "/our-work/");
 await p.locator("#grid li .open").nth(2).click(); await p.waitForSelector("#lb.flex");
-ok((await p.textContent("#lb-n")).trim() === "3 of 13", "opens on the clicked photo");
-await p.keyboard.press("ArrowRight"); ok((await p.textContent("#lb-n")).trim() === "4 of 13", "ArrowRight goes next");
-await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); ok((await p.textContent("#lb-n")).trim() === "2 of 13", "ArrowLeft goes back");
+ok((await p.textContent("#lb-n")).trim() === "3 of 5", "opens on the clicked photo");
+await p.keyboard.press("ArrowRight"); ok((await p.textContent("#lb-n")).trim() === "4 of 5", "ArrowRight goes next");
+await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); ok((await p.textContent("#lb-n")).trim() === "2 of 5", "ArrowLeft goes back");
 await p.keyboard.press("Escape"); ok(await p.locator("#lb").isHidden(), "Escape closes");
 ok(await p.evaluate(() => document.activeElement.classList.contains("open")), "focus returns to the photo you opened");
 console.log("Keyboard focus is visible");
@@ -186,6 +183,28 @@ const html = await (await rq.get(base + "/")).text();
 for (const t of ["What customers say", "Guarantee", "years in business", "In business"]) ok(!html.includes(t), `home page does not contain "${t}"`);
 const all = (await Promise.all(pages.map(async (u) => (await rq.get(base + u)).text()))).join("\n");
 ok(!all.includes("—") && !all.includes("–"), "no em or en dashes anywhere in the pages");
+
+console.log("\n== Business, not personal ==");
+for (const u of pages) {
+  const h = await (await rq.get(base + u)).text();
+  const body = h.replace(/<footer[\s\S]*<\/footer>/, "");
+  const named = /Richard|Ntalimanja/.test(body);
+  ok(u === "/privacy/" ? true : !named, `${u} has no personal name outside the footer`);
+  ok(!/href="\/about\/?"/.test(h), `${u} has no link to the removed About page`);
+  ok(!/Selfie|selfie/.test(h), `${u} has no selfie`);
+}
+const ab = await rq.get(base + "/about/"); const abt = await ab.text();
+ok(ab.status() === 200 && abt.includes('url=/contact/'), "old /about/ address redirects to Contact");
+const sm = await (await rq.get(base + "/sitemap-0.xml")).text();
+ok(!sm.includes("/about") && !sm.includes("photo-check"), "sitemap has no About or photo-check");
+const rb = await (await rq.get(base + "/robots.txt")).text();
+ok(rb.includes("Disallow: /photo-check"), "robots.txt blocks photo-check");
+const pc = await (await rq.get(base + "/photo-check/")).text();
+ok(/name="robots" content="noindex/.test(pc), "photo-check is noindex");
+ok(!all.includes("/photo-check"), "no page links to photo-check");
+const hom = await (await rq.get(base + "/")).text();
+ok(/Call us/.test(hom) && /WhatsApp us/.test(hom), "buttons say Call us and WhatsApp us");
+ok(!/atmo-/.test(await (await rq.get(base + "/our-work/")).text().then((t) => t.replace(/<section[^>]*>[\s\S]*?<\/section>/, ""))), "atmosphere images are not in the work grid");
 await b.close();
 
 console.log("\n== Console ==");

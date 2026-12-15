@@ -3,18 +3,16 @@ import Picture from "./Picture.astro";
 import Icons from "./Icons.astro";
 // Captions describe only what is visible. The small inset is a real tighter crop of the same photo.
 const jobs = [
-  { id: "murphy-bed-built-in", tag: "Build", title: "Murphy bed in a timber wall unit",
-    points: ["Fold-down double bed built into the wall unit", "Bedside drawers in the same timber"], z: 2.1, ox: "24%", oy: "72%" },
   { id: "staircase-timber-winder", tag: "Build", title: "Timber staircase with turning steps",
     points: ["Thick timber posts and wide treads", "Wooden handrail and balustrade"], z: 2.0, ox: "30%", oy: "88%" },
+  { id: "murphy-bed-built-in", tag: "Build", title: "Murphy bed in a timber wall unit",
+    points: ["Fold-down double bed built into the wall unit", "Bedside drawers in the same timber"], z: 2.1, ox: "24%", oy: "72%" },
+  { id: "understair-storage-bench", tag: "Build", title: "Storage built under a stair",
+    points: ["Open shelf and a cupboard under the slope", "Vertical timber boards on the doors"], z: 2.0, ox: "40%", oy: "75%" },
   { id: "marine-galley-joinery", tag: "Marine", title: "Varnished cabinet in a boat galley",
     points: ["Striped timber top", "Curved seat fixed to the side"], z: 2.0, ox: "14%", oy: "62%" },
-  { id: "marine-electrical-panel-victron", tag: "Marine", title: "Charger and inverter board",
-    points: ["Blue chargers and inverters on a white board", "Red battery switches and neat cable runs"], z: 2.1, ox: "55%", oy: "70%" },
-  { id: "tiling-wall-ladder", tag: "Build", title: "Large tiles going onto a wall",
-    points: ["Large-format tiles with spacers in the joints", "Adhesive ridges on the wall behind"], z: 2.0, ox: "36%", oy: "32%" },
-  { id: "timber-roof-frame", tag: "Build", title: "Timber roof frame over a patio",
-    points: ["Timber trusses and rafters", "Patio and sliding door below"], z: 1.9, ox: "58%", oy: "42%" },
+  { id: "marine-wiring-looms-red", tag: "Marine", title: "Tied red cable bundles on a panel",
+    points: ["Cable bundles held with black ties", "Labelled terminals down the panel"], z: 2.0, ox: "30%", oy: "55%" },
 ];
 const n = jobs.length;
 ---

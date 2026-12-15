@@ -6,8 +6,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
   { href: "/marine/", label: "Marine" },
   { href: "/build/", label: "Build" },
-  { href: "/our-work/", label: "Our Work" },
-  { href: "/about/", label: "About Richard" },
+  { href: "/our-work/", label: "Selected Work" },
   { href: "/contact/", label: "Contact" },
 ];
 const cur = (h: string) => path === h.replace(/\/$/, "");

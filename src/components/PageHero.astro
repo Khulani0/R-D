@@ -1,17 +1,18 @@
 ---
-import Picture from "./Picture.astro";
-const { kicker, title, intro, photo, pos = "50% 50%", preload = false } = Astro.props;
+import Atmo from "./Atmo.astro";
+// Page heading on a dark panel. An optional mood image (never our work) shows behind it when one exists.
+const { kicker, title, intro, mood = false } = Astro.props;
 ---
 <section class="relative bg-ink-950 text-white on-dark overflow-hidden">
-  {photo && (
-    <div class="absolute inset-y-0 right-0 w-full lg:w-[52%] overflow-hidden" aria-hidden="true">
-      <Picture id={photo} alt="" eager={preload} sizes="(min-width: 1024px) 52vw, 100vw" class="hero-photo w-full h-full object-cover photo-dim" style={`object-position:${pos}`} />
-      <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/45 lg:via-ink-950/55 lg:to-ink-950/10"></div>
+  {mood && (
+    <div class="absolute inset-0" aria-hidden="true">
+      <Atmo slot="work" sizes="100vw" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-ink-950/60"></div>
     </div>
   )}
-  <div class={`wrap relative ${photo ? "pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 min-h-[26rem]" : "pt-16 pb-14 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24"}`}>
+  <div class="wrap relative pt-16 pb-14 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24">
     <p class="kicker">{kicker}</p>
-    <h1 class="mt-4 text-[3rem] md:text-7xl lg:text-8xl max-w-3xl" >{title}</h1>
+    <h1 class="mt-4 text-[3rem] md:text-7xl lg:text-8xl max-w-3xl">{title}</h1>
     {intro && <p class="mt-6 text-lg md:text-xl text-white/75 max-w-xl">{intro}</p>}
     <slot />
   </div>

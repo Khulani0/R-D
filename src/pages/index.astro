@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Picture from "../components/Picture.astro";
+import Atmo from "../components/Atmo.astro";
 import Icons from "../components/Icons.astro";
 import Showcase from "../components/Showcase.astro";
 import Process from "../components/Process.astro";
@@ -10,10 +11,10 @@ import Reviews from "../components/Reviews.astro";
 import Credentials from "../components/Credentials.astro";
 import GuaranteePanel from "../components/GuaranteePanel.astro";
 import { site, waLink, defaultMessage } from "../config/site";
+import { byId } from "../data/photos";
 
 const facts = [
   { v: site.area, l: "Based in" },
-  { v: site.owner, l: "Owner" },
   { v: site.phone.display, l: "Call or WhatsApp" },
   { v: "Send photos", l: "For a quote" },
 ];
@@ -22,30 +23,41 @@ const tile = "group relative isolate overflow-hidden rounded-xl bg-ink-800 text-
 ---
 <Base
   title="Marine Electrical and Custom Woodwork in Cape Town"
-  description="RD Marine & Build does marine electrical work and custom woodwork, staircases, cabinetry and tiling in Cape Town. Call or WhatsApp Richard."
-  preload="marine-electrical-panel-victron"
-  preloadSizes="(min-width: 1024px) 64vw, 100vw"
+  description="RD Marine & Build does marine electrical work and custom woodwork, staircases, cabinetry and tiling in Cape Town. Call or WhatsApp us."
+  preload="marine-wiring-looms-red"
+  preloadSizes="(min-width: 1024px) 600px, 100vw"
 >
-  <!-- 1. Hero -->
-  <section class="relative bg-ink-950 text-white on-dark overflow-hidden lg:min-h-[min(52rem,calc(100svh-7.5rem))] lg:flex lg:flex-col lg:justify-end">
-    <div class="relative h-[46svh] min-h-[17rem] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:left-[38%] lg:h-auto" aria-hidden="true">
-      <Picture id="marine-electrical-panel-victron" eager alt="" sizes="(min-width: 1024px) 64vw, 100vw" class="hero-photo w-full h-full object-cover photo-dim" style="object-position:50% 60%" />
-      <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/35 to-ink-950/15 lg:bg-gradient-to-r lg:from-ink-950 lg:via-ink-950/60 lg:to-ink-950/0"></div>
-    </div>
-    <div class="wrap relative -mt-10 pb-14 lg:mt-0 lg:pt-24 lg:pb-24">
-      <p class="kicker">Cape Town</p>
-      <h1 class="mt-4 text-[3.5rem] max-[380px]:text-[2.95rem] sm:text-[5rem] lg:text-[7rem] max-w-4xl leading-[.95]">Boats wired.<br />Rooms built.</h1>
-      <p class="mt-6 text-lg md:text-xl text-white/80 max-w-lg">Marine electrical work and custom woodwork in {site.area}. Call or WhatsApp Richard to talk about your job.</p>
-      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-        <a class="btn btn-signal !min-h-14 !px-8 text-lg" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" />WhatsApp Richard</a>
-        <a class="inline-flex items-center justify-center gap-2 min-h-12 font-semibold text-white/90 hover:text-signal" href={`tel:${site.phone.tel}`}><Icons name="phone" />or call {site.phone.display}</a>
+  <!-- 1. Hero. Dark panel. An atmosphere image fills the background when one is added; the real work sits in a smaller frame. -->
+  <section class="relative bg-ink-950 text-white on-dark overflow-hidden">
+    <Atmo slot="hero" eager class="absolute inset-0 w-full h-full object-cover hero-photo" />
+    <div class="absolute inset-0 bg-ink-950/55" aria-hidden="true"></div>
+    <div class="wrap relative grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:py-28">
+      <div class="lg:col-span-6">
+        <p class="kicker">Cape Town</p>
+        <h1 class="mt-4 text-[3.5rem] max-[380px]:text-[2.95rem] sm:text-[5rem] lg:text-[5rem] xl:text-[5.6rem] leading-[.95]">Boats wired.<br />Rooms built.</h1>
+        <p class="mt-6 text-lg md:text-xl text-white/80 max-w-lg">Marine electrical work and custom woodwork in {site.area}. Call or WhatsApp us to talk about your job.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a class="btn btn-signal !min-h-14 !px-8 text-lg" href={`tel:${site.phone.tel}`}><Icons name="phone" />Call us</a>
+          <a class="btn btn-line !min-h-14 !px-8 text-lg" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" />WhatsApp us</a>
+        </div>
+      </div>
+      <div class="lg:col-span-6 relative pb-14 sm:pb-16">
+        <figure>
+          <div class="rounded-xl overflow-hidden border border-white/15 bg-ink-800 aspect-[4/3.3]">
+            <Picture id="marine-wiring-looms-red" eager sizes="(min-width: 1024px) 600px, 100vw" class="w-full h-full object-cover" style="object-position:50% 45%" />
+          </div>
+          <figcaption class="mt-3 text-sm text-white/60">{byId("marine-wiring-looms-red").caption}</figcaption>
+        </figure>
+        <div class="absolute right-3 bottom-0 w-[34%] max-w-[210px] rounded-lg overflow-hidden border-[5px] border-white shadow-2xl aspect-[3/4] bg-mist-200" aria-hidden="false">
+          <Picture id="staircase-timber-winder" sizes="210px" class="w-full h-full object-cover" style="object-position:50% 70%" />
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 2. Facts band (facts only, no statistics) -->
   <section class="bg-ink-700 text-white on-dark">
-    <dl class="wrap grid lg:grid-cols-4 divide-y divide-white/15 lg:divide-y-0 lg:gap-x-8 py-4 lg:py-12">
+    <dl class="wrap grid lg:grid-flow-col lg:auto-cols-fr divide-y divide-white/15 lg:divide-y-0 lg:gap-x-8 py-4 lg:py-12">
       {facts.map((f) => (
         <div class="flex items-baseline justify-between gap-6 py-4 lg:block lg:py-0">
           <dt class="text-xs font-semibold tracking-[.14em] uppercase text-white/60 shrink-0">{f.l}</dt>
@@ -63,12 +75,12 @@ const tile = "group relative isolate overflow-hidden rounded-xl bg-ink-800 text-
   <section class="section bg-white">
     <div class="wrap">
       <div class="grid gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
-        <h2 class="text-[2.75rem] md:text-7xl lg:col-span-7">Two trades.<br />One owner.</h2>
-        <p class="text-lg text-slate-text lg:col-span-4 lg:col-start-9">Richard does marine electrical work on boats, and woodwork and building work on land.</p>
+        <h2 class="text-[2.75rem] md:text-7xl lg:col-span-7">Two trades.<br />One business.</h2>
+        <p class="text-lg text-slate-text lg:col-span-4 lg:col-start-9">We do marine electrical work on boats, and woodwork and building work on land.</p>
       </div>
       <div class="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-12 lg:grid-rows-[repeat(2,minmax(17rem,1fr))] lg:gap-4">
         <a href="/marine/" class={`${tile} col-span-2 min-h-[28rem] lg:col-span-6 lg:row-span-2`} data-reveal>
-          <Picture id="marine-wiring-loom-workshop" alt="" sizes="(min-width: 1024px) 560px, 100vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 35%" />
+          <Picture id="marine-galley-joinery" alt="" sizes="(min-width: 1024px) 560px, 100vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 40%" />
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/45 to-transparent"></div>
           <div class="relative h-full flex flex-col justify-end p-6 md:p-9 min-h-[28rem]">
             <p class="kicker kicker-dark">Marine</p>
@@ -91,10 +103,10 @@ const tile = "group relative isolate overflow-hidden rounded-xl bg-ink-800 text-
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent"></div>
           <div class="relative h-full flex flex-col justify-end p-5 min-h-[17rem]"><h3 class="text-2xl md:text-3xl">Staircases</h3></div>
         </a>
-        <a href="/build/#tiling" class={`${tile} min-h-[17rem] lg:col-span-3`} data-reveal data-delay="200">
-          <Picture id="tiling-large-tile-levelling" alt="" sizes="(min-width: 1024px) 280px, 50vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 40%" />
+        <a href="/build/#staircases" class={`${tile} min-h-[17rem] lg:col-span-3`} data-reveal data-delay="200">
+          <Picture id="understair-storage-bench" alt="" sizes="(min-width: 1024px) 280px, 50vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:60% 60%" />
           <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/30 to-transparent"></div>
-          <div class="relative h-full flex flex-col justify-end p-5 min-h-[17rem]"><h3 class="text-2xl md:text-3xl">Tiling</h3></div>
+          <div class="relative h-full flex flex-col justify-end p-5 min-h-[17rem]"><h3 class="text-2xl md:text-3xl">Built-in storage</h3></div>
         </a>
       </div>
     </div>
@@ -112,13 +124,12 @@ const tile = "group relative isolate overflow-hidden rounded-xl bg-ink-800 text-
       <div class="bg-ink-900 text-white rounded-2xl p-7 md:p-16 grid gap-10 lg:grid-cols-12 on-dark" data-reveal>
         <div class="lg:col-span-6">
           <p class="kicker">What you can check</p>
-          <h2 class="mt-3 text-[2.6rem] md:text-6xl">Real work. A named owner.</h2>
-          <p class="mt-6 text-white/75 text-lg max-w-md">{site.name} is owned by {site.owner}. Here is what you can see for yourself.</p>
+          <h2 class="mt-3 text-[2.6rem] md:text-6xl">Real work. Direct contact.</h2>
+          <p class="mt-6 text-white/75 text-lg max-w-md">Here is what you can check for yourself before you get in touch.</p>
         </div>
         <ul class="lg:col-span-6 divide-y divide-white/10 border-y border-white/10 self-center">
           {[
-            ["Owner named", `${site.owner} owns ${site.name}.`],
-            ["Real photos", "Every photo on this site is real work."],
+            ["Real photos", "Every photo of our work on this site is a real job we did."],
             ["Direct contact", "Call or WhatsApp the number on this page."],
             ["Clear steps", "Tell us, get a quote, we do the work."],
           ].map(([t, d]) => (

@@ -4,14 +4,10 @@ import "../styles/global.css";
 import meta from "../../scripts/photo-meta.json";
 const m = meta as Record<string, { w: number; h: number; files: { w: number; h: number; file: string }[] }>;
 const rows = [
-  { id: "marine-electrical-panel-victron", title: "Victron board (home hero)",
-    did: "Cropped the empty upper wall. Lifted the dim exposure and set white and black points per colour. Light noise reduction. Gentle sharpening. Nothing else changed." },
-  { id: "marine-electrical-panel-garmin", title: "Garmin panel",
-    did: "Cropped to the panel, away from the washed-out white door frame. Recovered local contrast and exposure. Light noise reduction. Gentle sharpening." },
   { id: "marine-wiring-looms-red", title: "Red wiring looms",
     did: "Cropped to leave out the bright glare blob on the right. Slight exposure and contrast lift. Light noise reduction. Gentle sharpening." },
-  { id: "cabinetry-built-in-living-room", title: "Cabinetry room",
-    did: "Cropped tighter on the timber units. Vacuum cleaner body and sofa are outside the frame; the cable and hose on the floor remain because they are in the photo. Light noise reduction. Gentle sharpening." },
+  { id: "understair-storage-bench", title: "Under-stair storage",
+    did: "Cropped to leave out the washing machine, black cable and hose at the edges. No tone change." },
 ];
 const big = (k: string) => { const f = m[k].files; return f[f.length - 1]; };
 const set = (k: string) => m[k].files.map((x) => `/images/${x.file} ${x.w}w`).join(", ");

@@ -62,4 +62,4 @@ export const buildServices = [
 export const waLink = (message?: string) =>
   message ? `${site.whatsapp.url}?text=${encodeURIComponent(message)}` : site.whatsapp.url;
 
-export const defaultMessage = "Hi Richard, I found your website and I need help with a job in Cape Town.";
+export const defaultMessage = "Hi, I found your website and I need help with a job in Cape Town.";

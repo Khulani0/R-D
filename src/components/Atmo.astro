@@ -1,0 +1,13 @@
+---
+// Decorative mood image behind a heading. Renders nothing when the slot has no image.
+import { atmo, type Slot } from "../config/atmosphere";
+interface Props { slot: Slot; sizes?: string; eager?: boolean; class?: string; style?: string; }
+const { slot, sizes = "100vw", eager = false, class: cls = "", style } = Astro.props;
+const a = atmo(slot);
+const big = a ? a.files[a.files.length - 1] : null;
+---
+{a && big && (
+  <img src={`/images/${big.file}`} srcset={a.files.map((x) => `/images/${x.file} ${x.w}w`).join(", ")} sizes={sizes}
+    width={big.w} height={big.h} alt="" role="presentation" class={`photo photo-dim ${cls}`} style={style}
+    loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={eager ? "high" : undefined} />
+)}

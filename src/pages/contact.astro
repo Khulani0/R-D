@@ -73,7 +73,7 @@ const row = "group flex items-center justify-between gap-4 border-t border-ink-9
         flag(f.name, "name-err", !name); flag(f.msg, "msg-err", !msg);
         if (!name) { f.name.focus(); return; }
         if (!msg) { f.msg.focus(); return; }
-        var text = "Hi Richard, my name is " + name + ".\nI need: " + f.type.value + ".\n" + msg + (phone ? "\nMy number: " + phone : "");
+        var text = "Hi, my name is " + name + ".\nI need: " + f.type.value + ".\n" + msg + (phone ? "\nMy number: " + phone : "");
         window.location.href = wa + "?text=" + encodeURIComponent(text);
       });
     })();
