@@ -5,11 +5,11 @@ import Footer from "../components/Footer.astro";
 import FloatingPill from "../components/FloatingPill.astro";
 import { site, marineServices, buildServices } from "../config/site";
 import { files } from "../data/photos";
-import headingFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
-import bodyFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
-interface Props { title: string; description: string; preload?: string; preloadSizes?: string; }
-const { title, description, preload, preloadSizes = "100vw" } = Astro.props;
+interface Props { title: string; description: string; preload?: string; preloadSizes?: string; footerFade?: boolean; }
+const { title, description, preload, preloadSizes = "100vw", footerFade = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL("/og-image.png", site.url).href;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
@@ -38,7 +38,7 @@ if (site.hours) jsonLd.openingHours = site.hours;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b141c" />
+    <meta name="theme-color" content="#0a1015" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
@@ -62,7 +62,7 @@ if (site.hours) jsonLd.openingHours = site.hours;
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:bg-white focus:text-ink-900 focus:p-3 focus:rounded">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer fade={footerFade} />
     <FloatingPill />
     <script>import "../scripts/site.ts";</script>
   </body>
