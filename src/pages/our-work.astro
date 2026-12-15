@@ -48,7 +48,7 @@ const chips = [["all", "All"], ["marine", "Marine"], ["build", "Build"]];
     </div>
     <div class="relative flex-1 min-h-0 flex items-center justify-center px-3 md:px-20">
       <button id="lb-prev" type="button" class="absolute left-2 md:left-6 z-10 w-12 h-12 rounded-full bg-ink-900/80 border border-white/20 text-white grid place-items-center" aria-label="Previous photo"><Icons name="left" class="w-6 h-6" /></button>
-      <img id="lb-img" alt="" class="photo max-w-full max-h-full object-contain select-none rounded-lg" draggable="false" />
+      <div id="lb-stage" class="contents"></div>
       <button id="lb-next" type="button" class="absolute right-2 md:right-6 z-10 w-12 h-12 rounded-full bg-ink-900/80 border border-white/20 text-white grid place-items-center" aria-label="Next photo"><Icons name="arrow" class="w-6 h-6" /></button>
     </div>
     <p id="lb-cap" class="text-white text-center px-6 py-4 shrink-0 text-lg" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))"></p>
@@ -61,7 +61,7 @@ const chips = [["all", "All"], ["marine", "Marine"], ["build", "Build"]];
       var items = [].slice.call(document.querySelectorAll("#grid li"));
       var chips = [].slice.call(document.querySelectorAll(".chip"));
       var count = document.getElementById("count");
-      var lb = document.getElementById("lb"), img = document.getElementById("lb-img");
+      var lb = document.getElementById("lb"), stage = document.getElementById("lb-stage"), img = null;
       var cap = document.getElementById("lb-cap"), num = document.getElementById("lb-n");
       var list = [], pos = 0, lastFocus = null;
       function visible() { return items.filter(function (li) { return !li.hidden; }); }
@@ -75,6 +75,7 @@ const chips = [["all", "All"], ["marine", "Marine"], ["build", "Build"]];
       function show(i) {
         pos = (i + list.length) % list.length;
         var d = data[items.indexOf(list[pos])];
+        if (!img) { img = document.createElement("img"); img.id = "lb-img"; img.className = "photo max-w-full max-h-full object-contain select-none rounded-lg"; img.draggable = false; stage.appendChild(img); }
         img.srcset = d.srcset; img.sizes = "100vw"; img.src = d.src; img.width = d.w; img.height = d.h; img.alt = d.alt;
         cap.textContent = d.caption; num.textContent = (pos + 1) + " of " + list.length;
       }

@@ -15,6 +15,8 @@ if (root && track) {
     idx = i;
     slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
     dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+    // Fetch the next two jobs' photos ahead of time so swiping never shows a blank frame.
+    for (const k of [i + 1, i + 2]) slides[k]?.querySelectorAll("img").forEach((im) => { im.loading = "eager"; });
   };
   const sticky = () => root.classList.contains("sc-sticky");
 

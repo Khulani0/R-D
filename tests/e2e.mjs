@@ -1,0 +1,196 @@
+// End-to-end checks with real clicks. Run against a preview: npx astro preview --port 4322
+// node tests/e2e.mjs
+import { chromium } from "playwright";
+const base = process.env.BASE || "http://localhost:4322";
+const pages = ["/", "/marine/", "/build/", "/our-work/", "/about/", "/contact/", "/privacy/"];
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log("  ok   ", m); } else { fail++; console.log("  FAIL ", m); } };
+const b = await chromium.launch();
+const consoleIssues = [];
+const mk = async (w, h, touch) => {
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+  const p = await ctx.newPage();
+  p.on("console", (m) => { if (["error", "warning"].includes(m.type())) consoleIssues.push(`${w}px ${p.url()} ${m.type()}: ${m.text()}`); });
+  p.on("pageerror", (e) => consoleIssues.push(`${w}px ${p.url()} pageerror: ${e.message}`));
+  p.on("requestfailed", (r) => { const e = r.failure()?.errorText || ""; if (e.includes("ERR_ABORTED") || r.url().includes("wa.me")) return; consoleIssues.push(`${w}px requestfailed: ${r.url()} ${e}`); });
+  p.on("response", (r) => { if (r.status() >= 400) consoleIssues.push(`${w}px HTTP ${r.status()}: ${r.url()}`); });
+  return p;
+};
+const go = async (p, path) => { await p.goto(base + path, { waitUntil: "networkidle" }); await p.waitForTimeout(300); };
+const slowScroll = (p) => p.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 350) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } });
+
+// ---------- PHONE ----------
+console.log("\n== Phone (390x844) ==");
+let p = await mk(390, 844, true);
+await go(p, "/");
+console.log("Mobile menu");
+ok(await p.locator("#menu").getAttribute("data-open") === "false", "menu starts closed");
+ok(await p.locator("#menu").evaluate((e) => e.hasAttribute("inert")), "closed menu is inert");
+await p.tap("#menu-open"); await p.waitForTimeout(450);
+ok(await p.locator("#menu").getAttribute("data-open") === "true", "menu opens");
+ok(await p.locator("#menu-open").getAttribute("aria-expanded") === "true", "aria-expanded true");
+ok(await p.locator("#menu a.menu-link").count() === 5, "menu has 5 links");
+await p.tap("#menu-close"); await p.waitForTimeout(450);
+ok(await p.locator("#menu").getAttribute("data-open") === "false", "menu closes with close button");
+await p.tap("#menu-open"); await p.waitForTimeout(400); await p.keyboard.press("Escape"); await p.waitForTimeout(400);
+ok(await p.locator("#menu").getAttribute("data-open") === "false", "Escape closes menu");
+await p.tap("#menu-open"); await p.waitForTimeout(400);
+await Promise.all([p.waitForURL("**/marine/"), p.tap('#menu a[href="/marine/"]')]);
+ok(p.url().endsWith("/marine/"), "menu link navigates to Marine");
+ok(await p.evaluate(() => document.documentElement.style.overflow !== "hidden"), "page can scroll after menu navigation");
+
+console.log("Floating pill");
+await go(p, "/");
+ok(await p.locator("#pill").getAttribute("data-show") === "false", "pill hidden on first screen");
+await p.evaluate(() => window.scrollTo(0, 1200)); await p.waitForTimeout(600);
+ok(await p.locator("#pill").getAttribute("data-show") === "true", "pill shows after scrolling");
+const tel = await p.locator("#pill a").first().getAttribute("href"), wa = await p.locator("#pill a").nth(1).getAttribute("href");
+ok(tel === "tel:+27680844926", "pill Call link is the right number");
+ok(wa.startsWith("https://wa.me/27680844926"), "pill WhatsApp link is the right number");
+const box = await p.locator("#pill .btn").first().boundingBox();
+ok(box.height >= 48, `pill buttons tall enough (${Math.round(box.height)}px)`);
+await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700);
+ok(await p.locator("#pill").getAttribute("data-show") === "false", "pill hides at the closing panel and footer");
+const lastLink = await p.locator("footer a").last().boundingBox(); 
+ok(lastLink.y + lastLink.height <= 844, "footer content not covered (pill hidden)");
+
+console.log("FAQ accordion");
+await p.locator(".faq").scrollIntoViewIfNeeded();
+const sums = p.locator(".faq summary");
+await sums.nth(0).tap(); await p.waitForTimeout(300);
+ok(await p.locator(".faq details").nth(0).evaluate((e) => e.open), "FAQ item opens");
+await sums.nth(1).tap(); await p.waitForTimeout(300);
+ok(await p.locator(".faq details").nth(1).evaluate((e) => e.open) && !(await p.locator(".faq details").nth(0).evaluate((e) => e.open)), "opening another closes the first");
+await sums.nth(1).tap(); await p.waitForTimeout(200);
+ok(!(await p.locator(".faq details").nth(1).evaluate((e) => e.open)), "FAQ item closes");
+ok((await sums.count()) === 5, "5 FAQ items");
+
+console.log("Showcase carousel (phone)");
+await p.locator("#showcase").scrollIntoViewIfNeeded();
+ok(!(await p.locator("#showcase").evaluate((e) => e.classList.contains("sc-sticky"))), "phone uses carousel, not sticky mode");
+await p.locator("#sc-dots button").nth(2).tap(); await p.waitForTimeout(900);
+ok(await p.locator("#sc-dots button").nth(2).getAttribute("aria-current") === "true", "dot jumps to job 3");
+await p.evaluate(() => { document.getElementById("sc-track").scrollTo({ left: 0 }); }); await p.waitForTimeout(500);
+ok(await p.locator("#sc-dots button").nth(0).getAttribute("aria-current") === "true", "swiping back returns to job 1");
+const dotBox = await p.locator("#sc-dots button").first().boundingBox();
+ok(dotBox.width >= 47 && dotBox.height >= 47, `dots are 48px tap targets (${Math.round(dotBox.width)}x${Math.round(dotBox.height)})`);
+
+console.log("Our Work: filter and lightbox (touch)");
+await go(p, "/our-work/");
+ok((await p.textContent("#count")).trim() === "13 photos", "13 photos shown");
+await p.tap('[data-filter="marine"]'); ok((await p.textContent("#count")).trim() === "6 photos", "Marine filter shows 6");
+await p.tap('[data-filter="build"]'); ok((await p.textContent("#count")).trim() === "7 photos", "Build filter shows 7");
+ok(await p.locator('[data-filter="build"]').getAttribute("aria-pressed") === "true", "pressed state follows filter");
+await p.tap('[data-filter="all"]');
+await p.locator("#grid li .open").first().tap(); await p.waitForSelector("#lb.flex");
+ok((await p.textContent("#lb-n")).trim() === "1 of 13", "lightbox opens on first photo");
+ok((await p.locator("#lb-img").getAttribute("alt")).length > 10, "lightbox photo has alt text");
+const swipe = (dx) => p.evaluate((dx) => { const lb = document.getElementById("lb"); const mk = (t, x) => new TouchEvent(t, { bubbles: true, changedTouches: [new Touch({ identifier: 1, target: lb, clientX: x, clientY: 400 })] }); lb.dispatchEvent(mk("touchstart", 200)); lb.dispatchEvent(mk("touchend", 200 + dx)); }, dx);
+await swipe(-140); ok((await p.textContent("#lb-n")).trim() === "2 of 13", "swipe left goes to next");
+await swipe(140); ok((await p.textContent("#lb-n")).trim() === "1 of 13", "swipe right goes back");
+await swipe(-10); ok((await p.textContent("#lb-n")).trim() === "1 of 13", "tiny movement is ignored");
+await p.tap("#lb-close"); ok(await p.locator("#lb").isHidden(), "close button closes lightbox");
+ok(await p.evaluate(() => document.documentElement.style.overflow === ""), "page scroll restored after closing");
+
+console.log("Contact form");
+await go(p, "/contact/");
+await p.tap('#enq button[type=submit]');
+ok(await p.locator("#name-err").isVisible() , "empty name shows an error");
+ok(await p.locator("#name").getAttribute("aria-invalid") === "true", "name marked invalid");
+await p.fill("#name", "Test Person"); await p.tap('#enq button[type=submit]');
+ok(!(await p.locator("#name-err").isVisible()) && await p.locator("#msg-err").isVisible(), "name error clears, message error shows");
+await p.fill("#msg", "Need two batteries and an inverter fitted."); await p.fill("#phone", "082 000 0000");
+await p.selectOption("#type", { label: "Marine electrical work" });
+await p.locator("#name").focus(); await p.waitForTimeout(500);
+ok(await p.locator("#pill").getAttribute("data-show") === "false", "pill hides while typing in a form field");
+ok((await p.textContent("#enquiry")).includes("How we use your details"), "POPIA notice is on the form");
+await p.context().route("**/wa.me/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>wa</title>" }));
+const reqP = p.waitForRequest((r) => r.url().includes("wa.me"), { timeout: 8000 }).catch(() => null);
+await p.tap('#enq button[type=submit]');
+const req = await reqP;
+ok(!!req, "form hands off to WhatsApp");
+if (req) { const u = new URL(req.url()); const t = u.searchParams.get("text"); ok(u.pathname === "/27680844926", "hand-off goes to the right number"); ok(t.includes("Test Person") && t.includes("batteries") && t.includes("082 000 0000") && t.includes("Marine electrical work"), "message has name, need, details and phone"); }
+await go(p, "/privacy/");
+ok((await p.textContent("main")).includes("Information Regulator"), "Privacy page has POPIA content");
+ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no sideways scroll on Privacy");
+await p.context().close();
+
+// ---------- DESKTOP ----------
+console.log("\n== Desktop (1440x900) ==");
+p = await mk(1440, 900, false);
+await go(p, "/");
+ok(await p.locator("header nav a").count() >= 5, "desktop nav visible");
+ok(await p.locator("#menu-open").isHidden(), "hamburger hidden on desktop");
+ok((await p.locator("header a.btn-signal").first().textContent()).includes("Get a quote"), "header has quote button");
+console.log("Showcase (sticky)");
+ok(await p.locator("#showcase").evaluate((e) => e.classList.contains("sc-sticky")), "desktop uses sticky showcase");
+const top = await p.evaluate(() => document.querySelector(".sc-outer").getBoundingClientRect().top + scrollY);
+const seen = [];
+for (const f of [0.05, 0.3, 0.5, 0.7, 0.95]) {
+  const range = await p.evaluate(() => document.querySelector(".sc-outer").offsetHeight - innerHeight);
+  await p.evaluate((y) => window.scrollTo(0, y), top + range * f); await p.waitForTimeout(500);
+  seen.push(await p.evaluate(() => [...document.querySelectorAll("#sc-dots button")].findIndex((d) => d.getAttribute("aria-current") === "true")));
+}
+ok(seen.join(",") === "0,1,3,4,5" || (seen[0] === 0 && seen[4] === 5 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
+await p.locator("#sc-dots button").nth(1).click(); await p.waitForTimeout(1500);
+ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "clicking a dot scrolls to that job");
+console.log("Our Work: lightbox keyboard");
+await go(p, "/our-work/");
+await p.locator("#grid li .open").nth(2).click(); await p.waitForSelector("#lb.flex");
+ok((await p.textContent("#lb-n")).trim() === "3 of 13", "opens on the clicked photo");
+await p.keyboard.press("ArrowRight"); ok((await p.textContent("#lb-n")).trim() === "4 of 13", "ArrowRight goes next");
+await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); ok((await p.textContent("#lb-n")).trim() === "2 of 13", "ArrowLeft goes back");
+await p.keyboard.press("Escape"); ok(await p.locator("#lb").isHidden(), "Escape closes");
+ok(await p.evaluate(() => document.activeElement.classList.contains("open")), "focus returns to the photo you opened");
+console.log("Keyboard focus is visible");
+await go(p, "/");
+await p.keyboard.press("Tab"); await p.keyboard.press("Tab");
+const outline = await p.evaluate(() => { const e = document.activeElement; const s = getComputedStyle(e); return { tag: e.tagName, w: s.outlineWidth, st: s.outlineStyle }; });
+ok(outline.st !== "none" && parseFloat(outline.w) >= 2, `focused ${outline.tag} shows an outline (${outline.w} ${outline.st})`);
+await p.context().close();
+
+// ---------- ALL PAGES, MANY WIDTHS ----------
+console.log("\n== Every page: links, images, layout shift, sideways scroll ==");
+const internal = new Set();
+for (const w of [360, 390, 430, 768, 1024, 1440]) {
+  p = await mk(w, w >= 1024 ? 900 : 800, w < 1024);
+  for (const path of pages) {
+    await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); });
+    await go(p, path); await slowScroll(p); await p.evaluate(async () => { const t = document.getElementById("sc-track"); if (t && !document.getElementById("showcase").classList.contains("sc-sticky")) { for (let x = 0; x <= t.scrollWidth; x += t.clientWidth * 0.8) { t.scrollTo({ left: x }); await new Promise((r) => setTimeout(r, 250)); } t.scrollTo({ left: 0 }); } }); await p.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({
+      over: document.documentElement.scrollWidth - innerWidth,
+      imgs: [...document.images].map((i) => ({ src: i.currentSrc.split("/").pop(), ok: i.complete && i.naturalWidth > 0, alt: i.getAttribute("alt"), w: i.getAttribute("width"), h: i.getAttribute("height") })),
+      cls: window.__cls, h1: document.querySelectorAll("h1").length,
+      levels: [...document.querySelectorAll("h1,h2,h3")].map((h) => +h.tagName[1]),
+      links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
+    }));
+    r.links.filter((l) => l.startsWith("/")).forEach((l) => internal.add(l.split("#")[0] || "/"));
+    const bad = [];
+    if (r.over > 0) bad.push(`sideways scroll ${r.over}px`);
+    r.imgs.forEach((i) => { if (!i.ok) bad.push("image not loaded " + i.src); if (i.alt === null) bad.push("no alt " + i.src); if (!i.w || !i.h) bad.push("no size " + i.src); });
+    if (r.cls > 0.02) bad.push("layout shift " + r.cls.toFixed(3));
+    if (r.h1 !== 1) bad.push("h1 count " + r.h1);
+    for (let i = 1; i < r.levels.length; i++) if (r.levels[i] - r.levels[i - 1] > 1) bad.push(`heading jump h${r.levels[i - 1]} to h${r.levels[i]}`);
+    ok(bad.length === 0, `${w}px ${path} ${bad.join("; ")} (cls ${r.cls.toFixed(3)}, ${r.imgs.length} images)`);
+  }
+  await p.context().close();
+}
+console.log("\n== Internal links all resolve ==");
+const ctx = await b.newContext(); const rq = ctx.request;
+for (const l of [...internal].sort()) { const r = await rq.get(base + l); ok(r.status() === 200, `${l} -> ${r.status()}`); }
+for (const f of ["/sitemap-index.xml", "/robots.txt", "/og-image.png", "/favicon.svg"]) { const r = await rq.get(base + f); ok(r.status() === 200, `${f} -> ${r.status()}`); }
+const nf = await rq.get(base + "/nope/"); ok(nf.status() === 404, "unknown URL gives a 404 page");
+
+console.log("\n== Hidden trust sections stay hidden ==");
+const html = await (await rq.get(base + "/")).text();
+for (const t of ["What customers say", "Guarantee", "years in business", "In business"]) ok(!html.includes(t), `home page does not contain "${t}"`);
+const all = (await Promise.all(pages.map(async (u) => (await rq.get(base + u)).text()))).join("\n");
+ok(!all.includes("—") && !all.includes("–"), "no em or en dashes anywhere in the pages");
+await b.close();
+
+console.log("\n== Console ==");
+const uniq = [...new Set(consoleIssues)];
+uniq.forEach((c) => console.log("  CONSOLE", c));
+ok(uniq.length === 0, "no console errors, warnings or failed requests");
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

@@ -9,7 +9,7 @@ const { kicker, title, intro, photo, pos = "50% 50%", preload = false } = Astro.
       <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/45 lg:via-ink-950/55 lg:to-ink-950/10"></div>
     </div>
   )}
-  <div class="wrap relative pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 min-h-[26rem]">
+  <div class={`wrap relative ${photo ? "pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 min-h-[26rem]" : "pt-16 pb-14 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24"}`}>
     <p class="kicker">{kicker}</p>
     <h1 class="mt-4 text-[3rem] md:text-7xl lg:text-8xl max-w-3xl" >{title}</h1>
     {intro && <p class="mt-6 text-lg md:text-xl text-white/75 max-w-xl">{intro}</p>}
