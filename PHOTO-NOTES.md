@@ -25,3 +25,25 @@ Originals are in `photos-original/` and are never edited. Web versions are in `p
 - The man in the work photos is assumed to be Richard. Captions do not name anyone.
 - Only the two photos marked YES are used on the About page. They are not used anywhere else.
 - Nothing here is too blurry to use. The weakest are the Garmin panel (washed out), the red looms (glare) and the cabinetry room (clutter). TODO: ask Richard for better versions.
+
+## Where each photo is used (redesign v2)
+
+| Photo | Slots |
+|---|---|
+| marine-electrical-panel-victron | Home hero (preloaded), showcase job 4, Marine page "Batteries, inverters and solar", gallery |
+| murphy-bed-built-in | Showcase job 1, Home Build tile, Build page section, closing panel on Build, gallery |
+| staircase-timber-winder | Showcase job 2, Home Staircases tile, Build page hero and section, closing panel, gallery |
+| marine-galley-joinery | Showcase job 3, Marine page section, gallery |
+| tiling-wall-ladder | Showcase job 5, Build page section, gallery |
+| timber-roof-frame | Showcase job 6, home closing panel, Build page section, gallery |
+| marine-wiring-loom-workshop | Home Marine tile, Marine page hero, gallery |
+| tiling-large-tile-levelling | Home Tiling tile, About closing panel, gallery |
+| understair-storage-bench | Build page staircases section, gallery |
+| richard-selfie-kitchen | About page hero (selfie, About only) |
+| richard-selfie-boat-cabin | About page (selfie, About only) |
+| marine-electrical-board-assembly | Marine closing panel (dimmed), Marine "more photos", gallery |
+| marine-electrical-panel-garmin | Marine "more photos" and gallery only (weak photo, not in any key slot) |
+| marine-wiring-looms-red | Marine "more photos" and gallery only (weak photo, not in any key slot) |
+| cabinetry-built-in-living-room | Gallery only (weak photo, not in any key slot) |
+
+Photos flagged weak above are never used in a hero or key slot. Photos show a consistent colour grade (`.photo` class: slightly less saturation, slightly more contrast). Insets in the showcase are real tighter crops of the same photo, never enlarged beyond the source pixels in a way that would look soft at the small display size.

@@ -1,0 +1,41 @@
+# Testing report: RD Marine & Build (branch redesign-v2)
+
+## Build
+- `npm run build` passes with zero warnings or deprecations.
+
+## What was tested
+- **Screenshots** of all 7 pages at 360, 390, 430, 768, 1024 and 1440 wide. Each was viewed. No sideways scroll, no tap target under 48px, no console messages.
+- **Real-click tests** (`tests/e2e.mjs`, 117 checks, all pass):
+  - Mobile menu: open, close, Escape, navigation, page scroll restored.
+  - Floating Call and WhatsApp pill: shows after scrolling, hides at the footer, the closing panel and while a form field is focused. Links are correct and buttons are 48px.
+  - FAQ: opens one answer at a time.
+  - Showcase: phone carousel dots and swipe; desktop one-job-at-a-time stepping.
+  - Our Work: filters (All 13, Marine 6, Build 7), lightbox open, touch swipe, tiny swipe ignored, arrow keys, Escape, focus returned.
+  - Contact form: validation errors, POPIA notice, hand-off to WhatsApp with the right number and text.
+  - Privacy page content, internal links, sitemap, robots.txt, share image, favicon, 404 page.
+  - Every page at every width: images loaded with alt text, width and height; layout shift 0.02 or less; one h1; no skipped heading levels.
+  - No em or en dashes. No console errors or warnings.
+- **Accessibility** (`tests/axe.mjs`): WCAG 2 A, AA, 2.1, 2.2 AA and best practice, 8 pages, phone and desktop. 0 violations.
+- **Lighthouse mobile**: Home 100/100/100/100. Build, Our Work, Contact and Privacy 100 across the board. Marine and About 99 performance, 100 in the other three. Layout shift 0 on every page.
+- **Reduced motion** (`tests/reduced-motion.mjs`): 7 of 7 pass. Content is visible, animation is off, the showcase falls back to the carousel.
+- **Hidden trust sections**: dummy data was added in a throwaway build. Reviews, years, certifications, guarantee, hours, areas and social links all appeared, and the structured data gained `sameAs` and `openingHours`. The file was then restored. With the real (empty) data, none of them render.
+
+## What was fixed along the way
+- Beige gaps under photos (CSS order problem).
+- Hero text sitting over equipment on phone and desktop.
+- Hard photo edges from the slow zoom animation.
+- Tap targets under 48px (showcase dots, top bar, footer links).
+- Floating pill covering the showcase on desktop.
+- Footer contact column wrapping the phone number.
+- Logo wrapping in the footer at 1024px.
+- Missing landmarks found by axe.
+- Same selfie shown twice on About.
+- An unverified "no middleman" claim removed.
+
+## Still open
+- Website address is a placeholder (`site.url`). Update it when the domain is known, then the sitemap, robots.txt and share tags follow.
+- Photos worth replacing: Garmin panel, red looms, cabinetry room (all flagged weak). The Victron hero photo is only 1070px wide, so a larger original would sharpen the hero on big screens.
+- Richard should confirm the POPIA wording on Contact and Privacy.
+- The enquiry form opens WhatsApp. It does not send email. A real backend is not included.
+- Lighthouse and axe were last run just before two tiny changes (logo wrapping and hero heading size on very narrow phones). The 117-check e2e run was repeated after them and passes.
+- Hidden until real data is added in `src/config/site.ts`: reviews, years in business, certifications, guarantee, hours, areas, social links. See TODO.md.

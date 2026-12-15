@@ -1,0 +1,17 @@
+import { chromium } from "playwright";
+const base = process.env.BASE || "http://localhost:4322";
+const b = await chromium.launch();
+let bad = 0; const ok = (c, m) => { console.log(c ? "  ok   " : "  FAIL ", m); if (!c) bad++; };
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+const p = await ctx.newPage();
+const errs = []; p.on("console", (m) => ["error", "warning"].includes(m.type()) && errs.push(m.text()));
+await p.goto(base + "/", { waitUntil: "networkidle" });
+ok(await p.evaluate(() => [...document.querySelectorAll("[data-reveal]")].every((e) => e.classList.contains("in") && getComputedStyle(e).opacity === "1")), "all reveal blocks visible at once (no hidden content)");
+ok(!(await p.locator("#showcase").evaluate((e) => e.classList.contains("sc-sticky"))), "showcase falls back to the plain carousel (no scroll-jacking)");
+ok(await p.evaluate(() => getComputedStyle(document.querySelector(".hero-photo")).animationName === "none"), "hero drift animation is off");
+ok(await p.evaluate(() => getComputedStyle(document.querySelector(".steps .fill")).height !== "0px"), "process line is fully drawn");
+ok(await p.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior === "auto"), "smooth scrolling is off");
+await p.locator("#sc-next").click(); await p.waitForTimeout(800);
+ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "carousel arrows still work");
+ok(errs.length === 0, "no console errors");
+await b.close(); process.exit(bad ? 1 : 0);
