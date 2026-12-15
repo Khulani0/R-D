@@ -51,7 +51,7 @@ const jsonLd = {
     {pf && <link rel="preload" as="image" type="image/webp" imagesrcset={pf.files.map((x) => `/images/${x.file} ${x.w}w`).join(", ")} imagesizes="(min-width: 1024px) 560px, 100vw" fetchpriority="high" />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+  <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:p-3 focus:rounded">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>

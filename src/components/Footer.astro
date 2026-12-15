@@ -2,7 +2,7 @@
 import { site } from "../config/site";
 const year = new Date().getFullYear();
 ---
-<footer class="bg-navy-950 text-white/85">
+<footer class="bg-navy-950 text-white/85 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
   <div class="container-x py-12 grid gap-10 md:grid-cols-3">
     <div>
       <p class="text-xl font-extrabold text-white">RD <span class="text-brass-400">Marine</span> &amp; Build</p>
@@ -13,16 +13,16 @@ const year = new Date().getFullYear();
       <p class="font-semibold text-white">Pages</p>
       <ul class="mt-2">
         {[["/marine/","Marine"],["/build/","Build"],["/our-work/","Our Work"],["/about/","About Richard"],["/contact/","Contact"],["/privacy/","Privacy"]].map(([h,l]) => (
-          <li><a class="inline-flex items-center min-h-12 hover:text-brass-400" href={h}>{l}</a></li>
+          <li><a class="flex items-center min-h-12 hover:text-brass-400" href={h}>{l}</a></li>
         ))}
       </ul>
     </div>
     <div>
       <p class="font-semibold text-white">Contact</p>
       <ul class="mt-2">
-        <li><a class="inline-flex items-center min-h-12 hover:text-brass-400" href={`tel:${site.phone.tel}`}>Call or WhatsApp {site.phone.display}</a></li>
-        <li><a class="inline-flex items-center min-h-12 hover:text-brass-400" href={`tel:${site.phone2.tel}`}>Call only {site.phone2.display}</a></li>
-        <li><a class="inline-flex items-center min-h-12 break-all hover:text-brass-400" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a class="flex items-center min-h-12 hover:text-brass-400" href={`tel:${site.phone.tel}`}>Call or WhatsApp {site.phone.display}</a></li>
+        <li><a class="flex items-center min-h-12 hover:text-brass-400" href={`tel:${site.phone2.tel}`}>Call only {site.phone2.display}</a></li>
+        <li><a class="flex items-center min-h-12 break-all hover:text-brass-400" href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </div>
   </div>
