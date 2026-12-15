@@ -1,0 +1,13 @@
+---
+import ContactButtons from "./ContactButtons.astro";
+const { title = "Tell us about your job", text = "Call or send a WhatsApp message. Photos help." } = Astro.props;
+---
+<section class="bg-navy-900 text-white on-dark">
+  <div class="container-x py-16 md:py-24 text-center">
+    <p class="eyebrow">Get in touch</p>
+    <h2 class="mt-3 text-3xl md:text-5xl">{title}</h2>
+    <p class="mt-4 text-lg text-white/80 max-w-xl mx-auto">{text}</p>
+    <ContactButtons class="mt-8 justify-center max-w-md sm:max-w-none mx-auto" />
+    <p class="mt-6"><a href="/contact/" class="underline underline-offset-4 min-h-12 inline-flex items-center text-brass-400">Or use the enquiry form</a></p>
+  </div>
+</section>

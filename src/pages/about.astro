@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+import Picture from "../components/Picture.astro";
+import { site } from "../config/site";
+---
+<Base title="About Richard" description="Meet Richard Willard Ntalimanja, owner of RD Marine & Build in Cape Town. Marine electrical work, woodwork and building.">
+  <PageHero eyebrow="About" title="About Richard" intro={`${site.owner} is the owner of ${site.name} in ${site.area}.`} />
+  <section class="container-x py-16 md:py-24 grid md:grid-cols-2 gap-10 items-start">
+    <div class="space-y-5 text-lg">
+      <h2 class="text-3xl md:text-4xl">Marine electrical and build work</h2>
+      <p>Richard does marine electrical work on boats. This includes wiring, batteries, inverters, solar and lights.</p>
+      <p>He also does woodwork and building work. This includes cabinetry, built-in storage, Murphy beds, staircases, tiling and timber roof frames.</p>
+      <p>The photos on this site are of his work. You can see them on the <a class="underline underline-offset-4 text-wood-600 font-semibold" href="/our-work/">Our Work</a> page.</p>
+      <p>To talk about your job, call or send a WhatsApp message.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 md:gap-5">
+      <div class="rounded-2xl overflow-hidden bg-wood-100 aspect-[3/4]"><Picture id="richard-selfie-boat-cabin" sizes="(min-width: 768px) 280px, 50vw" class="w-full h-full object-cover" /></div>
+      <div class="rounded-2xl overflow-hidden bg-wood-100 aspect-[3/4] mt-8"><Picture id="richard-selfie-kitchen" sizes="(min-width: 768px) 280px, 50vw" class="w-full h-full object-cover" /></div>
+    </div>
+  </section>
+  <CtaBlock title="Talk to Richard" />
+</Base>

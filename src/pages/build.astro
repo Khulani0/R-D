@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { buildServices } from "../config/site";
+---
+<Base title="Woodwork, Cabinetry and Building Services" description="Custom cabinetry and joinery, built-in storage, Murphy beds, staircases, tiling and timber roof frames in Cape Town.">
+  <ServicePage
+    eyebrow="Build"
+    title="Woodwork and building in Cape Town"
+    intro="Cabinets, storage, beds, staircases, tiling and roof frames, made to fit your space."
+    services={buildServices}
+    photosTitle="Build photos"
+    photoIds={["murphy-bed-built-in","staircase-timber-winder","understair-storage-bench","cabinetry-built-in-living-room","tiling-large-tile-levelling","tiling-wall-ladder","timber-roof-frame"]}
+    otherHref="/marine/" otherLabel="See Marine work"
+  />
+</Base>

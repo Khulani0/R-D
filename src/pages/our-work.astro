@@ -1,0 +1,109 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+import Picture from "../components/Picture.astro";
+import Icons from "../components/Icons.astro";
+import { gallery, files } from "../data/photos";
+const data = gallery.map((p) => {
+  const f = files(p.id);
+  const big = f.files[f.files.length - 1];
+  return { src: `/images/${big.file}`, w: big.w, h: big.h, alt: p.alt, caption: p.caption, cat: p.category };
+});
+const chips = [["all", "All"], ["marine", "Marine"], ["build", "Build"]];
+---
+<Base title="Our Work" description="Photos of real marine electrical, woodwork, staircase, Murphy bed, tiling and roof frame jobs by RD Marine & Build in Cape Town.">
+  <PageHero eyebrow="Our work" title="Photos of our work" intro="Tap a photo to see it bigger. Swipe to see the next one." />
+
+  <section class="container-x py-10 md:py-16">
+    <div class="flex gap-2 flex-wrap" role="group" aria-label="Filter photos">
+      {chips.map(([k, l], i) => (
+        <button type="button" data-filter={k} aria-pressed={i === 0 ? "true" : "false"}
+          class="chip min-h-12 px-6 rounded-full font-semibold bg-white ring-1 ring-black/10 aria-pressed:bg-navy-900 aria-pressed:text-white">{l}</button>
+      ))}
+    </div>
+    <p id="count" class="mt-4 text-muted" aria-live="polite"></p>
+    <ul id="grid" class="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
+      {gallery.map((p, i) => (
+        <li data-cat={p.category} class="rounded-2xl overflow-hidden bg-wood-100">
+          <button type="button" class="open block w-full text-left" aria-label={`View larger: ${p.caption}`}>
+            <div class="aspect-[4/5]"><Picture id={p.id} sizes="(min-width: 1024px) 380px, (min-width: 768px) 33vw, 50vw" class="w-full h-full object-cover" /></div>
+            <span class="block p-3 text-sm text-muted">{p.caption}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div id="lb" class="fixed inset-0 z-[70] bg-navy-950/95 hidden flex-col" role="dialog" aria-modal="true" aria-label="Photo viewer" style="touch-action: pan-y">
+    <div class="flex items-center justify-between px-3 h-16 text-white shrink-0">
+      <span id="lb-n" class="px-2 text-sm text-white/70"></span>
+      <button id="lb-close" type="button" class="w-12 h-12 grid place-items-center rounded-full bg-white/10" aria-label="Close"><Icons name="close" class="w-6 h-6" /></button>
+    </div>
+    <div class="relative flex-1 min-h-0 flex items-center justify-center px-2">
+      <button id="lb-prev" type="button" class="absolute left-2 z-10 w-12 h-12 rounded-full bg-black/50 text-white grid place-items-center" aria-label="Previous photo"><Icons name="arrow" class="w-6 h-6 rotate-180" /></button>
+      <img id="lb-img" alt="" class="max-w-full max-h-full object-contain select-none rounded-lg" draggable="false" />
+      <button id="lb-next" type="button" class="absolute right-2 z-10 w-12 h-12 rounded-full bg-black/50 text-white grid place-items-center" aria-label="Next photo"><Icons name="arrow" class="w-6 h-6" /></button>
+    </div>
+    <p id="lb-cap" class="text-white text-center px-5 py-4 shrink-0" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))"></p>
+  </div>
+
+  <CtaBlock title="Want something like this?" text="Send us a message and tell us about your job." />
+
+  <script is:inline define:vars={{ data }}>
+    (function () {
+      var items = [].slice.call(document.querySelectorAll("#grid li"));
+      var chips = [].slice.call(document.querySelectorAll(".chip"));
+      var count = document.getElementById("count");
+      var lb = document.getElementById("lb"), img = document.getElementById("lb-img");
+      var cap = document.getElementById("lb-cap"), num = document.getElementById("lb-n");
+      var list = [], pos = 0, lastFocus = null;
+
+      function visible() { return items.filter(function (li) { return !li.hidden; }); }
+      function filter(k) {
+        items.forEach(function (li) { li.hidden = k !== "all" && li.dataset.cat !== k; });
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.filter === k ? "true" : "false"); });
+        count.textContent = visible().length + " photos";
+      }
+      chips.forEach(function (c) { c.addEventListener("click", function () { filter(c.dataset.filter); }); });
+      filter("all");
+
+      function show(i) {
+        pos = (i + list.length) % list.length;
+        var d = data[items.indexOf(list[pos])];
+        img.src = d.src; img.width = d.w; img.height = d.h; img.alt = d.alt;
+        cap.textContent = d.caption; num.textContent = (pos + 1) + " of " + list.length;
+      }
+      function open(li) {
+        list = visible(); lastFocus = document.activeElement;
+        lb.classList.remove("hidden"); lb.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        show(list.indexOf(li));
+        document.getElementById("lb-close").focus();
+      }
+      function close() {
+        lb.classList.add("hidden"); lb.classList.remove("flex");
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      items.forEach(function (li) { li.querySelector(".open").addEventListener("click", function () { open(li); }); });
+      document.getElementById("lb-close").addEventListener("click", close);
+      document.getElementById("lb-prev").addEventListener("click", function () { show(pos - 1); });
+      document.getElementById("lb-next").addEventListener("click", function () { show(pos + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+      document.addEventListener("keydown", function (e) {
+        if (lb.classList.contains("hidden")) return;
+        if (e.key === "Escape") close();
+        if (e.key === "ArrowLeft") show(pos - 1);
+        if (e.key === "ArrowRight") show(pos + 1);
+      });
+      // Touch swipe
+      var sx = 0, sy = 0;
+      lb.addEventListener("touchstart", function (e) { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+      lb.addEventListener("touchend", function (e) {
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) show(pos + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+  </script>
+</Base>

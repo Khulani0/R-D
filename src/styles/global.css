@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-navy-950: #06121e;
+  --color-navy-900: #0a1c2e;
+  --color-navy-800: #102a43;
+  --color-navy-700: #1b3a57;
+  --color-wood-600: #8a5a2b;
+  --color-wood-500: #b07a41;
+  --color-wood-100: #f1e6d6;
+  --color-brass-500: #c9a24a;
+  --color-brass-400: #d9b865;
+  --color-cream: #f8f4ed;
+  --color-ink: #14212e;
+  --color-muted: #4a5a69;
+}
+
+html { font-size: 17px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-cream); overflow-x: hidden; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--color-brass-500); outline-offset: 3px; }
+
+.container-x { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .container-x { padding-inline: 2rem; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: .75rem 1.5rem;
+  border-radius: .85rem; font-weight: 650; font-size: 1.05rem; text-decoration: none; transition: transform .15s, background-color .15s; }
+.btn:active { transform: scale(.98); }
+.btn-brass { background: var(--color-brass-500); color: var(--color-navy-950); }
+.btn-brass:hover { background: var(--color-brass-400); }
+.btn-wa { background: #1fa855; color: #04210f; }
+.btn-wa:hover { background: #26bd62; }
+.btn-ghost { border: 2px solid currentColor; }
+.btn-navy { background: var(--color-navy-800); color: #fff; }
+.btn-navy:hover { background: var(--color-navy-700); }
+
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-wood-600); }
+.on-dark .eyebrow { color: var(--color-brass-400); }
+
+/* Mobile menu: smooth open and close using grid rows */
+.menu-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.menu-panel > div { overflow: hidden; }
+.menu-panel[data-open="true"] { grid-template-rows: 1fr; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

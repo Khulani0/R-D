@@ -1,0 +1,57 @@
+---
+import Icons from "./Icons.astro";
+import { site } from "../config/site";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/marine/", label: "Marine" },
+  { href: "/build/", label: "Build" },
+  { href: "/our-work/", label: "Our Work" },
+  { href: "/about/", label: "About Richard" },
+  { href: "/contact/", label: "Contact" },
+];
+const cur = (h: string) => path === h.replace(/\/$/, "");
+---
+<header class="sticky top-0 z-40 bg-navy-900 text-white border-b border-white/10">
+  <div class="container-x flex items-center justify-between h-16">
+    <a href="/" class="flex flex-col leading-none min-h-12 justify-center" aria-label={`${site.name}, home`}>
+      <span class="text-xl font-extrabold tracking-tight">RD <span class="text-brass-400">Marine</span> <span class="font-medium text-white/80">&amp;</span> Build</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} aria-current={cur(n.href) ? "page" : undefined}
+           class={`px-4 min-h-12 inline-flex items-center rounded-lg font-medium hover:bg-white/10 ${cur(n.href) ? "text-brass-400" : ""}`}>{n.label}</a>
+      ))}
+      <a href={`tel:${site.phone.tel}`} class="btn btn-brass ml-3 !min-h-12 !py-2"><Icons name="phone" class="w-5 h-5" />Call</a>
+    </nav>
+    <button id="menu-btn" class="md:hidden w-12 h-12 -mr-2 grid place-items-center rounded-lg" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu">
+      <span class="menu-open"><Icons name="menu" class="w-7 h-7" /></span>
+      <span class="menu-close hidden"><Icons name="close" class="w-7 h-7" /></span>
+    </button>
+  </div>
+  <div id="menu-panel" class="menu-panel md:hidden" data-open="false">
+    <div>
+      <nav class="container-x pb-4 flex flex-col" aria-label="Mobile">
+        {nav.map((n) => (
+          <a href={n.href} tabindex="-1" aria-current={cur(n.href) ? "page" : undefined}
+             class={`min-h-14 flex items-center text-lg font-semibold border-t border-white/10 ${cur(n.href) ? "text-brass-400" : ""}`}>{n.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var b = document.getElementById("menu-btn"), p = document.getElementById("menu-panel");
+      function set(o) {
+        b.setAttribute("aria-expanded", o); b.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+        p.dataset.open = o;
+        b.querySelector(".menu-open").classList.toggle("hidden", o);
+        b.querySelector(".menu-close").classList.toggle("hidden", !o);
+        p.querySelectorAll("a").forEach(function (a) { a.tabIndex = o ? 0 : -1; });
+        if (o) p.removeAttribute("inert"); else p.setAttribute("inert", "");
+      }
+      p.setAttribute("inert", "");
+      b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    })();
+  </script>
+</header>

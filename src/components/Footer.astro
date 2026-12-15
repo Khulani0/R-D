@@ -1,0 +1,32 @@
+---
+import { site } from "../config/site";
+const year = new Date().getFullYear();
+---
+<footer class="bg-navy-950 text-white/85">
+  <div class="container-x py-12 grid gap-10 md:grid-cols-3">
+    <div>
+      <p class="text-xl font-extrabold text-white">RD <span class="text-brass-400">Marine</span> &amp; Build</p>
+      <p class="mt-3">Marine electrical and custom build work in {site.area}.</p>
+      <p class="mt-3 text-white/70">Owner {site.owner}</p>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Pages</p>
+      <ul class="mt-2">
+        {[["/marine/","Marine"],["/build/","Build"],["/our-work/","Our Work"],["/about/","About Richard"],["/contact/","Contact"],["/privacy/","Privacy"]].map(([h,l]) => (
+          <li><a class="inline-flex items-center min-h-12 hover:text-brass-400" href={h}>{l}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Contact</p>
+      <ul class="mt-2">
+        <li><a class="inline-flex items-center min-h-12 hover:text-brass-400" href={`tel:${site.phone.tel}`}>Call or WhatsApp {site.phone.display}</a></li>
+        <li><a class="inline-flex items-center min-h-12 hover:text-brass-400" href={`tel:${site.phone2.tel}`}>Call only {site.phone2.display}</a></li>
+        <li><a class="inline-flex items-center min-h-12 break-all hover:text-brass-400" href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-x py-5 text-sm text-white/60">&copy; {year} {site.name}. Owner {site.owner}.</p>
+  </div>
+</footer>

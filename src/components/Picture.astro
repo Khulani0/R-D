@@ -1,0 +1,21 @@
+---
+import { byId, files } from "../data/photos";
+interface Props { id: string; sizes: string; eager?: boolean; class?: string; alt?: string; }
+const { id, sizes, eager = false, class: cls = "", alt } = Astro.props;
+const p = byId(id);
+const f = files(id);
+const largest = f.files[f.files.length - 1];
+const srcset = f.files.map((x) => `/images/${x.file} ${x.w}w`).join(", ");
+---
+<img
+  src={`/images/${largest.file}`}
+  srcset={srcset}
+  sizes={sizes}
+  width={largest.w}
+  height={largest.h}
+  alt={alt ?? p.alt}
+  class={cls}
+  loading={eager ? "eager" : "lazy"}
+  decoding={eager ? "sync" : "async"}
+  fetchpriority={eager ? "high" : undefined}
+/>

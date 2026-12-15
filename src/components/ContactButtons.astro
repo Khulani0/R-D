@@ -1,0 +1,9 @@
+---
+import Icons from "./Icons.astro";
+import { site, waLink, defaultMessage } from "../config/site";
+const { class: cls = "", stack = false } = Astro.props;
+---
+<div class={`flex gap-3 ${stack ? "flex-col" : "flex-col sm:flex-row"} ${cls}`}>
+  <a class="btn btn-brass" href={`tel:${site.phone.tel}`}><Icons name="phone" class="w-5 h-5" />Call {site.phone.display}</a>
+  <a class="btn btn-wa" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" class="w-5 h-5" />WhatsApp us</a>
+</div>

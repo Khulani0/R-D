@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import ServicePage from "../components/ServicePage.astro";
+import { marineServices } from "../config/site";
+---
+<Base title="Marine Electrical Services" description="Marine electrical installation, boat wiring and rewiring, navigation and anchor lights, battery systems, inverters and solar in Cape Town.">
+  <ServicePage
+    eyebrow="Marine"
+    title="Marine electrical work in Cape Town"
+    intro="Wiring, batteries, inverters, solar, lights and equipment for boats."
+    services={marineServices}
+    photosTitle="Marine photos"
+    photoIds={["marine-electrical-panel-victron","marine-electrical-panel-garmin","marine-wiring-looms-red","marine-electrical-board-assembly","marine-wiring-loom-workshop","marine-galley-joinery"]}
+    otherHref="/build/" otherLabel="See Build work"
+  />
+</Base>
