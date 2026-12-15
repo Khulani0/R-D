@@ -1,0 +1,27 @@
+# PHOTO-NOTES
+
+Originals are in `photos-original/` and are never edited. Web versions are in `public/images/` (EXIF and GPS removed, quality 80). Photos are never enlarged, so only one reaches 1600px wide. The rest go up to their real size (shown as "full").
+
+| Web name | Original file | What is visible | Category | Selfie? | Quality |
+|---|---|---|---|---|---|
+| marine-electrical-panel-victron | Marine_Electrical_Equipment_Enhanced_07 | White board with blue battery chargers and inverters, red battery switches, tidy cable runs, breaker box above | Solar and battery (marine electrical) | No | Good. Best photo for the hero. 1070px square. |
+| marine-electrical-board-assembly | Marine_Electrical_Installation_Enhanced_08 | White board with busbars, fuse blocks and units laid out. A person's head and hands in the top right corner | Marine electrical | No | Fair. Dark, person cut off at the edge. |
+| marine-electrical-panel-garmin | Marine_Electrical_Panel_Enhanced_05 | Open locker with a Garmin unit, fuse blocks, labelled wiring and a battery below | Marine electrical | No | Flag: left side is overexposed and washed out. Usable. |
+| marine-wiring-looms-red | Marine_Electrical_Wiring_Enhanced_10 | Many red cables bundled and tied neatly onto a black panel with terminals | Marine electrical | No | Flag: bright glare blob at bottom right. Crop around it. |
+| marine-wiring-loom-workshop | Marine_Electrical_Workshop_Portrait_Enhanced_14 | Man in a patterned shirt seated, holding a wiring board with a bundle of black and red cables. Stereo equipment behind | Marine electrical | No (posed photo, not a selfie) | Fair. Busy home background. |
+| marine-galley-joinery | Marine_Woodwork_Galley_Enhanced_15 | Varnished timber cabinet with a strip-pattern top and a fold-out seat, in a boat galley | Woodwork (marine) | No | Good. |
+| richard-selfie-boat-cabin | Marine_Cabin_Selfie_Enhanced_09 | Man in an orange shirt taking a selfie inside a boat cabin with timber trim and a hatch | About page only | YES | Good. |
+| richard-selfie-kitchen | Modern Kitchen Selfie with Wooden Dresser | Man in a grey shirt taking a selfie beside a long timber cabinet run in a kitchen | About page only | YES | Good. |
+| murphy-bed-built-in | Warm Wood Murphy Bed Room | Pine wall unit with a fold-down bed, a bedside drawer unit, a lamp, window | Woodwork (Murphy bed, built-in) | No | Good. |
+| cabinetry-built-in-living-room | RD_Marine_Cabinetry_Room_Enhanced_04 | Timber wall unit and cabinet in an open room. A vacuum cleaner and cable on the floor | Woodwork (cabinetry) | No | Fair. Looks unfinished, clutter on floor. |
+| staircase-timber-winder | Warm Wooden Floating Staircase Corner | Timber stair with turning steps, thick posts, a wooden handrail and a balustrade | Staircase | No | Good. |
+| understair-storage-bench | Honey-Toned Under-Stair Storage Bench | Timber storage under a sloping stair: open shelves, a cupboard door, tiled wall | Woodwork (built-in storage) | No | Good. |
+| tiling-large-tile-levelling | Marine_Tiling_Work_Enhanced_11 | Man holding a spirit level against large white marble-look tiles, spacers in the joints | Tiling | No (shows him at work) | Good. |
+| tiling-wall-ladder | Marine_Tiling_Work_Enhanced_12 | Man on a wooden ladder pressing a large tile onto a wall with adhesive ridges, barred window | Tiling | No (shows him at work) | Good. |
+| timber-roof-frame | Marine_Timber_Roof_Frame_Enhanced_13 | Man standing on a timber roof frame with a hammer against a blue sky, patio below | Roof | No (shows him at work) | Good. |
+
+## Notes
+- Several originals have "Marine" in the file name but show house work (tiling, roof frame). They are filed under Build.
+- The man in the work photos is assumed to be Richard. Captions do not name anyone.
+- Only the two photos marked YES are used on the About page. They are not used anywhere else.
+- Nothing here is too blurry to use. The weakest are the Garmin panel (washed out), the red looms (glare) and the cabinetry room (clutter). TODO: ask Richard for better versions.
