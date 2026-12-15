@@ -41,22 +41,22 @@ export const site = {
 };
 
 export const marineServices = [
-  { title: "Marine Electrical Installation", text: "New electrical systems fitted on boats." },
-  { title: "Boat Wiring and Rewiring", text: "New wiring, or replacing old wiring." },
-  { title: "Navigation and Anchor Lights", text: "Fitting and wiring of navigation and anchor lights." },
-  { title: "Battery Systems and Inverters", text: "Battery banks, chargers and inverters." },
-  { title: "Solar Power Systems", text: "Solar panels and the wiring that goes with them." },
-  { title: "Marine Equipment Installation", text: "Fitting electronics and other equipment on board." },
+  { title: "Marine Electrical Installation", text: "We fit new electrical systems on boats." },
+  { title: "Boat Wiring and Rewiring", text: "We run new wiring, or replace old wiring." },
+  { title: "Navigation and Anchor Lights", text: "We fit and wire navigation lights and anchor lights." },
+  { title: "Battery Systems and Inverters", text: "We install battery banks, chargers and inverters." },
+  { title: "Solar Power Systems", text: "We install solar panels and the wiring that goes with them." },
+  { title: "Marine Equipment Installation", text: "We fit electronics and other equipment on board." },
 ];
 
 export const buildServices = [
-  { title: "Wood Work and Deck Repairs", text: "Timber repairs and woodwork." },
-  { title: "Custom Cabinetry and Joinery", text: "Cupboards and cabinets made to fit your space." },
-  { title: "Built-in Storage", text: "Storage built into stairs, walls and corners." },
-  { title: "Murphy Beds", text: "Fold-away beds built into a wall unit." },
-  { title: "Staircases", text: "Timber staircases, with rails and balustrades." },
-  { title: "Tiling", text: "Wall tiling, including large tiles." },
-  { title: "Timber Roof Frames", text: "Roof frames built in timber." },
+  { title: "Wood Work and Deck Repairs", text: "We do woodwork and repair timber decks." },
+  { title: "Custom Cabinetry and Joinery", text: "We make cupboards and cabinets to fit your space." },
+  { title: "Built-in Storage", text: "We build storage into stairs, walls and corners." },
+  { title: "Murphy Beds", text: "We build fold-away beds into a wall unit." },
+  { title: "Staircases", text: "We build timber staircases with rails and balustrades." },
+  { title: "Tiling", text: "We do wall tiling, including large tiles." },
+  { title: "Timber Roof Frames", text: "We build roof frames in timber." },
 ];
 
 export const waLink = (message?: string) =>

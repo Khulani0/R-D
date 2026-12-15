@@ -1,0 +1,24 @@
+---
+// Faint abstract line pattern for dark sections: gentle contour lines and a few right-angled traces with small nodes.
+// Original artwork, drawn as inline SVG (a few KB, no images, no animation). Decorative only.
+const { flip = false, opacity = 0.07 } = Astro.props;
+const contours = Array.from({ length: 13 }, (_, i) => {
+  const y = 30 + i * 52;
+  const a = 40 - i * 3, b = 55 + i * 2;
+  return `M-20 ${y} C 300 ${y - a}, 560 ${y + b}, 860 ${y - 10} S 1280 ${y + a}, 1460 ${y - 20}`;
+});
+const traces = [
+  { d: "M-10 600 H240 L300 540 H520 L580 470 H760", n: [[760, 470]] },
+  { d: "M1450 150 H1200 L1140 210 H980 L920 270 H820", n: [[820, 270]] },
+  { d: "M1450 570 H1260 L1210 520 H1100", n: [[1100, 520]] },
+];
+---
+<svg class="lines" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style={flip ? "transform: scaleY(-1)" : undefined}>
+  <g fill="none" stroke="currentColor" stroke-width="1" opacity={opacity}>
+    {contours.map((d) => <path d={d} />)}
+  </g>
+  <g fill="none" stroke="#2eb8fa" stroke-width="1.25" opacity={opacity * 1.6}>
+    {traces.map((t) => <path d={t.d} />)}
+    {traces.flatMap((t) => t.n).map(([x, y]) => <circle cx={x} cy={y} r="4" />)}
+  </g>
+</svg>

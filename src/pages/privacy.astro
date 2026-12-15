@@ -3,24 +3,24 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import { site } from "../config/site";
 const sections = [
-  ["Who we are", `${site.name}, owned by ${site.owner}, ${site.area}. We are the responsible party for your details. Email ${site.email} or call ${site.phone.display}.`],
-  ["What we collect", "Only what you give us: your name, phone number, email address and the details of your job. This can include photos you send."],
-  ["Why we collect it", "To reply to your enquiry, give you a quote and do the work you ask for. We do not use it for anything else."],
-  ["The enquiry form", "This website does not store form details. When you tap Send, WhatsApp opens with your message filled in. Nothing is sent until you send it yourself. WhatsApp is run by Meta and has its own privacy rules."],
+  ["Who we are", `${site.name}, owned by ${site.owner}, in ${site.area}. We are the responsible party for the details you give us. You can email us at ${site.email} or call ${site.phone.display}.`],
+  ["What we collect", "Only what you choose to give us: your name, phone number, email address and the details of your job. This can include photos you send."],
+  ["Why we collect it", "To reply to your enquiry, give you a quote and do the work you ask for. We do not use your details for anything else."],
+  ["The enquiry form", "This website does not store what you type in the form. When you tap the button, WhatsApp opens with your message already filled in. Nothing is sent until you send it yourself. WhatsApp is run by Meta and has its own privacy rules."],
   ["Cookies and tracking", "This website does not use cookies or tracking tools."],
-  ["Sharing", "We do not sell your details. We do not share them with other people unless the law says we must."],
-  ["Your rights", "You can ask us what details we hold about you, ask us to correct them, or ask us to delete them. Contact us using the details above."],
+  ["Sharing", "We do not sell your details. We do not share them with other people, unless the law says we must."],
+  ["Your rights", "You can ask what details we hold about you, ask us to correct them, or ask us to delete them. Contact us using the details above."],
   ["Complaints", "If you are not happy with how we handle your details, you can complain to the Information Regulator of South Africa."],
 ];
 ---
-<Base title="Privacy" description="How RD Marine & Build uses your personal information, under the Protection of Personal Information Act (POPIA).">
-  <PageHero kicker="Privacy" title="Privacy notice." intro="How we use your details, in line with the Protection of Personal Information Act (POPIA)." />
-  <section class="section bg-white !pt-12">
+<Base footerFade title="Privacy" description="How RD Marine & Build uses your personal information, under the Protection of Personal Information Act (POPIA).">
+  <PageHero title="Privacy notice" intro="How we use your details, in line with the Protection of Personal Information Act (POPIA)." />
+  <section class="section bg-white !pt-8 lg:!pt-12">
     <div class="wrap max-w-3xl">
       <dl class="border-t border-ink-900/15">
         {sections.map(([t, d]) => (
           <div class="grid gap-2 md:grid-cols-[13rem_1fr] md:gap-10 py-7 border-b border-ink-900/15">
-            <dt class="display text-2xl font-bold">{t}</dt>
+            <dt class="font-display text-xl font-semibold">{t}</dt>
             <dd class="text-lg text-slate-text break-words">{d}</dd>
           </div>
         ))}

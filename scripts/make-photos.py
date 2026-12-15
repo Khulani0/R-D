@@ -1,5 +1,5 @@
 # Only photos that passed PHOTO-AUDIT.md are processed. Cut photos stay in photos-original and get no web version.
-# Makes web .webp versions from photos-original. Originals are never changed.
+# Makes web .webp versions. Originals in photos-original are never changed.
 # Run: python3 -I scripts/make-photos.py
 import os, json
 from PIL import Image
@@ -12,14 +12,17 @@ MAP = {
  "Warm Wood Murphy Bed Room.png": "murphy-bed-built-in",
  "Warm Wooden Floating Staircase Corner.png": "staircase-timber-winder",
 }
-# Cleaned versions (made by scripts/clean-photos.py). Saved under NEW names; the plain-named versions above stay for before/after.
-CLEAN = {n: f"photos-cleaned/{n}.png" for n in [
- "marine-wiring-looms-red-clean", "understair-storage-bench-clean"]}
+# These two use the cleaned version (made by scripts/clean-photos.py) under the plain name.
+# Raw versions are NOT published, so nothing from photos-original or a "before" image reaches the live site.
+CLEAN = {
+ "marine-wiring-looms-red": "photos-cleaned/marine-wiring-looms-red-clean.png",
+ "understair-storage-bench": "photos-cleaned/understair-storage-bench-clean.png",
+}
 meta = {}
 TARGETS = (480, 800, 1200, 1600)
 for f in os.listdir(OUT):
     if f.endswith(".webp"): os.remove(os.path.join(OUT, f))
-jobs = [(os.path.join(SRC, f), n) for f, n in MAP.items()] + [(p, n) for n, p in CLEAN.items()]
+jobs = [(CLEAN.get(n, os.path.join(SRC, f)), n) for f, n in MAP.items()]
 for path, name in jobs:
     im = Image.open(path).convert("RGB")  # converting drops EXIF and GPS
     w, h = im.size

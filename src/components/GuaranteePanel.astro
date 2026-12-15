@@ -4,12 +4,10 @@ import { site } from "../config/site";
 const g = site.guarantee;
 ---
 {g && (
-  <section class="section bg-white">
-    <div class="wrap">
-      <div class="bg-ink-900 text-white rounded-2xl p-8 md:p-16 grid gap-10 lg:grid-cols-2 on-dark" data-reveal>
-        <div><p class="kicker">Guarantee</p><h2 class="mt-3 text-4xl md:text-6xl">{g.title}</h2><p class="mt-6 text-white/75 text-lg max-w-lg">{g.text}</p></div>
-        {g.points && <ul class="self-center divide-y divide-white/10 border-y border-white/10">{g.points.map((p) => <li class="py-5 text-lg">{p}</li>)}</ul>}
-      </div>
+  <section class="section bg-mist-100">
+    <div class="wrap grid gap-8 lg:grid-cols-2" data-reveal>
+      <div><h2>{g.title}</h2><p class="mt-5 text-slate-text text-lg max-w-lg">{g.text}</p></div>
+      {g.points && <ul class="self-center divide-y divide-ink-900/15 border-y border-ink-900/15">{g.points.map((p) => <li class="py-4 text-lg">{p}</li>)}</ul>}
     </div>
   </section>
 )}

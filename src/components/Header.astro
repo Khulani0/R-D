@@ -11,25 +11,22 @@ const nav = [
 ];
 const cur = (h: string) => path === h.replace(/\/$/, "");
 ---
-<div class="hidden lg:block bg-ink-950 text-white/75 text-[.9rem] border-b border-white/10" role="region" aria-label="Contact details">
-  <div class="wrap flex items-center justify-between h-12">
-    <p class="flex items-center gap-6">
-      <span>{site.area}</span>
-      <a class="hover:text-white inline-flex items-center gap-2 min-h-12" href={`tel:${site.phone.tel}`}><Icons name="phone" class="w-4 h-4" />{site.phone.display}</a>
-      <a class="hover:text-white min-h-12 inline-flex items-center" href={`tel:${site.phone2.tel}`}>{site.phone2.display} <span class="ml-1.5 text-white/50">(call only)</span></a>
-    </p>
-    <a class="hover:text-white inline-flex items-center gap-2 min-h-12" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" class="w-4 h-4" />WhatsApp</a>
+<div class="hidden lg:block bg-ink-950 text-white/70 text-[.9rem] on-dark" role="region" aria-label="Contact details">
+  <div class="wrap flex items-center gap-7 h-12">
+    <span>{site.area}</span>
+    <a class="hover:text-white inline-flex items-center gap-2 min-h-12" href={`tel:${site.phone.tel}`}><Icons name="phone" class="w-4 h-4" />{site.phone.display}</a>
+    <a class="hover:text-white min-h-12 inline-flex items-center" href={`tel:${site.phone2.tel}`}>{site.phone2.display} <span class="ml-1.5 text-white/50">(call only)</span></a>
   </div>
 </div>
-<header id="site-header" class="sticky top-0 z-40 bg-ink-900/95 text-white border-b border-white/10 backdrop-blur-sm">
+<header id="site-header" class="sticky top-0 z-40 bg-ink-950 text-white on-dark border-b border-white/[.07]">
   <div class="wrap flex items-center justify-between h-16 lg:h-[4.5rem]">
     <a href="/" class="min-h-12 flex items-center" aria-label={`${site.name}, home`}><Logo class="text-[1.3rem] lg:text-[1.45rem]" /></a>
     <nav class="hidden lg:flex items-center gap-1" aria-label="Main">
       {nav.map((n) => (
         <a href={n.href} aria-current={cur(n.href) ? "page" : undefined}
-           class={`px-4 min-h-12 inline-flex items-center font-medium text-[.98rem] hover:text-signal ${cur(n.href) ? "text-signal" : "text-white/90"}`}>{n.label}</a>
+           class={`px-4 min-h-12 inline-flex items-center font-medium text-[.98rem] hover:text-accent ${cur(n.href) ? "text-accent" : "text-white/85"}`}>{n.label}</a>
       ))}
-      <a href="/contact/#enquiry" class="btn btn-signal ml-4 !min-h-12 !py-2">Get a quote</a>
+      <a href="/contact/#enquiry" class="btn btn-outline ml-4 !min-h-12 !py-1.5 !px-5 !text-[.95rem]">Get a quote</a>
     </nav>
     <div class="flex items-center gap-1 lg:hidden -mr-2">
       <a href={`tel:${site.phone.tel}`} class="w-12 h-12 grid place-items-center" aria-label={`Call ${site.phone.display}`}><Icons name="phone" class="w-6 h-6" /></a>
@@ -37,18 +34,18 @@ const cur = (h: string) => path === h.replace(/\/$/, "");
     </div>
   </div>
 </header>
-<div id="menu" class="menu lg:hidden" data-open="false" inert role="dialog" aria-modal="true" aria-label="Menu">
+<div id="menu" class="menu lg:hidden on-dark" data-open="false" inert role="dialog" aria-modal="true" aria-label="Menu">
   <div class="wrap flex items-center justify-between h-16 shrink-0">
     <a href="/" class="min-h-12 flex items-center"><Logo class="text-[1.3rem]" /></a>
     <button id="menu-close" type="button" class="w-12 h-12 -mr-2 grid place-items-center" aria-label="Close menu"><Icons name="close" class="w-7 h-7" /></button>
   </div>
   <nav class="wrap flex-1 overflow-y-auto pt-4" aria-label="Mobile">
     {nav.map((n, i) => (
-      <a href={n.href} class={`menu-link ${cur(n.href) ? "text-signal" : ""}`}><span class="text-sm font-sans font-medium text-white/40 w-6">0{i + 1}</span>{n.label}</a>
+      <a href={n.href} class={`menu-link ${cur(n.href) ? "text-accent" : ""}`}>{n.label}</a>
     ))}
   </nav>
   <div class="wrap pb-6 pt-4 grid gap-3" style="padding-bottom: calc(1.5rem + env(safe-area-inset-bottom))">
-    <a class="btn btn-signal" href={`tel:${site.phone.tel}`}><Icons name="phone" />Call {site.phone.display}</a>
-    <a class="btn btn-line" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" />WhatsApp</a>
+    <a class="btn btn-primary" href={`tel:${site.phone.tel}`}>Call us on {site.phone.display}</a>
+    <a class="btn-text justify-center" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" class="w-5 h-5" />WhatsApp us</a>
   </div>
 </div>

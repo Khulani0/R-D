@@ -1,0 +1,40 @@
+---
+// DEV ONLY. Registered by astro.config.mjs only when running `astro dev`. It does not exist in the production build.
+// Before = the untouched original. After = the cleaned version that is used on the site.
+import "../styles/global.css";
+import looms0 from "../../photos-original/Marine_Electrical_Wiring_Enhanced_10.jpg?url";
+import looms1 from "../../photos-cleaned/marine-wiring-looms-red-clean.png?url";
+import bench0 from "../../photos-original/Honey-Toned Under-Stair Storage Bench.png?url";
+import bench1 from "../../photos-cleaned/understair-storage-bench-clean.png?url";
+const rows = [
+  { title: "Red wiring looms", before: looms0, after: looms1,
+    did: "Cropped to leave out the bright glare blob on the right. Slight exposure and contrast lift. Light noise reduction. Gentle sharpening." },
+  { title: "Under-stair storage", before: bench0, after: bench1,
+    did: "Cropped to leave out the washing machine, black cable and hose at the edges. No tone change." },
+];
+---
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Photo check (development only)</title>
+  </head>
+  <body class="bg-white text-ink-900">
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <h1>Photo check</h1>
+      <p class="mt-2 text-lg text-slate-text max-w-2xl">Development only. Before on the left, after on the right. Only crop, exposure, contrast, white balance, light noise reduction and gentle sharpening. Nothing added, removed or generated.</p>
+      {rows.map((r) => (
+        <section class="mt-12 border-t border-ink-900/15 pt-6">
+          <h2>{r.title}</h2>
+          <p class="mt-1 text-slate-text max-w-3xl">{r.did}</p>
+          <div class="mt-4 grid gap-4 md:grid-cols-2 items-start">
+            <figure><img src={r.before} alt={`${r.title}, before`} class="w-full h-auto bg-mist-100" loading="lazy" /><figcaption class="mt-2 font-semibold">Before</figcaption></figure>
+            <figure><img src={r.after} alt={`${r.title}, after`} class="w-full h-auto bg-mist-100" loading="lazy" /><figcaption class="mt-2 font-semibold">After</figcaption></figure>
+          </div>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>

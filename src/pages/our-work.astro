@@ -12,7 +12,7 @@ const data = gallery.map((p) => {
 });
 ---
 <Base title="Selected Work" description="Selected jobs by RD Marine & Build in Cape Town: a timber staircase, a Murphy bed, built-in storage, boat galley joinery and marine wiring.">
-  <PageHero kicker="Selected work" title="Selected work." intro="A few jobs we are proud of. Tap a photo to see it bigger." mood />
+  <PageHero title="Selected work" intro="A few of our jobs. Tap a photo to see it larger." mood fadeTo="#eef2f6" />
 
   <section class="bg-mist-100 section !pt-10 lg:!pt-14">
     <div class="wrap">
@@ -44,7 +44,7 @@ const data = gallery.map((p) => {
     <p id="lb-cap" class="text-white text-center px-6 py-4 shrink-0 text-lg" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))"></p>
   </div>
 
-  <CtaPanel title="Want something like this?" text="Send us a message and tell us about your job." />
+  <CtaPanel title="Want something like this?" text="Call us, or send a WhatsApp message with a few photos of your job." />
 
   <script is:inline define:vars={{ data }}>
     (function () {

@@ -3,14 +3,14 @@
 import { site } from "../config/site";
 ---
 {site.reviews.length > 0 && (
-  <section class="section bg-mist-50">
+  <section class="section bg-mist-100">
     <div class="wrap">
-      <h2 class="text-4xl md:text-6xl max-w-2xl" data-reveal>What customers say</h2>
-      <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <h2 class="max-w-2xl" data-reveal>What customers say</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {site.reviews.map((r) => (
-          <li class="bg-white rounded-xl p-8 border border-mist-200" data-reveal>
-            <blockquote class="text-xl leading-snug">{r.text}</blockquote>
-            <p class="mt-6 font-semibold">{r.name}{r.area && <span class="font-normal text-slate-text">, {r.area}</span>}</p>
+          <li class="bg-white rounded-xl p-7 border border-mist-200" data-reveal>
+            <blockquote class="text-lg leading-snug">{r.text}</blockquote>
+            <p class="mt-5 font-semibold">{r.name}{r.area && <span class="font-normal text-slate-text">, {r.area}</span>}</p>
           </li>
         ))}
       </ul>

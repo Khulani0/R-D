@@ -2,9 +2,9 @@
 import Icons from "./Icons.astro";
 import { site, waLink, defaultMessage } from "../config/site";
 ---
-<nav id="pill" class="pill" data-show="false" aria-label="Quick contact">
+<nav id="pill" class="pill on-dark" data-show="false" aria-label="Quick contact">
   <div class="pill-inner">
-    <a class="btn btn-signal" href={`tel:${site.phone.tel}`}><Icons name="phone" />Call us</a>
-    <a class="btn btn-white" href={waLink(defaultMessage)} rel="noopener"><Icons name="chat" />WhatsApp</a>
+    <a class="btn btn-primary" href={`tel:${site.phone.tel}`}>Call us</a>
+    <a class="wa" href={waLink(defaultMessage)} rel="noopener" aria-label="WhatsApp us"><Icons name="chat" class="w-6 h-6" /></a>
   </div>
 </nav>

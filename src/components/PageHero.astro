@@ -1,19 +1,14 @@
 ---
 import Atmo from "./Atmo.astro";
-// Page heading on a dark panel. An optional mood image (never our work) shows behind it when one exists.
-const { kicker, title, intro, mood = false } = Astro.props;
+// Page heading on a dark panel with a soft glow. An optional mood image (never our work) shows behind it when one exists.
+// The bottom fades into the next section.
+const { title, intro, mood = false, fadeTo = "#ffffff" } = Astro.props;
 ---
-<section class="relative bg-ink-950 text-white on-dark overflow-hidden">
-  {mood && (
-    <div class="absolute inset-0" aria-hidden="true">
-      <Atmo slot="work" sizes="100vw" class="w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-ink-950/60"></div>
-    </div>
-  )}
-  <div class="wrap relative pt-16 pb-14 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24">
-    <p class="kicker">{kicker}</p>
-    <h1 class="mt-4 text-[3rem] md:text-7xl lg:text-8xl max-w-3xl">{title}</h1>
-    {intro && <p class="mt-6 text-lg md:text-xl text-white/75 max-w-xl">{intro}</p>}
+<section class="bg-hero text-white on-dark relative overflow-hidden fade-b-light" style={`--fade-to:${fadeTo};--fade-h:6rem`}>
+  {mood && <Atmo slot="work" sizes="100vw" />}
+  <div class="wrap relative z-[1] pt-16 pb-24 md:pt-24 md:pb-32 lg:pt-28 lg:pb-36">
+    <h1 class="max-w-3xl">{title}</h1>
+    {intro && <p class="mt-5 text-lg md:text-xl text-white/80 max-w-xl">{intro}</p>}
     <slot />
   </div>
 </section>

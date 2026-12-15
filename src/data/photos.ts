@@ -24,7 +24,7 @@ export const photos: Photo[] = [
     caption: "Varnished timber cabinet and fold-out seat in a boat galley" },
   { id: "marine-wiring-looms-red", category: "marine",
     alt: "Bundles of red cables tied neatly onto a black panel with labelled terminals",
-    caption: "Red cable bundles tied neatly onto a black panel" },
+    caption: "Red cable bundles tied onto a black panel" },
 ];
 
 export const byId = (id: string) => {
@@ -32,6 +32,5 @@ export const byId = (id: string) => {
   if (!p) throw new Error("Unknown photo: " + id);
   return p;
 };
-// Cleaned versions (id + "-clean") are used on the site when they exist. photo-check reads the raw ids.
-export const files = (id: string) => ((meta as any)[id + "-clean"] ?? (meta as any)[id]) as { w: number; h: number; files: { w: number; h: number; file: string }[] };
+export const files = (id: string) => (meta as any)[id] as { w: number; h: number; files: { w: number; h: number; file: string }[] };
 export const gallery = photos;

@@ -7,22 +7,22 @@ import CtaPanel from "../components/CtaPanel.astro";
 import { buildServices } from "../config/site";
 ---
 <Base title="Woodwork, Cabinetry and Building Services" description="Custom cabinetry and joinery, built-in storage, Murphy beds, staircases, tiling and timber roof frames in Cape Town.">
-  <PageHero kicker="Build" title="Woodwork and building, Cape Town." intro="Cabinets, storage, beds, staircases, tiling and roof frames, made to fit your space." mood>
-    <div class="mt-8"><a class="btn btn-signal" href="/contact/#enquiry">Ask about your job</a></div>
+  <PageHero title="Woodwork and building in Cape Town" intro="We make cabinets, storage, beds and staircases, and do tiling and roof frames, built to fit your space." mood>
+    <div class="mt-8"><a class="btn btn-primary" href="/contact/#enquiry">Ask about your job</a></div>
   </PageHero>
 
-  <section class="section bg-white">
+  <section class="section bg-white !pt-10 lg:!pt-16">
     <div class="wrap grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4"><div class="lg:sticky lg:top-32"><p class="kicker">Services</p><h2 class="mt-3 text-[2.6rem] md:text-6xl">What we build</h2></div></div>
-      <div class="lg:col-span-8"><ServiceList items={buildServices} ids={["woodwork", "cabinetry", "storage", "murphy-beds", "staircases-list", "tiling-list", "roof-frames"]} /></div>
+      <div class="lg:col-span-4"><div class="lg:sticky lg:top-32"><h2>What we do</h2><p class="mt-4 text-slate-text max-w-xs">Send us the measurements or a few photos and we will work from there.</p></div></div>
+      <div class="lg:col-span-8"><ServiceList items={buildServices} ids={["woodwork", "cabinetry", "storage", "murphy-beds", "staircases-list", "tiling", "roof-frames"]} /></div>
     </div>
   </section>
 
-  <Split id="staircases" kicker="Staircases and storage" title="Stairs, and storage under them" photos={["staircase-timber-winder", "understair-storage-bench"]} dark
-    text="Timber staircases with handrails and balustrades, and storage built into the space under a stair." />
+  <Split id="staircases" title="Staircases and storage under them" photos={["staircase-timber-winder", "understair-storage-bench"]} tint
+    text="We build timber staircases with handrails and balustrades, and storage in the space under a stair." />
 
-  <Split id="murphy-beds" kicker="Murphy beds and cabinetry" title="Beds that fold into the wall" photos={["murphy-bed-built-in"]} flip
-    text="A fold-down bed built into a timber wall unit, with bedside drawers in the same timber. Cabinets and cupboards are made to fit your space." />
+  <Split id="murphy-beds" title="Murphy beds and cabinets" photos={["murphy-bed-built-in"]} flip
+    text="This is a fold-down bed built into a timber wall unit, with bedside drawers in the same timber. We make cabinets and cupboards to fit your space in the same way." />
 
-  <CtaPanel title="Tell us about your job." />
+  <CtaPanel title="Tell us about your job" />
 </Base>

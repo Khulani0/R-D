@@ -1,52 +1,54 @@
 ---
 import Logo from "./Logo.astro";
-import Icons from "./Icons.astro";
+import Lines from "./Lines.astro";
 import { site } from "../config/site";
+const { fade = false } = Astro.props;
 const year = new Date().getFullYear();
 const col = "text-white/70 hover:text-white flex items-center min-h-12";
 ---
-<footer class="bg-ink-950 text-white pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
-  <div class="wrap pt-16 lg:pt-24 pb-12">
-    <div class="grid gap-14 lg:grid-cols-12">
+<footer class={`bg-footer text-white on-dark relative overflow-hidden pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${fade ? "fade-t" : ""}`} style={fade ? "--fade-from:#fff;--fade-h:6rem" : undefined}>
+  <Lines flip opacity={0.05} />
+  <div class={`wrap relative z-[1] ${fade ? "pt-24 lg:pt-32" : "pt-14 lg:pt-20"} pb-12`}>
+    <div class="grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <Logo class="text-[2rem] md:text-[2.6rem]" />
-        <p class="mt-5 text-white/70 max-w-sm text-[1.05rem]">Marine electrical work and custom woodwork in {site.area}.</p>
+        <Logo class="text-[1.6rem]" />
+        <p class="mt-5 text-white/70 max-w-sm">Marine electrical work and custom woodwork in {site.area}.</p>
         {site.social.length > 0 && (
           <ul class="mt-5 flex gap-2 flex-wrap">
-            {site.social.map((s) => <li><a class="btn btn-line !min-h-12" href={s.url} rel="noopener">{s.label}</a></li>)}
+            {site.social.map((s) => <li><a class="btn btn-outline" href={s.url} rel="noopener">{s.label}</a></li>)}
           </ul>
         )}
       </div>
       <div class="grid grid-cols-2 gap-8 lg:col-span-8 lg:grid-cols-[.6fr_.7fr_1.7fr]">
         <div>
-          <p class="kicker kicker-dark">Work</p>
-          <ul class="mt-3">
+          <p class="font-display font-semibold">Work</p>
+          <ul class="mt-2">
             <li><a class={col} href="/marine/">Marine</a></li>
             <li><a class={col} href="/build/">Build</a></li>
-            <li><a class={col} href="/our-work/">Selected Work</a></li>
+            <li><a class={col} href="/our-work/">Selected work</a></li>
           </ul>
         </div>
         <div>
-          <p class="kicker kicker-dark">Company</p>
-          <ul class="mt-3">
+          <p class="font-display font-semibold">Company</p>
+          <ul class="mt-2">
             <li><a class={col} href="/contact/">Contact</a></li>
             <li><a class={col} href="/privacy/">Privacy</a></li>
           </ul>
         </div>
         <div class="col-span-2 lg:col-span-1 min-w-0">
-          <p class="kicker kicker-dark">Contact</p>
-          <ul class="mt-3">
-            <li><a class={col} href={`tel:${site.phone.tel}`}>{site.phone.display} <span class="ml-3 text-white/45 text-sm whitespace-nowrap">call or WhatsApp</span></a></li>
-            <li><a class={col} href={`tel:${site.phone2.tel}`}>{site.phone2.display} <span class="ml-3 text-white/45 text-sm whitespace-nowrap">call only</span></a></li>
+          <p class="font-display font-semibold">Contact us</p>
+          <ul class="mt-2">
+            <li><a class={col} href={`tel:${site.phone.tel}`}>{site.phone.display} <span class="ml-3 text-white/50 text-sm whitespace-nowrap">call or WhatsApp</span></a></li>
+            <li><a class={col} href={`tel:${site.phone2.tel}`}>{site.phone2.display} <span class="ml-3 text-white/50 text-sm whitespace-nowrap">call only</span></a></li>
             <li><a class={`${col} break-all`} href={`mailto:${site.email}`}>{site.email}</a></li>
           </ul>
-          <p class="mt-3 text-white/70">{site.area}{site.areas.length > 0 && <span>. Also: {site.areas.join(", ")}</span>}</p>
+          <p class="mt-2 text-white/70">{site.area}{site.areas.length > 0 && <span>. Also: {site.areas.join(", ")}</span>}</p>
           {site.hours && <p class="mt-1 text-white/70">{site.hours}</p>}
         </div>
       </div>
     </div>
   </div>
-  <div class="border-t border-white/10">
-    <p class="wrap py-6 text-sm text-white/50">&copy; {year} {site.name}. Owner {site.owner}.</p>
+  <div class="relative border-t border-white/10">
+    <p class="wrap py-6 text-sm text-white/55">&copy; {year} {site.name}. Owner {site.owner}.</p>
   </div>
 </footer>

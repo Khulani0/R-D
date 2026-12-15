@@ -1,53 +1,48 @@
 {
  "understair-storage-bench": {
-  "w": 1450,
-  "h": 1085,
+  "w": 1150,
+  "h": 940,
   "files": [
    {
     "w": 480,
-    "h": 359,
+    "h": 392,
     "file": "understair-storage-bench-480.webp"
    },
    {
     "w": 800,
-    "h": 599,
+    "h": 654,
     "file": "understair-storage-bench-800.webp"
    },
    {
-    "w": 1200,
-    "h": 898,
-    "file": "understair-storage-bench-1200.webp"
-   },
-   {
-    "w": 1450,
-    "h": 1085,
-    "file": "understair-storage-bench-1450.webp"
+    "w": 1150,
+    "h": 940,
+    "file": "understair-storage-bench-1150.webp"
    }
   ]
  },
  "marine-wiring-looms-red": {
-  "w": 1632,
-  "h": 1224,
+  "w": 1295,
+  "h": 1104,
   "files": [
    {
     "w": 480,
-    "h": 360,
+    "h": 409,
     "file": "marine-wiring-looms-red-480.webp"
    },
    {
     "w": 800,
-    "h": 600,
+    "h": 682,
     "file": "marine-wiring-looms-red-800.webp"
    },
    {
     "w": 1200,
-    "h": 900,
+    "h": 1023,
     "file": "marine-wiring-looms-red-1200.webp"
    },
    {
-    "w": 1600,
-    "h": 1200,
-    "file": "marine-wiring-looms-red-1600.webp"
+    "w": 1295,
+    "h": 1104,
+    "file": "marine-wiring-looms-red-1295.webp"
    }
   ]
  },
@@ -116,53 +111,6 @@
     "w": 1086,
     "h": 1448,
     "file": "staircase-timber-winder-1086.webp"
-   }
-  ]
- },
- "marine-wiring-looms-red-clean": {
-  "w": 1295,
-  "h": 1104,
-  "files": [
-   {
-    "w": 480,
-    "h": 409,
-    "file": "marine-wiring-looms-red-clean-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 682,
-    "file": "marine-wiring-looms-red-clean-800.webp"
-   },
-   {
-    "w": 1200,
-    "h": 1023,
-    "file": "marine-wiring-looms-red-clean-1200.webp"
-   },
-   {
-    "w": 1295,
-    "h": 1104,
-    "file": "marine-wiring-looms-red-clean-1295.webp"
-   }
-  ]
- },
- "understair-storage-bench-clean": {
-  "w": 1150,
-  "h": 940,
-  "files": [
-   {
-    "w": 480,
-    "h": 392,
-    "file": "understair-storage-bench-clean-480.webp"
-   },
-   {
-    "w": 800,
-    "h": 654,
-    "file": "understair-storage-bench-clean-800.webp"
-   },
-   {
-    "w": 1150,
-    "h": 940,
-    "file": "understair-storage-bench-clean-1150.webp"
    }
   ]
  }
