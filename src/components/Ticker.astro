@@ -1,0 +1,17 @@
+---
+// Slow services ticker. Pure CSS. The first list is the real one; the other three are copies for the loop,
+// hidden from screen readers and made inert so keyboard focus skips them. Static wrapped list under reduced motion.
+import { headlineServices } from "../config/site";
+---
+<div class="ticker" aria-label="Our services">
+  <div class="ticker-track">
+    <ul class="ticker-list">
+      {headlineServices.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
+    </ul>
+    {[1, 2, 3].map(() => (
+      <ul class="ticker-list ticker-copy" aria-hidden="true" inert>
+        {headlineServices.map((s) => <li><a href={s.href} tabindex="-1">{s.title}</a></li>)}
+      </ul>
+    ))}
+  </div>
+</div>

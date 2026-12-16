@@ -59,6 +59,12 @@ export const buildServices = [
   { title: "Timber Roof Frames", text: "We build roof frames in timber." },
 ];
 
+// The eight services from the client's services sign. Used by the home page sections and the ticker.
+export const headlineServices = [
+  ...marineServices.map((s, i) => ({ ...s, group: "marine" as const, href: "/marine/", icon: ["svc-bolt", "svc-wiring", "svc-anchor", "svc-battery", "svc-sun", "svc-chip"][i] })),
+  ...buildServices.slice(0, 2).map((s, i) => ({ ...s, group: "build" as const, href: "/build/", icon: ["svc-hammer", "svc-cabinet"][i] })),
+];
+
 export const waLink = (message?: string) =>
   message ? `${site.whatsapp.url}?text=${encodeURIComponent(message)}` : site.whatsapp.url;
 
