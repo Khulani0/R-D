@@ -3,16 +3,12 @@ import Picture from "./Picture.astro";
 import Icons from "./Icons.astro";
 // Captions describe only what is visible. The small inset is a real tighter crop of the same photo.
 const jobs = [
-  { id: "murphy-bed-built-in", tag: "Build", title: "Murphy bed in a timber wall unit",
-    points: ["Fold-down double bed built into the wall unit", "Bedside drawers in the same timber"], z: 2.1, ox: "24%", oy: "72%" },
-  { id: "staircase-timber-winder", tag: "Build", title: "Timber staircase with turning steps",
-    points: ["Thick timber posts and wide treads", "Wooden handrail and balustrade"], z: 2.0, ox: "30%", oy: "88%" },
-  { id: "understair-storage-bench", tag: "Build", title: "Storage built under a stair",
-    points: ["Open shelf and a cupboard under the slope", "Vertical timber boards on the doors"], z: 2.0, ox: "40%", oy: "75%" },
-  { id: "marine-galley-joinery", tag: "Marine", title: "Varnished cabinet in a boat galley",
-    points: ["Striped timber top", "Curved seat fixed to the side"], z: 2.0, ox: "14%", oy: "62%" },
-  { id: "marine-wiring-looms-red", tag: "Marine", title: "Tied red cable bundles on a panel",
-    points: ["Cable bundles held with black ties", "Labelled terminals down the panel"], z: 2.0, ox: "30%", oy: "55%" },
+  { id: "murphy-bed-built-in", tag: "Woodwork", title: "Murphy bed in a timber wall unit",
+    points: ["Fold-down double bed built into the wall unit", "Bedside drawers in the same timber"] },
+  { id: "understair-storage-bench", tag: "Woodwork", title: "Storage built under a stair",
+    points: ["Open shelf and a cupboard under the slope", "Vertical timber boards on the doors"] },
+  { id: "marine-galley-joinery", tag: "Boat joinery", title: "Varnished cabinet in a boat galley",
+    points: ["Striped timber top", "Curved open shelf on the side"] },
 ];
 const n = jobs.length;
 ---
@@ -36,7 +32,6 @@ const n = jobs.length;
                 </div>
                 <div class="sc-media">
                   <div class="sc-main"><Picture id={j.id} sizes="(min-width: 1024px) 700px, (min-width: 640px) 88vw, 100vw" /></div>
-                  <div class="sc-inset" style={`--z:${j.z};--ox:${j.ox};--oy:${j.oy}`}><Picture id={j.id} alt="" sizes="260px" /></div>
                 </div>
               </article>
             ))}

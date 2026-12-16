@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Picture from "../components/Picture.astro";
 import Atmo from "../components/Atmo.astro";
 import Icons from "../components/Icons.astro";
+import Lines from "../components/Lines.astro";
 import Showcase from "../components/Showcase.astro";
 import Process from "../components/Process.astro";
 import Faq from "../components/Faq.astro";
@@ -74,8 +75,8 @@ const grad = "absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/35 t
         <p class="text-lg text-slate-text lg:col-span-5">We work on boats and on land. Pick the one that fits your job.</p>
       </div>
       <div class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-12 lg:grid-rows-[repeat(2,minmax(16rem,1fr))] lg:gap-4">
-        <a href="/marine/" class={`${tile} col-span-2 min-h-[26rem] lg:col-span-6 lg:row-span-2`} data-reveal>
-          <Picture id="marine-galley-joinery" alt="" sizes="(min-width: 1024px) 560px, 100vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 40%" />
+        <a href="/marine/" data-tile="marine" class={`${tile} col-span-2 min-h-[26rem] lg:col-span-6 lg:row-span-2`} data-reveal>
+          <Picture id="marine-wiring-looms-red" alt="" sizes="(min-width: 1024px) 560px, 100vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 50%" />
           <div class={grad}></div>
           <div class="relative h-full flex flex-col justify-end p-6 md:p-8 min-h-[26rem]">
             <h3 class="!text-[1.6rem] md:!text-[2rem]">Marine electrical</h3>
@@ -83,23 +84,19 @@ const grad = "absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/35 t
             <span class="mt-4 inline-flex items-center gap-2 font-semibold text-accent min-h-12">See marine services <Icons name="arrow" class="w-5 h-5" /></span>
           </div>
         </a>
-        <a href="/build/" class={`${tile} col-span-2 min-h-[17rem] lg:col-span-6`} data-reveal data-delay="100">
-          <Picture id="murphy-bed-built-in" alt="" sizes="(min-width: 1024px) 560px, 100vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 60%" />
-          <div class={grad}></div>
+        <a href="/build/" data-tile="build" class={`${tile} col-span-2 min-h-[17rem] lg:col-span-6 bg-deep`} data-reveal data-delay="100">
+          <Lines opacity={0.12} />
           <div class="relative h-full flex flex-col justify-end p-6 md:p-7 min-h-[17rem]">
             <h3 class="!text-[1.4rem] md:!text-[1.7rem]">Woodwork and building</h3>
             <p class="mt-2 text-white/85 max-w-md">Cabinets, built-in storage, beds, decks, tiling and roof frames.</p>
+            <span class="mt-4 inline-flex items-center gap-2 font-semibold text-accent min-h-12">See woodwork and building <Icons name="arrow" class="w-5 h-5" /></span>
           </div>
         </a>
-        <a href="/build/#staircases" class={`${tile} min-h-[15rem] lg:col-span-3`} data-reveal data-delay="150">
-          <Picture id="staircase-timber-winder" alt="" sizes="(min-width: 1024px) 280px, 50vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:50% 60%" />
-          <div class={grad}></div>
-          <div class="relative h-full flex flex-col justify-end p-5 min-h-[15rem]"><h3>Staircases</h3></div>
+        <a href="/build/#staircases" data-tile="build-staircases" class={`${tile} min-h-[12rem] lg:col-span-3 bg-navy-800`} data-reveal data-delay="150">
+          <div class="relative h-full flex flex-col justify-end p-5 min-h-[12rem]"><h3>Staircases</h3><p class="mt-2 text-white/80">Timber staircases with handrails and balustrades.</p></div>
         </a>
-        <a href="/build/#staircases" class={`${tile} min-h-[15rem] lg:col-span-3`} data-reveal data-delay="200">
-          <Picture id="understair-storage-bench" alt="" sizes="(min-width: 1024px) 280px, 50vw" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position:60% 60%" />
-          <div class={grad}></div>
-          <div class="relative h-full flex flex-col justify-end p-5 min-h-[15rem]"><h3>Built-in storage</h3></div>
+        <a href="/build/#staircases" data-tile="build-storage" class={`${tile} min-h-[12rem] lg:col-span-3 bg-navy-700`} data-reveal data-delay="200">
+          <div class="relative h-full flex flex-col justify-end p-5 min-h-[12rem]"><h3>Built-in storage</h3><p class="mt-2 text-white/80">Cupboards and shelves built under stairs.</p></div>
         </a>
       </div>
     </div>

@@ -2,13 +2,12 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import ServiceList from "../components/ServiceList.astro";
-import Split from "../components/Split.astro";
 import CtaPanel from "../components/CtaPanel.astro";
 import Icons from "../components/Icons.astro";
 import { marineServices } from "../config/site";
 ---
 <Base title="Marine Electrical Services" description="Marine electrical installation, boat wiring and rewiring, navigation and anchor lights, battery systems, inverters and solar in Cape Town.">
-  <PageHero title="Marine electrical work in Cape Town" intro="We wire and rewire boats, and fit batteries, inverters, solar, lights and equipment." mood>
+  <PageHero title="Marine electrical work in Cape Town" intro="We wire and rewire boats, and fit batteries, inverters, solar, lights and equipment." mood photo="marine-wiring-looms-red">
     <div class="mt-8"><a class="btn btn-primary" href="/contact/#enquiry">Ask about your boat</a></div>
   </PageHero>
 
@@ -19,13 +18,13 @@ import { marineServices } from "../config/site";
     </div>
   </section>
 
-  <Split title="Boat wiring" photos={["marine-wiring-looms-red"]} tint
-    text="Wiring and rewiring is a large part of our marine work. This panel has red cable bundles tied with cable ties and labelled terminals." />
-
-  <Split title="Timber work on boats" photos={["marine-galley-joinery"]} flip
-    text="We also work in timber. This varnished cabinet with a striped top and a curved seat is in a boat galley.">
-    <p class="mt-7"><a href="/our-work/" class="btn-text">See selected work <Icons name="arrow" class="w-5 h-5" /></a></p>
-  </Split>
+  <section class="section bg-mist-100">
+    <div class="wrap max-w-3xl" data-reveal>
+      <h2>Timber work on boats</h2>
+      <p class="mt-5 text-lg text-slate-text">We also build and repair timber fittings on boats, such as galley cabinets. You can see an example on our woodwork page.</p>
+      <p class="mt-7"><a href="/build/#boat-joinery" class="btn-text">See boat joinery <Icons name="arrow" class="w-5 h-5" /></a></p>
+    </div>
+  </section>
 
   <CtaPanel title="Tell us about your boat" />
 </Base>
