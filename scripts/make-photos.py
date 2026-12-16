@@ -8,6 +8,7 @@ OUT = "public/images"
 MAP = {
  "Honey-Toned Under-Stair Storage Bench.png": "understair-storage-bench",
  "Marine_Electrical_Wiring_Enhanced_10.jpg": "marine-wiring-looms-red",
+ "Marine_Electrical_Panel_Enhanced_05.jpg": "marine-garmin-panel",
  "Marine_Woodwork_Galley_Enhanced_15.jpg": "marine-galley-joinery",
  "Warm Wood Murphy Bed Room.png": "murphy-bed-built-in",
  "Warm Wooden Floating Staircase Corner.png": "staircase-timber-winder",
@@ -17,6 +18,7 @@ MAP = {
 CLEAN = {
  "marine-wiring-looms-red": "photos-cleaned/marine-wiring-looms-red-clean.png",
  "understair-storage-bench": "photos-cleaned/understair-storage-bench-clean.png",
+ "marine-garmin-panel": "photos-cleaned/marine-electrical-panel-garmin-clean.png",
 }
 meta = {}
 TARGETS = (480, 800, 1200, 1600)

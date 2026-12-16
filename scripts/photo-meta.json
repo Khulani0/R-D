@@ -46,6 +46,22 @@
    }
   ]
  },
+ "marine-garmin-panel": {
+  "w": 790,
+  "h": 910,
+  "files": [
+   {
+    "w": 480,
+    "h": 553,
+    "file": "marine-garmin-panel-480.webp"
+   },
+   {
+    "w": 790,
+    "h": 910,
+    "file": "marine-garmin-panel-790.webp"
+   }
+  ]
+ },
  "marine-galley-joinery": {
   "w": 1200,
   "h": 1600,
