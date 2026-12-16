@@ -43,18 +43,31 @@ print({k: [x["w"] for x in v["files"]] for k, v in meta.items()})
 
 # Atmosphere images (mood only, never shown as our work). Drop licensed files in atmosphere-source/ as atmo-<name>.jpg.
 ATMO = "atmosphere-source"
+# Crops for header images, as fractions (left, top, right, bottom) of the source. Crop only, never upscale.
+# Header crops are kept fairly tall so the image still has enough pixels when a tall phone header shows it with "cover".
+# contact: upper part of a portrait photo (sky, mountain, harbour roofs). The lower part has a rope and a ship with a readable name, so it is cut out.
+ATMO_QUALITY = {"atmo-marine": 42, "atmo-contact": 55}  # very detailed photo, hidden under a heavy tint
+ATMO_CROP = {
+ "atmo-marine": (0, 0.05, 1, 0.85),
+ "atmo-build": (0, 0, 1, 1),
+ "atmo-work": (0, 0.20, 0.65, 0.88),
+ "atmo-contact": (0, 0.08, 1, 0.4475),
+}
 if os.path.isdir(ATMO):
     for f in sorted(os.listdir(ATMO)):
         if not f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): continue
         name = os.path.splitext(f)[0]
         im = Image.open(os.path.join(ATMO, f)).convert("RGB")
+        if name in ATMO_CROP:
+            l, t, r, bt = ATMO_CROP[name]; W, H = im.size
+            im = im.crop((round(l * W), round(t * H), round(r * W), round(bt * H)))
         w, h = im.size
-        ws = sorted({t for t in (800, 1600) if t < w} | {min(w, 2400)})
+        ws = sorted({t for t in (800, 1200, 1600) if t < w} | {min(w, 2400)})
         files = []
         for tw in ws:
             th = round(h * tw / w)
             r = im if tw == w else im.resize((tw, th), Image.LANCZOS)
-            fn = f"{name}-{tw}.webp"; r.save(os.path.join(OUT, fn), "WEBP", quality=70, method=6)
+            fn = f"{name}-{tw}.webp"; r.save(os.path.join(OUT, fn), "WEBP", quality=ATMO_QUALITY.get(name, 70), method=6)
             files.append({"w": tw, "h": th, "file": fn})
         meta[name] = {"w": w, "h": h, "files": files}
     json.dump(meta, open("scripts/photo-meta.json", "w"), indent=1)

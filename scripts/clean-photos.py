@@ -47,9 +47,9 @@ run("Marine_Electrical_Equipment_Enhanced_07.jpg", "marine-electrical-panel-vict
     (0, 200, 1070, 1070),
     [lambda i: levels(i, 0.5, 99.7, gamma=1.12, per_channel=True), lambda i: denoise(i, 4, 4),
      lambda i: sharpen(i, 0.55, 1.4)])
-# Garmin: crop to the panel and away from the washed-out white door frame, recover contrast.
+# Garmin: crop inside the panel frame so no white door frame or blank corner is left (crop only, no rotation), recover contrast.
 run("Marine_Electrical_Panel_Enhanced_05.jpg", "marine-electrical-panel-garmin-clean",
-    (135, 100, 925, 1010),
+    (150, 120, 838, 930),
     [lambda i: levels(i, 0.3, 99.0, gamma=1.0), lambda i: clahe(i, 1.5, 6), lambda i: denoise(i, 3, 3),
      lambda i: sharpen(i, 0.45, 1.2)])
 # Red looms: crop to avoid the bright glare blob at the right edge.

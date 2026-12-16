@@ -47,18 +47,18 @@
   ]
  },
  "marine-garmin-panel": {
-  "w": 790,
-  "h": 910,
+  "w": 688,
+  "h": 810,
   "files": [
    {
     "w": 480,
-    "h": 553,
+    "h": 565,
     "file": "marine-garmin-panel-480.webp"
    },
    {
-    "w": 790,
-    "h": 910,
-    "file": "marine-garmin-panel-790.webp"
+    "w": 688,
+    "h": 810,
+    "file": "marine-garmin-panel-688.webp"
    }
   ]
  },
@@ -130,6 +130,32 @@
    }
   ]
  },
+ "atmo-build": {
+  "w": 4896,
+  "h": 3264,
+  "files": [
+   {
+    "w": 800,
+    "h": 533,
+    "file": "atmo-build-800.webp"
+   },
+   {
+    "w": 1200,
+    "h": 800,
+    "file": "atmo-build-1200.webp"
+   },
+   {
+    "w": 1600,
+    "h": 1067,
+    "file": "atmo-build-1600.webp"
+   },
+   {
+    "w": 2400,
+    "h": 1600,
+    "file": "atmo-build-2400.webp"
+   }
+  ]
+ },
  "atmo-closing": {
   "w": 4563,
   "h": 2567,
@@ -138,6 +164,11 @@
     "w": 800,
     "h": 450,
     "file": "atmo-closing-800.webp"
+   },
+   {
+    "w": 1200,
+    "h": 675,
+    "file": "atmo-closing-1200.webp"
    },
    {
     "w": 1600,
@@ -151,6 +182,32 @@
    }
   ]
  },
+ "atmo-contact": {
+  "w": 2252,
+  "h": 1470,
+  "files": [
+   {
+    "w": 800,
+    "h": 522,
+    "file": "atmo-contact-800.webp"
+   },
+   {
+    "w": 1200,
+    "h": 783,
+    "file": "atmo-contact-1200.webp"
+   },
+   {
+    "w": 1600,
+    "h": 1044,
+    "file": "atmo-contact-1600.webp"
+   },
+   {
+    "w": 2252,
+    "h": 1470,
+    "file": "atmo-contact-2252.webp"
+   }
+  ]
+ },
  "atmo-hero": {
   "w": 4894,
   "h": 2753,
@@ -161,6 +218,11 @@
     "file": "atmo-hero-800.webp"
    },
    {
+    "w": 1200,
+    "h": 675,
+    "file": "atmo-hero-1200.webp"
+   },
+   {
     "w": 1600,
     "h": 900,
     "file": "atmo-hero-1600.webp"
@@ -169,6 +231,58 @@
     "w": 2400,
     "h": 1350,
     "file": "atmo-hero-2400.webp"
+   }
+  ]
+ },
+ "atmo-marine": {
+  "w": 5905,
+  "h": 3149,
+  "files": [
+   {
+    "w": 800,
+    "h": 427,
+    "file": "atmo-marine-800.webp"
+   },
+   {
+    "w": 1200,
+    "h": 640,
+    "file": "atmo-marine-1200.webp"
+   },
+   {
+    "w": 1600,
+    "h": 853,
+    "file": "atmo-marine-1600.webp"
+   },
+   {
+    "w": 2400,
+    "h": 1280,
+    "file": "atmo-marine-2400.webp"
+   }
+  ]
+ },
+ "atmo-work": {
+  "w": 3370,
+  "h": 2643,
+  "files": [
+   {
+    "w": 800,
+    "h": 627,
+    "file": "atmo-work-800.webp"
+   },
+   {
+    "w": 1200,
+    "h": 941,
+    "file": "atmo-work-1200.webp"
+   },
+   {
+    "w": 1600,
+    "h": 1255,
+    "file": "atmo-work-1600.webp"
+   },
+   {
+    "w": 2400,
+    "h": 1882,
+    "file": "atmo-work-2400.webp"
    }
   ]
  }

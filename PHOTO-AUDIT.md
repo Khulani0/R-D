@@ -63,3 +63,6 @@ Rule used: a photo only has to be sharp at the size it is shown, and is never en
 | Victron board (cleaned) | 1070 x 870 | 535px wide (tested) | **Left out.** Even at 535px it looks like a compressed video frame: edges are smeared, the labels on the blue units cannot be read, the top is blown out and a paper edge sits in the corner. It looks soft next to the Garmin photo, so it stays cut. |
 
 Where the electrical photos are now: red looms (Marine page hero, Home "Marine electrical" tile, Selected Work), Garmin panel (Marine page, "Panels and equipment"). Neither is in a large tile. No photo repeats on a page. It also appears on Selected Work, which lists every kept photo (six now).
+
+## Garmin photo reprocessed (round 8)
+The earlier crop (790 x 910) left a white wedge of the door frame at one edge. It was reprocessed from the same original (`Marine_Electrical_Panel_Enhanced_05.jpg`, 959 x 1280, the only copy in photos-original). Crop only, no rotation and no fill: 688 x 810, nothing blank at any corner. Edits are the same honest ones as before (levels, local contrast, light noise reduction, gentle sharpening). It is shown at no more than half its width (344px), so it is never enlarged. The Victron board and both tiling photos stay out, and no photo with a person is used.

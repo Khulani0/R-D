@@ -1,19 +1,19 @@
 ---
-// Decorative mood image behind a heading, under a heavy dark-blue tint. Renders nothing when the slot has no image,
-// so empty slots leave the plain gradient background untouched. Never our work: alt is always empty.
-import { atmo, type Slot } from "../config/atmosphere";
-interface Props { slot: Slot; sizes?: string; eager?: boolean; class?: string; pos?: string; flip?: boolean; from?: string; to?: string; }
-const { slot, sizes = "100vw", eager = false, class: cls = "", pos = "50% 50%", flip = false,
-  from = "rgb(10 16 21 / .80)", to = "rgb(10 16 21 / .86)" } = Astro.props;
+// Decorative mood image behind a heading, under a heavy dark-blue tint. Renders nothing when the slot has no image.
+// Never our work: alt is always empty. Which image goes where is set in src/config/atmosphere.ts.
+import { atmo, atmoSlots, type Slot } from "../config/atmosphere";
+interface Props { slot: Slot; sizes?: string; eager?: boolean; priority?: boolean; class?: string; pos?: string; flip?: boolean; from?: string; to?: string; }
+const cfg = atmoSlots[Astro.props.slot];
+const { slot, sizes = "100vw", eager = false, priority = false, class: cls = "", flip = false, pos = cfg.pos, from = cfg.tint.from, to = cfg.tint.to } = Astro.props;
 const a = atmo(slot);
 const big = a ? a.files[a.files.length - 1] : null;
 ---
 {a && big && (
-  <div class="absolute inset-0 overflow-hidden z-[-1]" aria-hidden="true">
+  <div class="absolute inset-0 overflow-hidden z-[-1]" aria-hidden="true" data-atmo={slot}>
     <img src={`/images/${big.file}`} srcset={a.files.map((x) => `/images/${x.file} ${x.w}w`).join(", ")} sizes={sizes}
       width={big.w} height={big.h} alt="" role="presentation" class={`w-full h-full object-cover ${cls}`}
       style={`object-position:${pos};${flip ? "transform:scaleY(-1);" : ""}`}
-      loading={eager ? "eager" : "lazy"} decoding="async" />
+      loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={priority ? "high" : undefined} />
     <div class="absolute inset-0" style={`background:linear-gradient(180deg, ${from} 0%, rgb(15 50 80 / .66) 55%, ${to} 100%)`}></div>
   </div>
 )}
