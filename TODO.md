@@ -13,8 +13,7 @@ Nothing below is made up on the site. Each item lives in `src/config/site.ts`. F
 | Facebook, Instagram or other links | `social` | Footer buttons and search engine data |
 
 ## Other open items
-- [ ] Atmosphere images (max 3: hero, closing, work). None added yet. Source only from Unsplash or Pexels, see IMAGE-CREDITS.md. Until then those areas are plain dark panels.
-- [ ] Atmosphere images must be downloaded by hand (automatic download from Unsplash is blocked). Save as atmosphere-source/ files named for the slot, then run scripts/make-photos.py.
+- [ ] Atmosphere images: hero and closing/footer are in (see IMAGE-CREDITS.md). The third slot (page headings, `atmo-work`) is empty because the wood texture was tried and left out. Add one only if it fits the blue palette. Verify the two Unsplash URLs in IMAGE-CREDITS.md when convenient.
 - [ ] **Electrical photos we still need** (the Marine page has only two, and neither is great). Each one should be sharp, in daylight, with no face, taken straight on with the phone held still, from the original file (not forwarded through chat), and at least 1600px wide:
   - [ ] A battery bank installed on a boat
   - [ ] An inverter or charger installation

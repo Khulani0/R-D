@@ -208,7 +208,7 @@ ok((await rq.get(base + "/_headers")).status() === 404, "no _headers file mentio
 ok(!all.includes("/photo-check"), "no page links to photo-check");
 const hom = await (await rq.get(base + "/")).text();
 ok(/Call us/.test(hom) && /WhatsApp us/.test(hom), "buttons say Call us and WhatsApp us");
-ok(!/atmo-/.test(await (await rq.get(base + "/our-work/")).text().then((t) => t.replace(/<section[^>]*>[\s\S]*?<\/section>/, ""))), "atmosphere images are not in the work grid");
+ok(!/atmo-/.test(((await (await rq.get(base + "/our-work/")).text()).match(/<ul id="grid"[\s\S]*?<\/ul>/) || [""])[0]), "atmosphere images are not in the work grid");
 console.log("\n== Design rules ==");
 for (const [vw, vh] of [[390, 844], [1440, 900]]) {
   const pg = await (await b.newContext({ viewport: { width: vw, height: vh } })).newPage();
@@ -267,6 +267,26 @@ console.log("\n== Photos match their labels ==");
   const pill = await q.evaluate(() => { const e = document.querySelector("#pill .pill-inner"); const cs = getComputedStyle(e); return { bg: cs.backgroundColor, border: cs.borderTopWidth, shadow: cs.boxShadow }; });
   ok(pill.border === "0px" && pill.shadow === "none" && pill.bg === "rgba(0, 0, 0, 0)", "floating bar has no capsule, border or shadow");
   await ctxP.close();
+}
+
+console.log("\n== Atmosphere images ==");
+{
+  const ctxA = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const q = await ctxA.newPage();
+  for (const path of ["/", "/marine/", "/build/", "/our-work/", "/contact/"]) {
+    await go(q, path);
+    const r = await q.evaluate(() => [...document.querySelectorAll('img[src*="/atmo-"]')].map((i) => ({ alt: i.getAttribute("alt"), inWork: !!i.closest("#showcase, #grid, [data-tile]"), cap: !!i.closest("figure") })));
+    ok(r.every((x) => x.alt === "" && !x.inWork && !x.cap), `${path} atmosphere images (${r.length}) have empty alt, and are not in the showcase, tiles, Selected Work grid or a caption`);
+  }
+  await go(q, "/our-work/");
+  ok((await q.locator('#grid img[src*="/atmo-"]').count()) === 0, "Selected Work grid has no atmosphere image");
+  const pre = await (await fetch(base + "/")).text();
+  ok((pre.match(/rel="preload" as="image"/g) || []).length === 1, "only one image is preloaded on Home");
+  for (const f of ["/images/atmo-hero-2400.webp", "/images/atmo-closing-2400.webp"]) {
+    const r = await fetch(base + f); ok(r.status === 200, `${f} is served`);
+  }
+  ok((await fetch(base + "/atmosphere-source/atmo-hero.jpg")).status === 404, "original atmosphere files are not published");
+  await ctxA.close();
 }
 await b.close();
 

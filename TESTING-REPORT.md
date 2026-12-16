@@ -1,5 +1,16 @@
 # Testing report: RD Marine & Build (branch redesign-v2)
 
+## Round 6: atmosphere images
+- **Used:** Marek Piwnicki's dusk sea (Home hero background) and Windowseat Photography's dark sea (closing panel and footer, the footer uses a mirrored copy so the two join without a seam). Both are at least 4500px wide at the source. They are converted to webp at 800, 1600 and 2400px wide (284 KB for all six files), with metadata stripped. Each sits under a heavy dark-blue tint that keeps the ink to deep blue gradient look.
+- **Tried and left out:** the dark timber grain for the Build header. Under the tint it turned the header a muddy grey-charcoal that does not match the blue pages, and it was the heaviest file. The reserve hero photo was not needed.
+- **Phone crops:** the hero image is centred on the ship (55% across), so nothing important is cut off at 360, 390 and 430. On phones the ship sits behind the framed staircase photo and is not visible. On tablet and desktop it shows faintly in the gap between the text and the photo. The headline never sits on the ship.
+- **Screenshots at 360, 390, 430, 768, 1024, 1440 and 1920 (Home, Build and footer):** viewed. Fixed along the way: the first footer attempt showed a visible step where the closing panel met the footer (the mirrored image was cropped from the wrong end), and the Build header texture.
+- **Dist audit:** only the six optimised atmosphere webp files are in the build. No jpg files, no atmosphere-source folder, no original-size downloads. Only one image is preloaded on Home (the real hero photo, which is the largest content image; the sea background loads normally and is not preloaded).
+- **New tests:** atmosphere images have empty alt text, are not in the showcase, tiles, Selected Work grid or a figure caption, only one image is preloaded, originals are not published.
+- **Results:** axe clean. Lighthouse mobile: Home 100, Marine 100, Build 100, Selected Work 100, Contact 100, Privacy 100 (Home LCP 1.1 s, CLS 0). Click tests: 184 passed, 0 failed. Reduced motion passes.
+
+---
+
 ## Round 5: more photos on the Marine page
 - Re-examined the Victron board and the Garmin panel at the size they would be shown. The Garmin panel is readable at 395px wide (half its real width), so it is on the Marine page in a medium slot under the red looms. The Victron board is a soft, compressed video frame even at 535px, so it was left out. Details in PHOTO-AUDIT.md.
 - New test: every photo on the Marine page below the hero is 560px wide or less. The existing category tests cover the Garmin photo (category marine-electrical). The Marine page and every other page still show no photo twice.
