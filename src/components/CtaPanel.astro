@@ -6,7 +6,7 @@ import { site, waLink, defaultMessage } from "../config/site";
 const { title = "Tell us about your job", text = "Call us, or send a WhatsApp message with a few photos of the job. We will look at the details and send you a quote." } = Astro.props;
 ---
 <section id="final-cta" data-pill-hide class="bg-closing text-white on-dark relative overflow-hidden fade-t" style="--fade-from:#fff;--fade-h:7rem">
-  <Atmo slot="closing" sizes="100vw" />
+  <Atmo slot="closing" sizes="100vw" pos="50% 100%" from="rgb(10 16 21 / .86)" to="rgb(15 50 80 / .78)" />
   <Lines opacity={0.07} />
   <div class="wrap relative z-[1] section lg:!pt-32">
     <div class="max-w-2xl" data-reveal>

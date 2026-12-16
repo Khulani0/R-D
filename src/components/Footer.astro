@@ -1,12 +1,14 @@
 ---
 import Logo from "./Logo.astro";
+import Atmo from "./Atmo.astro";
 import Lines from "./Lines.astro";
 import { site } from "../config/site";
 const { fade = false } = Astro.props;
 const year = new Date().getFullYear();
 const col = "text-white/70 hover:text-white flex items-center min-h-12";
 ---
-<footer class={`bg-footer text-white on-dark relative overflow-hidden pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${fade ? "fade-t" : ""}`} style={fade ? "--fade-from:#fff;--fade-h:6rem" : undefined}>
+<footer class={`bg-footer text-white on-dark relative isolate overflow-hidden pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0 ${fade ? "fade-t" : ""}`} style={fade ? "--fade-from:#fff;--fade-h:6rem" : undefined}>
+  <Atmo slot="closing" sizes="100vw" pos="50% 100%" flip from="rgb(15 50 80 / .78)" to="rgb(10 16 21 / .94)" />
   <Lines flip opacity={0.05} />
   <div class={`wrap relative z-[1] ${fade ? "pt-24 lg:pt-32" : "pt-14 lg:pt-20"} pb-12`}>
     <div class="grid gap-12 lg:grid-cols-12">
