@@ -1,5 +1,14 @@
 # Testing report: RD Marine & Build (branch redesign-v2)
 
+## Round 4: photo labels and slimmer floating bar
+- **Photo labels:** every photo now has a category. The Marine electrical tile and the top of the Marine page use the red wiring looms (the only electrical photo that passed the audit). The boat galley moved to the Build page as "Joinery on boats". No photo shows twice on a page. Details in PHOTO-AUDIT.md.
+- **Floating bar:** the dark capsule is gone. It is now a 48px "Call us" button and a 48px round WhatsApp button, with no border or shadow (the round button has a faint translucent dark fill). It is narrower (17rem on phones, 15rem on desktop). Still hides near the footer and while typing in a form.
+- **Click tests:** 173 passed, 0 failed. New checks: Marine tile and Marine page use only electrical photos, no Build tile or Build page uses an electrical photo, no photo twice on Home, Marine, Build or Selected Work, and the bar has no capsule, border or shadow. The Recent work test now expects 3 jobs.
+- **Screenshots (Home and Marine at 390 and 1440):** viewed. Fixed: the two small home tiles looked empty, so they got a one-line description.
+- **Axe and Lighthouse mobile:** see the results below.
+
+---
+
 ## Round 3: professional polish pass
 Changes tested: orange replaced by sampled blues, new type (Montserrat and Inter), soft faded backgrounds, one calm button system, new floating phone bar, all copy rewritten, calmer hero, photo-check moved to development only.
 

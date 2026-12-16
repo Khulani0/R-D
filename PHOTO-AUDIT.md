@@ -34,3 +34,22 @@ Five photos stay. Three show building work (staircase, Murphy bed, under-stair s
 
 ## Photos to ask for
 Photos that would earn a place: a sharp, well-lit shot of a battery and inverter installation, solar panels on a boat, navigation lights, finished tiling, a finished timber roof. Take them in daylight, hold the phone still, shoot the work and not the person, and tidy the area first. Send the original file from the phone, not a copy forwarded through chat, which shrinks it.
+
+## Label audit (photo against label, round 4)
+Every place a photo sits next to a label, heading, caption or alt text was checked. Each photo has a `category` in `src/data/photos.ts`.
+
+| Photo | Category | Where it is used now |
+|---|---|---|
+| Red wiring looms (breaker panel with red cables) | marine-electrical | Home: "Marine electrical" tile. Marine page: top of the page. Selected Work. |
+| Boat galley cabinet | boat-joinery | Home: Recent work. Build page: "Joinery on boats". Selected Work. Not on the Marine page, because it is woodwork. |
+| Staircase | staircase | Home: top of the page. Build page. Selected Work. |
+| Murphy bed | woodwork | Home: Recent work. Build page. Selected Work. |
+| Under-stair storage | woodwork | Home: Recent work. Build page. Selected Work. |
+
+Findings and fixes:
+- The "Marine electrical" tile showed the boat galley (woodwork). It now shows the red wiring looms.
+- The galley moved from the Marine page to the Build page and is called "boat joinery".
+- Galley caption said "fold-out seat". That is not clearly visible, so it now says "curved open shelf". The looms alt text said "neatly" and "labelled terminals"; both were replaced with what can be seen (circuit breakers, red cables tied with black ties, a control unit).
+- No photo shows twice on one page. The small inset crops in Recent work were removed so a photo is not repeated. Home tiles with no matching photo (Woodwork and building, Staircases, Built-in storage) are now plain panels instead of reusing a photo.
+- The Victron board and Garmin panel stay cut (scores 5.5 and 5.0, below the 7.0 bar). The Victron photo is 1070px square and soft, so it is not sharp enough for the big tile. That leaves the red looms as the only electrical photo. Marine electrical needs more photos (see TODO.md).
+- Automated test (`tests/e2e.mjs`, "Photos match their labels"): fails if the Marine tile or Marine page hero uses a photo that is not marine-electrical or solar-battery, if any Build tile or the Build page uses an electrical photo, or if a photo shows twice on a page.

@@ -132,7 +132,7 @@ for (const f of [0.05, 0.3, 0.5, 0.7, 0.95]) {
   await p.evaluate((y) => window.scrollTo(0, y), top + range * f); await p.waitForTimeout(500);
   seen.push(await p.evaluate(() => [...document.querySelectorAll("#sc-dots button")].findIndex((d) => d.getAttribute("aria-current") === "true")));
 }
-ok(seen.join(",") === "0,1,2,3,4" || (seen[0] === 0 && seen[seen.length - 1] === 4 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
+ok((seen[0] === 0 && seen[seen.length - 1] === 2 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
 await p.locator("#sc-dots button").nth(1).click(); await p.waitForTimeout(1500);
 ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "clicking a dot scrolls to that job");
 console.log("Selected Work: lightbox keyboard");
@@ -232,6 +232,40 @@ for (const [vw, vh] of [[390, 844], [1440, 900]]) {
 const css = (await Promise.all([...new Set((await (await rq.get(base + "/")).text()).match(/\/_astro\/[^"']+\.css/g) || [])].map(async (u) => (await rq.get(base + u)).text()))).join("\n").toLowerCase();
 for (const bad of ["f26a21", "ff7d3a", "d9b865", "b43f0c"]) ok(!css.includes(bad) && !all.toLowerCase().includes(bad), `no old orange or gold colour (${bad})`);
 
+
+console.log("\n== Photos match their labels ==");
+{
+  const ctxP = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const q = await ctxP.newPage();
+  const electrical = ["marine-electrical", "solar-battery"];
+  const cats = async (sel) => q.evaluate((s) => [...document.querySelectorAll(s + " img[data-category]")].map((i) => i.dataset.category), sel);
+  await go(q, "/");
+  const mt = await cats('[data-tile="marine"]');
+  ok(mt.length >= 1 && mt.every((c) => electrical.includes(c)), `home Marine electrical tile uses electrical photos (${mt.join(",")})`);
+  for (const t of ["build", "build-staircases", "build-storage"]) {
+    const c = await cats(`[data-tile="${t}"]`);
+    ok(c.every((x) => !electrical.includes(x)), `home ${t} tile has no electrical photo (${c.join(",") || "no photo"})`);
+  }
+  await go(q, "/marine/");
+  const hero = await q.evaluate(() => [...document.querySelectorAll("main section:first-of-type img[data-category], main > section:first-child img[data-category]")].map((i) => i.dataset.category));
+  ok(hero.length >= 1 && hero.every((c) => electrical.includes(c)), `Marine page hero uses an electrical photo (${hero.join(",")})`);
+  const marineAll = await cats("body");
+  ok(marineAll.every((c) => electrical.includes(c)), `every photo on the Marine page is electrical (${marineAll.join(",")})`);
+  await go(q, "/build/");
+  const bc = await cats("body");
+  ok(bc.length > 0 && bc.every((c) => !electrical.includes(c)), `no electrical photo on the Build page (${bc.join(",")})`);
+  // no photo twice on one page
+  for (const path of ["/", "/marine/", "/build/", "/our-work/"]) {
+    await go(q, path);
+    const ids = await q.evaluate(() => [...document.querySelectorAll("img[data-photo]")].map((i) => i.dataset.photo));
+    const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+    ok(dup.length === 0, `${path} shows no photo twice${dup.length ? " (" + [...new Set(dup)].join(",") + ")" : ""}`);
+  }
+  await go(q, "/");
+  const pill = await q.evaluate(() => { const e = document.querySelector("#pill .pill-inner"); const cs = getComputedStyle(e); return { bg: cs.backgroundColor, border: cs.borderTopWidth, shadow: cs.boxShadow }; });
+  ok(pill.border === "0px" && pill.shadow === "none" && pill.bg === "rgba(0, 0, 0, 0)", "floating bar has no capsule, border or shadow");
+  await ctxP.close();
+}
 await b.close();
 
 console.log("\n== Console ==");

@@ -38,6 +38,7 @@ See DESIGN-ANALYSIS.md. Calm, professional, trustworthy. It should read as a com
 - Floating bar on phones: slim, translucent dark with blur, one primary "Call us" and a small round WhatsApp icon button. Hides near the footer and while a form field is focused. It must never cover content.
 - Motion is tasteful and fully disabled under prefers-reduced-motion. Never blocks content.
 - Showcase of recent work (carousel on phones), uneven tile grid for Marine and Build, big-numeral process, FAQ accordion, strong footer, top bar with phone numbers.
+- Photos must match their label: each photo has a category in src/data/photos.ts. Marine electrical labels use only marine-electrical or solar-battery photos, Build labels never use electrical photos, and no photo shows twice on one page (tests/e2e.mjs checks this).
 - Consistent subtle colour treatment and cropping for photos. Never stretch or fake a photo. Never show a photo that is cut in PHOTO-AUDIT.md. Photos of our work always keep a factual, neutral caption (describe what is visible, no flattery such as "neatly").
 - Voice: a competent small business talking plainly to a customer. "We" and "you". Buttons say "Call us" and "WhatsApp us". No slogans, fragments, hype or cliches. South African English, short concrete sentences, no em dashes. Never name an individual outside the Privacy page and the one footer line.
 - Faces: no selfies, portraits or photos where a person's face is clearly visible. Crop only if the result is still high resolution and natural.
