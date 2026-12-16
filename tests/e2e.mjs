@@ -132,7 +132,7 @@ for (const f of [0.05, 0.3, 0.5, 0.7, 0.95]) {
   await p.evaluate((y) => window.scrollTo(0, y), top + range * f); await p.waitForTimeout(500);
   seen.push(await p.evaluate(() => [...document.querySelectorAll("#sc-dots button")].findIndex((d) => d.getAttribute("aria-current") === "true")));
 }
-ok((seen[0] === 0 && seen[seen.length - 1] === 1 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
+ok((seen[0] === 0 && seen[seen.length - 1] === 3 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
 await p.locator("#sc-dots button").nth(1).click(); await p.waitForTimeout(1500);
 ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "clicking a dot scrolls to that job");
 console.log("Selected Work: lightbox keyboard");
@@ -189,11 +189,14 @@ const all = (await Promise.all(pages.map(async (u) => (await rq.get(base + u)).t
 ok(!all.includes("—") && !all.includes("–"), "no em or en dashes anywhere in the pages");
 
 console.log("\n== Business, not personal ==");
+const mailRe = /ntalimanjarich@gmail\.com/g;
+for (const u of [...pages, "/404.html", "/sitemap-0.xml", "/robots.txt"]) {
+  const h = await (await rq.get(base + u)).text();
+  const stripped = h.replace(mailRe, "");
+  ok(!/Richard|Willard|Ntalimanja|\bowner\b/i.test(stripped), `${u} has no personal name or "owner" (the email address is the only exception)`);
+}
 for (const u of pages) {
   const h = await (await rq.get(base + u)).text();
-  const body = h.replace(/<footer[\s\S]*<\/footer>/, "");
-  const named = /Richard|Ntalimanja/.test(body);
-  ok(u === "/privacy/" ? true : !named, `${u} has no personal name outside the footer`);
   ok(!/href="\/about\/?"/.test(h), `${u} has no link to the removed About page`);
   ok(!/Selfie|selfie/.test(h), `${u} has no selfie`);
 }
@@ -204,7 +207,7 @@ ok(!sm.includes("/about") && !sm.includes("photo-check"), "sitemap has no About 
 const rb = await (await rq.get(base + "/robots.txt")).text();
 ok(!rb.includes("photo-check"), "robots.txt does not mention photo-check");
 ok((await rq.get(base + "/photo-check/")).status() === 404, "photo-check does not exist in the built site (development only)");
-ok((await rq.get(base + "/_headers")).status() === 404, "no _headers file mentions photo-check");
+
 ok(!all.includes("/photo-check"), "no page links to photo-check");
 const hom = await (await rq.get(base + "/")).text();
 ok(/Call us/.test(hom) && /WhatsApp us/.test(hom), "buttons say Call us and WhatsApp us");
@@ -322,16 +325,16 @@ console.log("\n== Blank slots, services, ticker, floating bar on desktop ==");
   const q2 = await cx2.newPage();
   await go(q2, "/");
   const eight = ["Marine Electrical Installation", "Boat Wiring and Rewiring", "Navigation and Anchor Lights", "Battery Systems and Inverters", "Solar Power Systems", "Marine Equipment Installation", "Wood Work and Deck Repairs", "Custom Cabinetry and Joinery"];
-  const svc = await q2.evaluate(() => [...document.querySelectorAll("#services li")].map((li) => ({ t: li.querySelector("p")?.textContent.trim(), icon: !!li.querySelector("svg") })));
+  const svc = await q2.evaluate(() => [...document.querySelectorAll("#marine-electrical li, #build-services li")].map((li) => ({ t: (li.querySelector("h3") || li.querySelector("p"))?.textContent.trim(), icon: !!li.querySelector("svg") })));
   ok(eight.every((t) => svc.some((x) => x.t === t && x.icon)), `Home "Everything we do" lists all 8 services, each with an icon (${svc.length} rows)`);
-  ok((await q2.locator("#services a[href='/marine/']").count()) >= 1 && (await q2.locator("#services a[href='/build/']").count()) >= 1, "each group links to its page");
+  ok((await q2.locator("#marine-electrical a[href='/marine/']").count()) >= 1 && (await q2.locator("#build-services a[href='/build/']").count()) >= 1, "each group links to its page");
   const marineText = await (await fetch(base + "/marine/")).text();
   ok(eight.slice(0, 6).every((t) => marineText.includes(t)), "Marine page lists all six marine services");
   const buildText = await (await fetch(base + "/build/")).text();
   ok(["Wood Work and Deck Repairs", "Custom Cabinetry and Joinery", "Built-in Storage", "Murphy Beds", "Staircases", "Tiling", "Timber Roof Frames"].every((t) => buildText.includes(t)), "Build page lists all build services including Deck Repairs");
   // ticker
   const tk = await q2.evaluate(() => { const t = document.querySelector(".ticker"); const tr = t.querySelector(".ticker-track"); const real = t.querySelectorAll(".ticker-list:not(.ticker-copy) li").length; const copies = [...t.querySelectorAll(".ticker-copy")]; return { anim: getComputedStyle(tr).animationName, dur: parseFloat(getComputedStyle(tr).animationDuration), real, hidden: copies.every((c) => c.getAttribute("aria-hidden") === "true" && c.hasAttribute("inert")), h: t.getBoundingClientRect().height, sw: document.documentElement.scrollWidth - innerWidth }; });
-  ok(tk.anim === "ticker" && tk.dur >= 100, `ticker moves slowly (${tk.dur}s per loop)`);
+  ok(tk.anim === "ticker" && tk.dur >= 60 && tk.dur <= 80, `ticker loops in about 70 seconds (${tk.dur}s)`);
   ok(tk.real === 8, "ticker lists all 8 services once for screen readers");
   ok(tk.hidden, "ticker copies are hidden from screen readers and inert");
   ok(tk.sw <= 0, "ticker causes no horizontal page scroll at 1440px");
@@ -353,6 +356,86 @@ console.log("\n== Blank slots, services, ticker, floating bar on desktop ==");
   const rm = await q4.evaluate(() => { const tr = document.querySelector(".ticker-track"); const ul = document.querySelector(".ticker-list:not(.ticker-copy)"); return { anim: getComputedStyle(tr).animationName, copies: [...document.querySelectorAll(".ticker-copy")].every((c) => getComputedStyle(c).display === "none"), wrap: getComputedStyle(ul).flexWrap, h: ul.getBoundingClientRect().height, sw: document.documentElement.scrollWidth - innerWidth }; });
   ok(rm.anim === "none" && rm.copies && rm.wrap === "wrap" && rm.h > 60 && rm.sw <= 0, `ticker is a static wrapped list with reduced motion (${Math.round(rm.h)}px tall)`);
   await cx4.close();
+}
+
+console.log("\n== Marine electrical leads (Home) ==");
+{
+  const cx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const q = await cx.newPage();
+  await go(q, "/");
+  ok(/^Marine electrical/i.test(await q.textContent("h1")), "Home headline leads with marine electrical");
+  ok(/^Marine Electrical/.test(await q.title()), `Home page title leads with marine electrical (${await q.title()})`);
+  ok(/^Marine electrical/i.test(await q.getAttribute('meta[name="description"]', "content")), "Home meta description leads with marine electrical");
+  const heroText = await q.evaluate(() => document.querySelector("main section").textContent);
+  ok(/woodwork and building on land/i.test(heroText), "hero has one short line about woodwork and building on land");
+  ok((await q.locator("main section").first().locator("img[data-photo]").count()) === 0, "the staircase (or any work photo) is not in the Home hero");
+  const order = await q.evaluate(() => ["#marine-electrical", "#build-services", "#showcase", ".steps", ".faq", "#final-cta"].map((s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : -1; }));
+  ok(order.every((y, i) => y > 0 && (i === 0 || y > order[i - 1])), `Home order: Marine electrical, Build, Recent work, How it works, Questions, closing (${order.map(Math.round).join(", ")})`);
+  const tickerY = await q.evaluate(() => document.querySelector(".ticker").getBoundingClientRect().top + scrollY);
+  ok(tickerY < order[0], "the ticker sits above the Marine electrical section");
+  const sizes = await q.evaluate(() => ({ m: document.querySelector("#marine-electrical").offsetHeight, b: document.querySelector("#build-services").offsetHeight }));
+  ok(sizes.b < sizes.m * 0.75, `Build section is clearly smaller than Marine (${sizes.b}px vs ${sizes.m}px)`);
+  ok((await q.locator("#marine-electrical li").count()) === 6, "Marine section shows all six marine services");
+  const firstShow = await q.evaluate(() => document.querySelector("#showcase .sc-slide img[data-category]").dataset.category);
+  ok(["marine-electrical", "solar-battery"].includes(firstShow), `Recent work starts with an electrical photo (${firstShow})`);
+  ok((await q.locator("header nav a").allTextContents()).map((t) => t.trim()).slice(0, 4).join("|") === "Marine|Build|Selected Work|Contact", "menu order is Marine, Build, Selected Work, Contact");
+  const pre = await q.evaluate(() => [...document.querySelectorAll('link[rel="preload"][as="image"]')].map((l) => ({ p: l.getAttribute("fetchpriority"), s: !!l.getAttribute("imagesrcset") })));
+  ok(pre.length === 1 && pre[0].p === "high" && pre[0].s, "only the hero image is preloaded, with fetchpriority high and a srcset");
+  await cx.close();
+}
+
+console.log("\n== Stock mood images ==");
+{
+  const credits = (await import("node:fs")).readFileSync("IMAGE-CREDITS.md", "utf8");
+  const cx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const q = await cx.newPage();
+  const expect = { "/": ["hero", "closing"], "/marine/": ["marine", "closing"], "/build/": ["build", "closing"], "/our-work/": ["work", "closing"], "/contact/": ["contact", "closing"] };
+  for (const [path, slots] of Object.entries(expect)) {
+    await go(q, path);
+    const r = await q.evaluate(() => [...document.querySelectorAll("[data-atmo]")].map((d) => { const i = d.querySelector("img"); return { slot: d.dataset.atmo, alt: i.getAttribute("alt"), role: i.getAttribute("role"), w: i.getAttribute("width"), h: i.getAttribute("height"), srcset: i.getAttribute("srcset"), bad: !!d.closest("#showcase, #grid, [data-tile], figure, li, article, main > section:not(:first-child)") && !d.closest("#final-cta") }; }));
+    ok(slots.every((s) => r.some((x) => x.slot === s)), `${path} has its stock images (${r.map((x) => x.slot).join(", ")})`);
+    ok(r.every((x) => x.alt === "" && x.role === "presentation" && x.w && x.h && /800w/.test(x.srcset) && /1600w/.test(x.srcset)), `${path} stock images: empty alt, width and height, srcset with 800 and 1600`);
+    ok(r.every((x) => !x.bad), `${path} no stock image sits inside Recent work, a gallery, a tile or a captioned figure`);
+    ok(r.every((x) => credits.includes(x.slot) || credits.includes("atmo-" + x.slot)), `${path} stock images are all listed in IMAGE-CREDITS.md`);
+  }
+  await go(q, "/privacy/");
+  ok((await q.locator("main img").count()) === 0, "Privacy has no photos");
+  for (const id of ["HvIdCs2aU-k", "hRemch0ZDwI", "2Y97MbpjRnw", "fF9PLQNz7IA", "FXrr0vo8sZg", "7YNqL0anSZk"]) ok(credits.includes(id), `credits list Unsplash ID ${id}`);
+  for (const name of ["Michael Held", "Conor Sexton", "Rafael Garcin", "Nico Smit", "Marek Piwnicki", "Windowseat Photography"]) ok(credits.includes(name), `credits name ${name}`);
+  await cx.close();
+}
+
+console.log("\n== SEO and delivery ==");
+{
+  const titles = new Set(), descs = new Set();
+  for (const u of pages) {
+    const h = await (await rq.get(base + u)).text();
+    const t = (h.match(/<title>([^<]+)<\/title>/) || [])[1], d = (h.match(/<meta name="description" content="([^"]+)"/) || [])[1];
+    const c = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+    ok(t && d && c, `${u} has a title, a description and a canonical link`);
+    ok(c && c.endsWith(u) && /^https?:\/\//.test(c), `${u} canonical is an absolute URL ending in the page path (${c})`);
+    ok(/<html lang="en-ZA"/.test(h) && /name="viewport"/.test(h), `${u} has a language and a viewport`);
+    ok(d.length >= 70 && d.length <= 160, `${u} description length is good (${d.length})`);
+    titles.add(t); descs.add(d);
+    ok(!/<img(?![^>]*\bwidth=)/.test(h) && !/<img(?![^>]*\balt=)/.test(h), `${u} every img has width, height and alt`);
+  }
+  ok(titles.size === pages.length && descs.size === pages.length, "every page has a unique title and description");
+  const hdr = await rq.get(base + "/_headers"); const ht = await hdr.text();
+  ok(hdr.status() === 200 && /\/_astro\/\*[\s\S]*immutable/.test(ht) && !/photo-check/.test(ht), "a _headers file caches built files for a year and does not mention photo-check");
+  const sm = await (await rq.get(base + "/sitemap-0.xml")).text(); const home = await (await rq.get(base + "/")).text();
+  const origin = new URL(home.match(/<link rel="canonical" href="([^"]+)"/)[1]).origin;
+  ok(sm.includes(origin + "/marine/") && (await (await rq.get(base + "/robots.txt")).text()).includes(origin + "/sitemap-index.xml"), "sitemap and robots.txt use the same domain as the canonical links (one config value)");
+  // image weight per page on a phone, after scrolling the whole page
+  const cx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  for (const path of pages) {
+    const q = await cx.newPage(); let bytes = 0; const tasks = [];
+    q.on("response", (r) => { if (/\/images\//.test(r.url())) tasks.push(r.body().then((b2) => { bytes += b2.length; }).catch(() => {})); });
+    await go(q, path); await q.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 80)); } });
+    await q.waitForTimeout(800); await Promise.all(tasks);
+    ok(bytes < 700 * 1024, `${path} loads ${Math.round(bytes / 1024)} KB of images on a phone (limit 700 KB)`);
+    await q.close();
+  }
+  await cx.close();
 }
 await b.close();
 

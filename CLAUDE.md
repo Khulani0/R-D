@@ -6,7 +6,8 @@ Client website for "RD Marine & Build", a Cape Town tradesman business. It is a 
 Astro + Tailwind CSS, static site, deployed later on Cloudflare Pages. No backend.
 
 ## Business facts (use only these)
-- Display name: RD Marine & Build. The owner, Richard Willard Ntalimanja, is named ONLY on the Privacy page (responsible party) and in one small footer line. Nowhere else.
+- Display name: RD Marine & Build. No person is named anywhere on the site (no owner statement, no footer line, no Privacy mention). The only exception is the email address ntalimanjarich@gmail.com. The Privacy page names "RD Marine & Build" with its phone numbers and email as the responsible party. tests/e2e.mjs fails if Richard, Willard, Ntalimanja or "owner" appear in any built page outside that email.
+- MARINE ELECTRICAL IS THE CORE BUSINESS. Home leads with it (headline, title, meta description, first big section, first Recent work photo). Build and woodwork are shown professionally but second and smaller. Menu order: Marine, Build, Selected Work, Contact.
 - Area: Cape Town.
 - WhatsApp and call: +27 68 084 4926 (WhatsApp link: https://wa.me/27680844926). Second phone, call only: 078 203 1056.
 - Email: ntalimanjarich@gmail.com
@@ -45,11 +46,12 @@ See DESIGN-ANALYSIS.md. Calm, professional, trustworthy. It should read as a com
 - Consistent subtle colour treatment and cropping for photos. Never stretch or fake a photo. Never show a photo that is cut in PHOTO-AUDIT.md. Photos of our work always keep a factual, neutral caption (describe what is visible, no flattery such as "neatly").
 - Voice: a competent small business talking plainly to a customer. "We" and "you". Buttons say "Call us" and "WhatsApp us". No slogans, fragments, hype or cliches. South African English, short concrete sentences, no em dashes. Never name an individual outside the Privacy page and the one footer line.
 - Faces: no selfies, portraits or photos where a person's face is clearly visible. Crop only if the result is still high resolution and natural.
-- Atmosphere images: at most 3, mood only (hero background, closing panel and footer, page headings), from Unsplash or Pexels only, no people, names, logos or text, and no identifiable boats (the small distant ship in the hero photo was approved by the owner). Never inside the showcase, tile grid or Selected Work, never captioned as our work, decorative alt text only (alt=""). Each one is recorded in IMAGE-CREDITS.md. They are data-driven (src/config/atmosphere.ts) and render only when the file exists.
-- Hero: the real photo is shown in a modest frame, never stretched across the screen, so it stays sharp at 1920px.
+- Atmosphere (mood) images are temporary Unsplash stock photos until the client sends real ones. Six slots: hero, closing (closing panel and footer), and page headers for Marine, Build, Selected Work and Contact. All are set in ONE file, src/config/atmosphere.ts (files are atmosphere-source/atmo-<slot>.jpg, converted by scripts/make-photos.py). Rules: mood only, never inside Recent work, Selected Work, service cards or any caption, alt="" with role="presentation", heavy dark-blue tint, soft fade into the next section, no people, no readable boat names, signs or logos (crop them out), never upscaled, every one listed in IMAGE-CREDITS.md (photographer, Unsplash ID, licence, where used). The small distant ship in the hero photo was approved.
+- Hero (Home): text only over the sea photo, so the lit ship stays visible. No work photo in the hero. The staircase lives in Build and Recent work.
 - Trust sections (reviews, years, certifications, guarantee, hours, social links, areas) are data-driven and render ONLY when real data exists in src/config/site.ts. They stay hidden until then and are listed in TODO.md.
 - FAQ answers must be true from the known facts only.
 - /photo-check exists only in development (`astro dev`). It is never in the production build, robots.txt, the sitemap or headers. The built site contains only photos used on live pages.
+- Lighthouse target is 100 in Performance, Accessibility, Best Practices and SEO on every page, mobile and desktop, measured on the PRODUCTION build in clean headless Chrome (tests/lighthouse.mjs), never on the dev server or with browser extensions. A `public/_headers` file sets Cloudflare caching. The real domain is one value, `site.url` in src/config/site.ts (canonical links, sitemap, robots.txt and JSON-LD all use it).
 - Quality gate: zero build warnings, Playwright screenshots at 360, 390, 430, 768, 1024, 1440 and 1920, real click tests, Lighthouse 95+ on mobile, axe scan, TESTING-REPORT.md.
 
 ## Photos
@@ -59,7 +61,7 @@ See DESIGN-ANALYSIS.md. Calm, professional, trustworthy. It should read as a com
 4. Every image gets useful alt text, plus width and height.
 
 ## Pages
-- Home: hero (dark panel with soft glow, plain headline, one "Get a quote" button and a WhatsApp text link, real work in a modest frame), solid blue facts band, Recent work showcase, "What we do" tile grid, "How it works" in 3 steps, FAQ, closing call to action.
+- Home: hero (headline leads with marine electrical, one "Get a quote" button, WhatsApp text link), services ticker plus facts in the solid blue band, a large Marine electrical section with all six services, a clearly smaller Build section, Recent work (electrical photo first), "How it works" in 3 steps, FAQ, closing call to action.
 - Marine and Build: one page each, services plus matching photos.
 - Selected Work (/our-work/): a short page with every kept photo, factual captions and a swipeable lightbox. No filters while there are only a few photos.
 - No About page. /about/ redirects to Contact. An About-style page comes only when real company facts exist (see TODO.md).
