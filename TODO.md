@@ -15,7 +15,12 @@ Nothing below is made up on the site. Each item lives in `src/config/site.ts`. F
 ## Other open items
 - [ ] Atmosphere images (max 3: hero, closing, work). None added yet. Source only from Unsplash or Pexels, see IMAGE-CREDITS.md. Until then those areas are plain dark panels.
 - [ ] Atmosphere images must be downloaded by hand (automatic download from Unsplash is blocked). Save as atmosphere-source/ files named for the slot, then run scripts/make-photos.py.
-- [ ] More electrical photos. The Marine page and Marine tile have only one (red looms). Wanted: a sharp batteries and inverter photo, solar on a boat, navigation lights.
+- [ ] **Electrical photos we still need** (the Marine page has only two, and neither is great). Each one should be sharp, in daylight, with no face, taken straight on with the phone held still, from the original file (not forwarded through chat), and at least 1600px wide:
+  - [ ] A battery bank installed on a boat
+  - [ ] An inverter or charger installation
+  - [ ] Solar panels on a boat
+  - [ ] Navigation or anchor lights fitted
+  - [ ] A tidy, labelled distribution panel (a proper photo to replace the Victron board, which was left out because it is soft)
 - [ ] More and better photos. Only 5 passed PHOTO-AUDIT.md. Wanted: battery and inverter installation, solar on a boat, navigation lights, finished tiling, a finished timber roof. Sharp, daylight, tidy area, no faces, original files from the phone (not forwarded through chat).
 - [ ] An About-style page. Add only when real company facts exist (who we are as a business, years, areas, certifications). Do not build it from invented text. Until then /about/ redirects to Contact.
 - [ ] Real domain name. Set `url` in `src/config/site.ts` (it is a placeholder today). It feeds the sitemap, robots.txt and share links.

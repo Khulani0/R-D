@@ -81,15 +81,15 @@ ok(dotBox.width >= 47 && dotBox.height >= 47, `dots are 48px tap targets (${Math
 
 console.log("Selected Work: no filters, lightbox (touch)");
 await go(p, "/our-work/");
-ok((await p.locator("#grid li").count()) === 5, "5 photos shown");
+ok((await p.locator("#grid li").count()) === 6, "6 photos shown");
 ok((await p.locator("[data-filter]").count()) === 0, "no filter chips");
 await p.locator("#grid li .open").first().tap(); await p.waitForSelector("#lb.flex");
-ok((await p.textContent("#lb-n")).trim() === "1 of 5", "lightbox opens on first photo");
+ok((await p.textContent("#lb-n")).trim() === "1 of 6", "lightbox opens on first photo");
 ok((await p.locator("#lb-img").getAttribute("alt")).length > 10, "lightbox photo has alt text");
 const swipe = (dx) => p.evaluate((dx) => { const lb = document.getElementById("lb"); const mk = (t, x) => new TouchEvent(t, { bubbles: true, changedTouches: [new Touch({ identifier: 1, target: lb, clientX: x, clientY: 400 })] }); lb.dispatchEvent(mk("touchstart", 200)); lb.dispatchEvent(mk("touchend", 200 + dx)); }, dx);
-await swipe(-140); ok((await p.textContent("#lb-n")).trim() === "2 of 5", "swipe left goes to next");
-await swipe(140); ok((await p.textContent("#lb-n")).trim() === "1 of 5", "swipe right goes back");
-await swipe(-10); ok((await p.textContent("#lb-n")).trim() === "1 of 5", "tiny movement is ignored");
+await swipe(-140); ok((await p.textContent("#lb-n")).trim() === "2 of 6", "swipe left goes to next");
+await swipe(140); ok((await p.textContent("#lb-n")).trim() === "1 of 6", "swipe right goes back");
+await swipe(-10); ok((await p.textContent("#lb-n")).trim() === "1 of 6", "tiny movement is ignored");
 await p.tap("#lb-close"); ok(await p.locator("#lb").isHidden(), "close button closes lightbox");
 ok(await p.evaluate(() => document.documentElement.style.overflow === ""), "page scroll restored after closing");
 
@@ -138,9 +138,9 @@ ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "t
 console.log("Selected Work: lightbox keyboard");
 await go(p, "/our-work/");
 await p.locator("#grid li .open").nth(2).click(); await p.waitForSelector("#lb.flex");
-ok((await p.textContent("#lb-n")).trim() === "3 of 5", "opens on the clicked photo");
-await p.keyboard.press("ArrowRight"); ok((await p.textContent("#lb-n")).trim() === "4 of 5", "ArrowRight goes next");
-await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); ok((await p.textContent("#lb-n")).trim() === "2 of 5", "ArrowLeft goes back");
+ok((await p.textContent("#lb-n")).trim() === "3 of 6", "opens on the clicked photo");
+await p.keyboard.press("ArrowRight"); ok((await p.textContent("#lb-n")).trim() === "4 of 6", "ArrowRight goes next");
+await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowLeft"); ok((await p.textContent("#lb-n")).trim() === "2 of 6", "ArrowLeft goes back");
 await p.keyboard.press("Escape"); ok(await p.locator("#lb").isHidden(), "Escape closes");
 ok(await p.evaluate(() => document.activeElement.classList.contains("open")), "focus returns to the photo you opened");
 console.log("Keyboard focus is visible");
@@ -251,6 +251,8 @@ console.log("\n== Photos match their labels ==");
   ok(hero.length >= 1 && hero.every((c) => electrical.includes(c)), `Marine page hero uses an electrical photo (${hero.join(",")})`);
   const marineAll = await cats("body");
   ok(marineAll.every((c) => electrical.includes(c)), `every photo on the Marine page is electrical (${marineAll.join(",")})`);
+  const wide = await q.evaluate(() => [...document.querySelectorAll("main img[data-photo]")].filter((i) => !i.closest("main > section:first-child")).map((i) => [i.dataset.photo, Math.round(i.getBoundingClientRect().width), i.naturalWidth]));
+  ok(wide.length >= 1 && wide.every(([, w]) => w <= 560), `Marine photos below the hero are 560px wide or less (${wide.map((x) => x[0] + " " + x[1] + "px").join(", ")})`);
   await go(q, "/build/");
   const bc = await cats("body");
   ok(bc.length > 0 && bc.every((c) => !electrical.includes(c)), `no electrical photo on the Build page (${bc.join(",")})`);

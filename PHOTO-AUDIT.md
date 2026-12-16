@@ -53,3 +53,13 @@ Findings and fixes:
 - No photo shows twice on one page. The small inset crops in Recent work were removed so a photo is not repeated. Home tiles with no matching photo (Woodwork and building, Staircases, Built-in storage) are now plain panels instead of reusing a photo.
 - The Victron board and Garmin panel stay cut (scores 5.5 and 5.0, below the 7.0 bar). The Victron photo is 1070px square and soft, so it is not sharp enough for the big tile. That leaves the red looms as the only electrical photo. Marine electrical needs more photos (see TODO.md).
 - Automated test (`tests/e2e.mjs`, "Photos match their labels"): fails if the Marine tile or Marine page hero uses a photo that is not marine-electrical or solar-battery, if any Build tile or the Build page uses an electrical photo, or if a photo shows twice on a page.
+
+## Second look at the Victron board and Garmin panel (round 5)
+Rule used: a photo only has to be sharp at the size it is shown, and is never enlarged past its real pixel width. Both were checked at the largest size they would be shown (no more than 560 CSS pixels, and no wider than half their real pixel width, so they stay 1 to 1 on 2x phone screens).
+
+| Photo | Real size | Shown at | Verdict |
+|---|---|---|---|
+| Garmin panel (cleaned) | 790 x 910 | 395px wide on desktop | **Used** in a medium slot on the Marine page, under the red looms. At this size the Garmin logo, fuse blocks, terminal strips and cable labels are readable. It has some video-style compression and is a little soft on 3x phones, where it is shown at 348 CSS pixels (about 1044 device pixels, so slightly enlarged by the screen). Category: marine-electrical. |
+| Victron board (cleaned) | 1070 x 870 | 535px wide (tested) | **Left out.** Even at 535px it looks like a compressed video frame: edges are smeared, the labels on the blue units cannot be read, the top is blown out and a paper edge sits in the corner. It looks soft next to the Garmin photo, so it stays cut. |
+
+Where the electrical photos are now: red looms (Marine page hero, Home "Marine electrical" tile, Selected Work), Garmin panel (Marine page, "Panels and equipment"). Neither is in a large tile. No photo repeats on a page. It also appears on Selected Work, which lists every kept photo (six now).

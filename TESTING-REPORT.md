@@ -1,5 +1,13 @@
 # Testing report: RD Marine & Build (branch redesign-v2)
 
+## Round 5: more photos on the Marine page
+- Re-examined the Victron board and the Garmin panel at the size they would be shown. The Garmin panel is readable at 395px wide (half its real width), so it is on the Marine page in a medium slot under the red looms. The Victron board is a soft, compressed video frame even at 535px, so it was left out. Details in PHOTO-AUDIT.md.
+- New test: every photo on the Marine page below the hero is 560px wide or less. The existing category tests cover the Garmin photo (category marine-electrical). The Marine page and every other page still show no photo twice.
+- TODO.md now lists the electrical photos still needed.
+- Results: click tests 174 passed, 0 failed. Axe clean. Reduced motion passes. Lighthouse mobile: Home 99, every other page 100 (Marine LCP 1.7 s, CLS 0). Selected Work now shows six photos (it lists every kept photo), and its tests were updated.
+
+---
+
 ## Round 4: photo labels and slimmer floating bar
 - **Photo labels:** every photo now has a category. The Marine electrical tile and the top of the Marine page use the red wiring looms (the only electrical photo that passed the audit). The boat galley moved to the Build page as "Joinery on boats". No photo shows twice on a page. Details in PHOTO-AUDIT.md.
 - **Floating bar:** the dark capsule is gone. It is now a 48px "Call us" button and a 48px round WhatsApp button, with no border or shadow (the round button has a faint translucent dark fill). It is narrower (17rem on phones, 15rem on desktop). Still hides near the footer and while typing in a form.
