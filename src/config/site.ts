@@ -3,7 +3,6 @@
 
 export const site = {
   name: "RD Marine & Build",
-  owner: "Richard Willard Ntalimanja",
   area: "Cape Town",
   country: "South Africa",
 
@@ -13,13 +12,13 @@ export const site = {
   whatsapp: { display: "068 084 4926", url: "https://wa.me/27680844926" },
   email: "ntalimanjarich@gmail.com",
 
-  // TODO: replace with the real domain once Richard has one. Used for the sitemap,
+  // TODO: replace with the real domain once the business has one. Used for the sitemap,
   // share links and search engine data. This is a placeholder, not a real address.
   url: "https://rd-marine-build.pages.dev",
 
   // ---------------------------------------------------------------------
   // TRUST DATA. Every block below is empty on purpose. Nothing is known yet.
-  // When Richard supplies real information, fill it in here and the matching
+  // When the business supplies real information, fill it in here and the matching
   // section on the site switches on by itself. Do not guess. Each item is also
   // listed in TODO.md.
   // ---------------------------------------------------------------------
@@ -34,7 +33,7 @@ export const site = {
   guarantee: null as { title: string; text: string; points?: string[] } | null,
   // TODO: business hours, for example "Mon to Fri 08:00 to 17:00". Leave null if unknown.
   hours: null as string | null,
-  // TODO: suburbs or areas Richard covers, beyond "Cape Town".
+  // TODO: suburbs or areas we cover, beyond "Cape Town".
   areas: [] as string[],
   // TODO: social media links. Shape: { label: "Facebook", url: "https://..." }
   social: [] as { label: string; url: string }[],
