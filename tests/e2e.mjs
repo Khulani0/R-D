@@ -72,8 +72,8 @@ ok((await sums.count()) === 5, "5 FAQ items");
 console.log("Showcase carousel (phone)");
 await p.locator("#showcase").scrollIntoViewIfNeeded();
 ok(!(await p.locator("#showcase").evaluate((e) => e.classList.contains("sc-sticky"))), "phone uses carousel, not sticky mode");
-await p.locator("#sc-dots button").nth(2).tap(); await p.waitForTimeout(900);
-ok(await p.locator("#sc-dots button").nth(2).getAttribute("aria-current") === "true", "dot jumps to job 3");
+await p.locator("#sc-dots button").nth(1).tap(); await p.waitForTimeout(900);
+ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "dot jumps to job 2");
 await p.evaluate(() => { document.getElementById("sc-track").scrollTo({ left: 0 }); }); await p.waitForTimeout(500);
 ok(await p.locator("#sc-dots button").nth(0).getAttribute("aria-current") === "true", "swiping back returns to job 1");
 const dotBox = await p.locator("#sc-dots button").first().boundingBox();
@@ -132,7 +132,7 @@ for (const f of [0.05, 0.3, 0.5, 0.7, 0.95]) {
   await p.evaluate((y) => window.scrollTo(0, y), top + range * f); await p.waitForTimeout(500);
   seen.push(await p.evaluate(() => [...document.querySelectorAll("#sc-dots button")].findIndex((d) => d.getAttribute("aria-current") === "true")));
 }
-ok((seen[0] === 0 && seen[seen.length - 1] === 2 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
+ok((seen[0] === 0 && seen[seen.length - 1] === 1 && seen.every((v, i) => i === 0 || v >= seen[i - 1])), `scrolling steps through the jobs in order (${seen.join(",")})`);
 await p.locator("#sc-dots button").nth(1).click(); await p.waitForTimeout(1500);
 ok(await p.locator("#sc-dots button").nth(1).getAttribute("aria-current") === "true", "clicking a dot scrolls to that job");
 console.log("Selected Work: lightbox keyboard");
@@ -242,7 +242,7 @@ console.log("\n== Photos match their labels ==");
   await go(q, "/");
   const mt = await cats('[data-tile="marine"]');
   ok(mt.length >= 1 && mt.every((c) => electrical.includes(c)), `home Marine electrical tile uses electrical photos (${mt.join(",")})`);
-  for (const t of ["build", "build-staircases", "build-storage"]) {
+  for (const t of ["build"]) {
     const c = await cats(`[data-tile="${t}"]`);
     ok(c.every((x) => !electrical.includes(x)), `home ${t} tile has no electrical photo (${c.join(",") || "no photo"})`);
   }
@@ -287,6 +287,72 @@ console.log("\n== Atmosphere images ==");
   }
   ok((await fetch(base + "/atmosphere-source/atmo-hero.jpg")).status === 404, "original atmosphere files are not published");
   await ctxA.close();
+}
+
+console.log("\n== Blank slots, services, ticker, floating bar on desktop ==");
+{
+  const slow = async (q) => { await q.evaluate(async () => { const H = document.documentElement.scrollHeight; for (let y = 0; y < H; y += 300) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 100)); } window.scrollTo(0, 0); }); await q.waitForTimeout(600); };
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    const cx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1000 });
+    const q = await cx.newPage();
+    for (const path of ["/", "/marine/", "/build/", "/our-work/", "/contact/", "/privacy/"]) {
+      await go(q, path); await slow(q);
+      await q.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 8000 }).catch(() => {});
+      const bad = await q.evaluate(() => [...document.images].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.currentSrc || i.src));
+      ok(bad.length === 0, `${w}px ${path} every image loaded with a real size${bad.length ? " (broken: " + bad.join(", ") + ")" : ""}`);
+      const empty = await q.evaluate(() => [...document.querySelectorAll("[data-tile], figure")].filter((t) => t.querySelector("img") === null && t.matches("[data-tile]")).length);
+      ok(empty === 0, `${w}px ${path} no photo tile is empty`);
+      const sized = await q.evaluate(() => [...document.querySelectorAll("[data-tile] img, main figure img")].filter((i) => i.getBoundingClientRect().width < 40 || i.getBoundingClientRect().height < 40).length);
+      ok(sized === 0, `${w}px ${path} no photo is collapsed to a sliver`);
+    }
+    if (w === 1440) {
+      await go(q, "/");
+      ok(await q.locator("#pill").evaluate((e) => getComputedStyle(e).display === "none"), "floating bar is hidden at 1440px");
+      await q.evaluate(() => window.scrollTo(0, 2500)); await q.waitForTimeout(500);
+      ok(await q.locator("#pill").evaluate((e) => getComputedStyle(e).display === "none"), "floating bar stays hidden after scrolling at 1440px");
+    }
+    if (w === 390) {
+      await go(q, "/"); await q.evaluate(() => window.scrollTo(0, 2500)); await q.waitForTimeout(700);
+      ok(await q.locator("#pill").evaluate((e) => getComputedStyle(e).display !== "none"), "floating bar still exists on phones");
+    }
+    await cx.close();
+  }
+  // services on Home: all eight, with icons and links
+  const cx2 = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  const q2 = await cx2.newPage();
+  await go(q2, "/");
+  const eight = ["Marine Electrical Installation", "Boat Wiring and Rewiring", "Navigation and Anchor Lights", "Battery Systems and Inverters", "Solar Power Systems", "Marine Equipment Installation", "Wood Work and Deck Repairs", "Custom Cabinetry and Joinery"];
+  const svc = await q2.evaluate(() => [...document.querySelectorAll("#services li")].map((li) => ({ t: li.querySelector("p")?.textContent.trim(), icon: !!li.querySelector("svg") })));
+  ok(eight.every((t) => svc.some((x) => x.t === t && x.icon)), `Home "Everything we do" lists all 8 services, each with an icon (${svc.length} rows)`);
+  ok((await q2.locator("#services a[href='/marine/']").count()) >= 1 && (await q2.locator("#services a[href='/build/']").count()) >= 1, "each group links to its page");
+  const marineText = await (await fetch(base + "/marine/")).text();
+  ok(eight.slice(0, 6).every((t) => marineText.includes(t)), "Marine page lists all six marine services");
+  const buildText = await (await fetch(base + "/build/")).text();
+  ok(["Wood Work and Deck Repairs", "Custom Cabinetry and Joinery", "Built-in Storage", "Murphy Beds", "Staircases", "Tiling", "Timber Roof Frames"].every((t) => buildText.includes(t)), "Build page lists all build services including Deck Repairs");
+  // ticker
+  const tk = await q2.evaluate(() => { const t = document.querySelector(".ticker"); const tr = t.querySelector(".ticker-track"); const real = t.querySelectorAll(".ticker-list:not(.ticker-copy) li").length; const copies = [...t.querySelectorAll(".ticker-copy")]; return { anim: getComputedStyle(tr).animationName, dur: parseFloat(getComputedStyle(tr).animationDuration), real, hidden: copies.every((c) => c.getAttribute("aria-hidden") === "true" && c.hasAttribute("inert")), h: t.getBoundingClientRect().height, sw: document.documentElement.scrollWidth - innerWidth }; });
+  ok(tk.anim === "ticker" && tk.dur >= 100, `ticker moves slowly (${tk.dur}s per loop)`);
+  ok(tk.real === 8, "ticker lists all 8 services once for screen readers");
+  ok(tk.hidden, "ticker copies are hidden from screen readers and inert");
+  ok(tk.sw <= 0, "ticker causes no horizontal page scroll at 1440px");
+  const h0 = tk.h; await q2.waitForTimeout(1500);
+  ok(Math.abs((await q2.locator(".ticker").boundingBox()).height - h0) < 0.5, "ticker height does not change while it runs");
+  await q2.locator(".ticker").hover(); await q2.waitForTimeout(300);
+  ok(await q2.locator(".ticker-track").evaluate((e) => getComputedStyle(e).animationPlayState === "paused"), "ticker pauses on hover");
+  await q2.mouse.move(5, 5); await q2.waitForTimeout(200);
+  ok(await q2.locator(".ticker-track").evaluate((e) => getComputedStyle(e).animationPlayState === "running"), "ticker runs again when the mouse leaves");
+  await q2.locator(".ticker .ticker-list:not(.ticker-copy) a").first().focus(); await q2.waitForTimeout(200);
+  ok(await q2.locator(".ticker-track").evaluate((e) => getComputedStyle(e).animationPlayState === "paused"), "ticker pauses on keyboard focus");
+  await cx2.close();
+  for (const w of [360, 390, 768, 1440]) {
+    const cx3 = await b.newContext({ viewport: { width: w, height: 800 } }); const q3 = await cx3.newPage(); await go(q3, "/");
+    const sw = await q3.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    ok(sw <= 0, `${w}px Home has no horizontal scroll with the ticker`); await cx3.close();
+  }
+  const cx4 = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" }); const q4 = await cx4.newPage(); await go(q4, "/");
+  const rm = await q4.evaluate(() => { const tr = document.querySelector(".ticker-track"); const ul = document.querySelector(".ticker-list:not(.ticker-copy)"); return { anim: getComputedStyle(tr).animationName, copies: [...document.querySelectorAll(".ticker-copy")].every((c) => getComputedStyle(c).display === "none"), wrap: getComputedStyle(ul).flexWrap, h: ul.getBoundingClientRect().height, sw: document.documentElement.scrollWidth - innerWidth }; });
+  ok(rm.anim === "none" && rm.copies && rm.wrap === "wrap" && rm.h > 60 && rm.sw <= 0, `ticker is a static wrapped list with reduced motion (${Math.round(rm.h)}px tall)`);
+  await cx4.close();
 }
 await b.close();
 

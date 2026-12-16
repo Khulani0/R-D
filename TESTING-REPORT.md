@@ -1,5 +1,22 @@
 # Testing report: RD Marine & Build (branch redesign-v2)
 
+## Round 7: blank slots, all eight services, ticker, floating bar
+- **Blank slots (why the old tests missed them):** the dark "What we do" tiles had a background colour and a title, so they counted as "present". The tests only checked that photos which exist load, not that a photo tile has a photo. New tests: every image on Home, Marine, Build, Selected Work, Contact and Privacy has loaded with a real size (at 390 and 1440, after scrolling so lazy images load), no `[data-tile]` card lacks a photo, and no photo collapses to a sliver.
+- **Home redesign around the 5 photos we have:** "Everything we do" has two cards. Marine uses the red looms photo, Build uses the Murphy bed photo. Neither photo appears anywhere else on Home. Recent work is now 2 slides (storage under a stair, boat galley) and the hero keeps the staircase. Every photo is used once on Home. The Marine page lists all six marine services and the Build page lists all seven build services including Deck Repairs (tested).
+- **All eight services:** each has a line icon (one stroke style, inline SVG) and a one-line description, and each group links to its page. The same eight run in a slow ticker at the top of the blue band under the hero.
+- **Ticker tests:** moves slowly (150 s per loop), lists the 8 services once for screen readers, the copies are `aria-hidden` and `inert`, no layout shift, no sideways scroll at 360, 390, 768 and 1440, pauses on hover and on keyboard focus, runs again when the mouse leaves, and with reduced motion it becomes a static wrapped list. Found and fixed along the way: the static list did not wrap, and had a stray trailing dot.
+- **Floating bar:** now shown only below 1024px (CSS). Tests: hidden at 1440 before and after scrolling, still present on phones. All earlier bar tests pass.
+- **Screenshots of every page at 360, 390, 768 and 1440 (full pages):** viewed. Fixed: card captions did not line up with card headings, and the thin "Timber work on boats" section on Marine had too much padding.
+- **Results:** click tests 238 passed, 0 failed. Axe clean. Reduced motion passes. Lighthouse mobile: Home 98 (TBT 150 ms from the ticker animation start, LCP 1.1 s, CLS 0), every other page 100.
+
+### Remaining weaknesses
+- The hero photo is a staircase while the headline leads with marine electrical. It is the best photo we have, but it sends a mixed signal. With a sharp electrical photo I would put that in the hero. Until then the second-best fix is to lead the headline with both trades equally.
+- Recent work has only two slides. Every other photo is used once on the same page, so it cannot grow without more photos.
+- Marine page is thin on photos (two, neither great) and the "Timber work on boats" block is text only.
+- The ticker dots are light blue on the royal band, which is readable but low contrast. They are decoration only.
+
+---
+
 ## Round 6: atmosphere images
 - **Used:** Marek Piwnicki's dusk sea (Home hero background) and Windowseat Photography's dark sea (closing panel and footer, the footer uses a mirrored copy so the two join without a seam). Both are at least 4500px wide at the source. They are converted to webp at 800, 1600 and 2400px wide (284 KB for all six files), with metadata stripped. Each sits under a heavy dark-blue tint that keeps the ink to deep blue gradient look.
 - **Tried and left out:** the dark timber grain for the Build header. Under the tint it turned the header a muddy grey-charcoal that does not match the blue pages, and it was the heaviest file. The reserve hero photo was not needed.
