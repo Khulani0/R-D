@@ -179,7 +179,7 @@ for (const w of [360, 390, 430, 768, 1024, 1440]) {
 console.log("\n== Internal links all resolve ==");
 const ctx = await b.newContext(); const rq = ctx.request;
 for (const l of [...internal].sort()) { const r = await rq.get(base + l); ok(r.status() === 200, `${l} -> ${r.status()}`); }
-for (const f of ["/sitemap-index.xml", "/robots.txt", "/og-image.png", "/favicon.svg"]) { const r = await rq.get(base + f); ok(r.status() === 200, `${f} -> ${r.status()}`); }
+for (const f of ["/sitemap-index.xml", "/robots.txt", "/share-v2.jpg", "/favicon.svg"]) { const r = await rq.get(base + f); ok(r.status() === 200, `${f} -> ${r.status()}`); }
 const nf = await rq.get(base + "/nope/"); ok(nf.status() === 404, "unknown URL gives a 404 page");
 
 console.log("\n== Hidden trust sections stay hidden ==");

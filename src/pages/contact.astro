@@ -15,9 +15,16 @@ const val = "font-display text-[1.5rem] md:text-[1.75rem] font-semibold";
     <div class="wrap grid gap-14 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <ul class="list-none border-b border-ink-900/15">
-          <li><a class={row} href={`tel:${site.phone.tel}`}><span><span class={lab}>Call us</span><span class={val}>{site.phone.display}</span></span><Icons name="arrow-up-right" class="w-5 h-5 shrink-0 text-link" /></a></li>
-          <li><a class={row} href={waLink(defaultMessage)} rel="noopener"><span><span class={lab}>WhatsApp us</span><span class={val}>{site.whatsapp.display}</span></span><Icons name="arrow-up-right" class="w-5 h-5 shrink-0 text-link" /></a></li>
-          <li><a class={row} href={`tel:${site.phone2.tel}`}><span><span class={lab}>Second number, calls only</span><span class={val}>{site.phone2.display}</span></span><Icons name="arrow-up-right" class="w-5 h-5 shrink-0 text-link" /></a></li>
+          {[[site.phone, site.whatsapp, defaultMessage], [site.phone2, site.whatsapp2, defaultMessage]].map(([ph, wa, msg]) => (
+            <li class="border-t border-ink-900/15 py-5">
+              <span class={lab}>Call or WhatsApp</span>
+              <span class={val}>{ph.display}</span>
+              <span class="mt-2 flex flex-wrap gap-x-7 gap-y-1">
+                <a class="btn-text" href={`tel:${ph.tel}`}>Call {ph.display}</a>
+                <a class="btn-text" href={`${wa.url}?text=${encodeURIComponent(msg)}`} rel="noopener"><Icons name="chat" class="w-5 h-5" />WhatsApp {ph.display}</a>
+              </span>
+            </li>
+          ))}
           <li><a class={row} href={`mailto:${site.email}`}><span class="min-w-0"><span class={lab}>Email us</span><span class="font-display text-[1.15rem] md:text-[1.3rem] font-semibold break-all">{site.email}</span></span><Icons name="arrow-up-right" class="w-5 h-5 shrink-0 text-link" /></a></li>
         </ul>
         <p class="mt-6 text-lg">We work in {site.area}{site.areas.length > 0 && <span>, and also in {site.areas.join(", ")}</span>}.</p>

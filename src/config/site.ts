@@ -8,8 +8,9 @@ export const site = {
 
   // Phone numbers. `display` is what people read, `tel` is what the phone dials.
   phone: { display: "068 084 4926", tel: "+27680844926" }, // call and WhatsApp
-  phone2: { display: "078 203 1056", tel: "+27782031056" }, // call only
+  phone2: { display: "078 203 1056", tel: "+27782031056" }, // call and WhatsApp
   whatsapp: { display: "068 084 4926", url: "https://wa.me/27680844926" },
+  whatsapp2: { display: "078 203 1056", url: "https://wa.me/27782031056" },
   email: "ntalimanjarich@gmail.com",
 
   // TODO: replace with the real domain once the business has one. Used for the sitemap,

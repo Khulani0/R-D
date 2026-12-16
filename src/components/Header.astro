@@ -15,7 +15,7 @@ const cur = (h: string) => path === h.replace(/\/$/, "");
   <div class="wrap flex items-center gap-7 h-12">
     <span>{site.area}</span>
     <a class="hover:text-white inline-flex items-center gap-2 min-h-12" href={`tel:${site.phone.tel}`}><Icons name="phone" class="w-4 h-4" />{site.phone.display}</a>
-    <a class="hover:text-white min-h-12 inline-flex items-center" href={`tel:${site.phone2.tel}`}>{site.phone2.display} <span class="ml-1.5 text-white/50">(call only)</span></a>
+    <a class="hover:text-white min-h-12 inline-flex items-center" href={`tel:${site.phone2.tel}`}>{site.phone2.display}</a>
   </div>
 </div>
 <header id="site-header" class="sticky top-0 z-40 bg-ink-950 text-white on-dark border-b border-white/[.07]">

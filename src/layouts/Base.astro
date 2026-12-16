@@ -11,7 +11,7 @@ import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.w
 interface Props { title: string; description: string; preload?: string; preloadSizes?: string; footerFade?: boolean; }
 const { title, description, preload, preloadSizes = "100vw", footerFade = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL("/og-image.png", site.url).href;
+const ogImage = new URL("/share-v2.jpg", site.url).href;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const pf = preload ? files(preload) : null;
 
@@ -23,6 +23,7 @@ const jsonLd: Record<string, unknown> = {
   url: site.url,
   image: ogImage,
   telephone: site.phone.tel,
+  contactPoint: [site.phone, site.phone2].map((x) => ({ "@type": "ContactPoint", telephone: x.tel, contactType: "customer service", areaServed: "ZA", availableLanguage: "English" })),
   email: site.email,
   areaServed: [{ "@type": "City", name: site.area }, ...site.areas.map((a) => ({ "@type": "Place", name: a }))],
   address: { "@type": "PostalAddress", addressLocality: site.area, addressCountry: "ZA" },
@@ -52,8 +53,11 @@ if (site.hours) jsonLd.openingHours = site.hours;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="RD Marine & Build, marine electrical and custom woodwork in Cape Town" />
+    <meta property="og:image:alt" content="Garmin electrical panel with fuse blocks and wiring, RD Marine & Build, marine electrical on boats in Cape Town" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     {pf && <link rel="preload" as="image" type="image/webp" imagesrcset={pf.files.map((x) => `/images/${x.file} ${x.w}w`).join(", ")} imagesizes={preloadSizes} fetchpriority="high" />}
     <script is:inline>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

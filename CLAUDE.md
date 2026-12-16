@@ -9,7 +9,7 @@ Astro + Tailwind CSS, static site, deployed later on Cloudflare Pages. No backen
 - Display name: RD Marine & Build. No person is named anywhere on the site (no owner statement, no footer line, no Privacy mention). The only exception is the email address ntalimanjarich@gmail.com. The Privacy page names "RD Marine & Build" with its phone numbers and email as the responsible party. tests/e2e.mjs fails if Richard, Willard, Ntalimanja or "owner" appear in any built page outside that email.
 - MARINE ELECTRICAL IS THE CORE BUSINESS. Home leads with it (headline, title, meta description, first big section, first Recent work photo). Build and woodwork are shown professionally but second and smaller. Menu order: Marine, Build, Selected Work, Contact.
 - Area: Cape Town.
-- WhatsApp and call: +27 68 084 4926 (WhatsApp link: https://wa.me/27680844926). Second phone, call only: 078 203 1056.
+- WhatsApp and call: +27 68 084 4926 (WhatsApp link: https://wa.me/27680844926). Second phone, also call or WhatsApp: 078 203 1056 (WhatsApp link: https://wa.me/27782031056).
 - Email: ntalimanjarich@gmail.com
 - Keep area, phones, WhatsApp and email in ONE file: src/config/site.ts.
 - MARINE services: Marine Electrical Installation, Boat Wiring and Rewiring, Navigation and Anchor Lights, Battery Systems and Inverters, Solar Power Systems, Marine Equipment Installation.
