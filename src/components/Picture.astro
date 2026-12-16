@@ -9,4 +9,4 @@ const srcset = f.files.map((x) => `/images/${x.file} ${x.w}w`).join(", ");
 ---
 <img src={`/images/${largest.file}`} srcset={srcset} sizes={sizes} width={largest.w} height={largest.h}
   alt={alt ?? p.alt} data-photo={id} data-category={p.category} class={`photo ${cls}`} style={style}
-  loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={eager ? "high" : undefined} />
+  loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={eager ? "high" : "low"} />
