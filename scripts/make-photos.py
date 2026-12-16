@@ -49,12 +49,12 @@ if os.path.isdir(ATMO):
         name = os.path.splitext(f)[0]
         im = Image.open(os.path.join(ATMO, f)).convert("RGB")
         w, h = im.size
-        ws = sorted({t for t in (800, 1200, 1600, 2000) if t < w} | {min(w, 2400)})
+        ws = sorted({t for t in (800, 1600) if t < w} | {min(w, 2400)})
         files = []
         for tw in ws:
             th = round(h * tw / w)
             r = im if tw == w else im.resize((tw, th), Image.LANCZOS)
-            fn = f"{name}-{tw}.webp"; r.save(os.path.join(OUT, fn), "WEBP", quality=78, method=6)
+            fn = f"{name}-{tw}.webp"; r.save(os.path.join(OUT, fn), "WEBP", quality=70, method=6)
             files.append({"w": tw, "h": th, "file": fn})
         meta[name] = {"w": w, "h": h, "files": files}
     json.dump(meta, open("scripts/photo-meta.json", "w"), indent=1)

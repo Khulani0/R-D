@@ -129,5 +129,47 @@
     "file": "staircase-timber-winder-1086.webp"
    }
   ]
+ },
+ "atmo-closing": {
+  "w": 4563,
+  "h": 2567,
+  "files": [
+   {
+    "w": 800,
+    "h": 450,
+    "file": "atmo-closing-800.webp"
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "atmo-closing-1600.webp"
+   },
+   {
+    "w": 2400,
+    "h": 1350,
+    "file": "atmo-closing-2400.webp"
+   }
+  ]
+ },
+ "atmo-hero": {
+  "w": 4894,
+  "h": 2753,
+  "files": [
+   {
+    "w": 800,
+    "h": 450,
+    "file": "atmo-hero-800.webp"
+   },
+   {
+    "w": 1600,
+    "h": 900,
+    "file": "atmo-hero-1600.webp"
+   },
+   {
+    "w": 2400,
+    "h": 1350,
+    "file": "atmo-hero-2400.webp"
+   }
+  ]
  }
 }
